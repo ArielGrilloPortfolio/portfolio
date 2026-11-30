@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=filo-card-2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -200,15 +200,23 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
             <div class="projects-grid">
                 <!-- FILO -->
                 <div class="project-card">
-                    <div class="project-image"><img src="filo/assets/filo-native.png" alt="Filo con el analizador de espectro por etapa"></div>
-                    <div class="project-info"><h3 class="project-title">Filo — Clipper + Limiter</h3>
-                    <p class="project-description">Recortá los transitorios y controlá el techo de salida con dos etapas independientes. Compará el espectro antes y después de cada etapa y medí la sonoridad integrada de la mezcla en LUFS.</p>
-                    <div class="project-tech"><span class="tech-badge">C++ / iPlug2</span><span class="tech-badge">CLAP</span><span class="tech-badge">Windows x64</span></div>
-                    <a href="filo/" class="project-link">Filo 1.0.5 para Windows</a></div>
+                    <div class="project-image plugin-brand">
+                        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+                            <path d="M6 39h9l10-20h12l-8 20h21" fill="none" stroke="#f7b242" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19 12h24" fill="none" stroke="#a3c2a9" stroke-width="3" stroke-linecap="round"/>
+                        </svg><span>FILO</span>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-title">FILO · Clipper + Limiter</h3>
+                        <p class="project-description">Recortá los transitorios y controlá el techo de salida con dos etapas independientes. Compará el espectro antes y después de cada etapa y medí la sonoridad integrada de la mezcla en LUFS.</p>
+                        <div class="project-tech"><span class="tech-badge">C++ / iPlug2</span><span class="tech-badge">CLAP</span><span class="tech-badge">DSP</span><span class="tech-badge">Windows x64</span></div>
+                        <a href="filo/" class="project-link">Filo 1.0.5 para Windows</a>
+                    </div>
                 </div>
+
                 <!-- TEMPLE -->
                 <div class="project-card">
-                    <div class="project-image" style="background:linear-gradient(135deg,#24211b,#141311);display:flex;align-items:center;justify-content:center;gap:18px;color:#eee9dc;font-size:34px;letter-spacing:.18em;">
+                    <div class="project-image plugin-brand">
                         <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M7 37a23 23 0 0 1 42 0" fill="none" stroke="#c29150" stroke-width="4" stroke-linecap="round"/><path d="M28 41 18 16" fill="none" stroke="#eee9dc" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="41" r="5" fill="#ef9c35"/></svg><span>TEMPLE</span>
                     </div>
                     <div class="project-info">
@@ -221,7 +229,7 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- BRASA -->
                 <div class="project-card">
-                    <div class="project-image" style="background:linear-gradient(135deg,#24211b,#141311);display:flex;align-items:center;justify-content:center;gap:18px;color:#eee9dc;font-size:34px;letter-spacing:.18em;">
+                    <div class="project-image plugin-brand">
                         <svg viewBox="0 0 48 56" width="48" height="56" aria-hidden="true"><path fill="#f4b53b" d="M39 1 12 34l3 20 16-3z"/><path fill="#ef682b" d="M28 20 2 48l13 6 14-20z"/></svg><span>BRASA</span>
                     </div>
                     <div class="project-info">

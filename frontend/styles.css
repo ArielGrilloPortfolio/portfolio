@@ -294,6 +294,30 @@ body {
     transform: scale(1.05);
 }
 
+/* Shared wordmark panel for the audio plugins. */
+.plugin-brand {
+    background: linear-gradient(135deg, #24211b, #141311);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: #eee9dc;
+    font-size: 34px;
+    letter-spacing: .18em;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.plugin-brand + .project-info .project-link:is(:hover, :focus-visible) {
+    transform: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.project-card:hover .plugin-brand {
+    transform: none;
+}
+
 .project-info {
     padding: 2rem;
     flex-grow: 1;
