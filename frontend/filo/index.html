@@ -1,15 +1,80 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Filo — Clipper + Limiter | Ariel Grillo</title>
-<meta name="description" content="Trim transients, set a sample-peak ceiling and inspect the spectrum at either stage. A Windows x64 CLAP effect by Ariel Grillo.">
-<link rel="stylesheet" href="styles.css"><link rel="canonical" href="https://www.arielgrillo.es/filo/"></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="back" href="../index.html#proyectos_personales">Ariel Grillo / Projects</a><a href="#download">Download</a></header>
-<main id="main"><section class="hero"><div class="hero-copy"><div class="brand"><span>FILO</span></div><h1>Clipper <em>+ Limiter</em></h1>
-<p class="intro">Trim the attack of a snare with the clipper. Set a ceiling for the bus with the limiter. Compare the input and output of either stage as you adjust it.</p>
-<div class="actions"><a class="button primary" href="#download">Get Filo</a><a class="text-link" href="guides/README.md">Control guide</a></div>
-<p class="release">1.0.5 · Windows x64 · CLAP</p></div><figure class="product"><div class="picture"><img src="assets/filo-native.png" width="1120" height="710" alt="Filo 1.0.5 showing the stage spectrum, gain reduction and integrated output loudness"></div><figcaption>Filo 1.0.5 running in a Windows CLAP host.</figcaption></figure></section>
-<section class="section" aria-labelledby="analyzer"><h2 id="analyzer">Follow a transient through both stages</h2><p>Levels and Reduction show the last six seconds. Spectrum compares the signal immediately before and after either processor. Set each vertical scale manually. Select At peak to inspect the spectral change at a recent transient, or Hold to freeze the display.</p></section>
-<section class="section"><h2>Measure the loudness of a full mix</h2><p>Reset Output LUFS-I and play the song from start to finish. Filo measures integrated loudness after both stages, pauses with the transport and keeps measuring with its editor closed.</p></section>
-<section class="section" id="download"><h2>Download Filo 1.0.5</h2><p>Mono and stereo. Zero reported latency. Sample-peak limiting. Per-user Windows installer.</p><div class="actions"><a class="button primary" download href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip">Download installer ZIP</a><a href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip.sha256">SHA256</a><a href="guides/INSTALLATION.md">Installation guide</a></div></section>
-</main><footer><a href="../index.html#contacto">Contact Ariel Grillo</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filo · Clipper + Limiter | Ariel Grillo</title>
+  <meta name="description" content="Filo pairs a soft-knee clipper with a stereo-linked sample-peak limiter. Compare both stages and measure integrated output loudness in your Windows CLAP host.">
+  <meta property="og:title" content="Filo · Clipper + Limiter">
+  <meta property="og:description" content="Two independent stages for shaping transients and setting the output ceiling.">
+  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-drum-reduction.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://www.arielgrillo.es/filo/">
+  <link rel="stylesheet" href="styles.css?v=1.0.5-drums">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="back" href="../index.html#proyectos_personales">Ariel Grillo / Projects</a>
+  <a href="#download">Get Filo</a>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <div class="brand">
+        <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 39h9l10-20h12l-8 20h21" fill="none" stroke="#f7b242" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12h24" fill="none" stroke="#a3c2a9" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>FILO</span>
+      </div>
+      <h1 id="title">Clipper<br><em>+ Limiter</em></h1>
+      <p class="intro">Trim the attack of a kick or snare, then set a ceiling for the drum bus. Switch each stage on or off and watch how much of each hit it catches.</p>
+      <div class="actions">
+        <a class="button primary" href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip" download>Download for Windows</a>
+        <a class="text-link" href="#controls">Explore the controls</a>
+      </div>
+      <p class="release">v1.0.5 <span>·</span> Windows x64 <span>·</span> CLAP</p>
+    </div>
+    <figure class="product">
+      <a class="picture" href="assets/filo-drum-reduction.png" aria-label="Open the Filo editor screenshot at full size"><img src="assets/filo-drum-reduction.png" width="1120" height="710" alt="Filo processing a drum loop. Short amber marks show clipped peaks. The green trace returns toward zero as limiter gain recovers." fetchpriority="high"></a>
+      <figcaption><span>THE INTERFACE</span> Native CLAP editor · six seconds on a drum bus</figcaption>
+    </figure>
+  </section>
+  <div class="spec-strip" aria-label="Plugin essentials"><span>MONO + STEREO</span><span>SAMPLE-PEAK LIMITING</span><span>ZERO REPORTED LATENCY</span></div>
+
+  <section class="controls section" id="controls" aria-labelledby="controls-title">
+    <div class="section-heading"><p class="eyebrow">SIGNAL PATH</p><h2 id="controls-title">From the first peak<br>to the final level.</h2></div>
+    <div class="cards">
+      <article><span class="number">CLIPPER</span><h3>Shape the attack.</h3><p>Drive the signal into Clip threshold with In Gain. A low Knee gives a firmer edge. A wider Knee rounds the transition. Out Gain sets the level reaching the limiter.</p></article>
+      <article><span class="number">LIMITER</span><h3>Catch the peaks that pass.</h3><p>Lower Threshold until the green trace moves on the hits you want to catch. Set Ceiling for the output and Release for how fast gain returns between hits. Stereo channels share the same gain reduction.</p></article>
+      <article><span class="number">OUTPUT LUFS-I</span><h3>Measure the whole song.</h3><p>Reset the meter and play the mix once from start to finish. It measures integrated loudness after both stages, pauses when you stop and keeps measuring with the editor closed.</p></article>
+    </div>
+  </section>
+
+  <section class="section analysis" aria-labelledby="analyzer-title">
+    <div class="section-heading"><p class="eyebrow">STAGE SPECTRUM</p><h2 id="analyzer-title">What changed at this hit?</h2></div>
+    <figure>
+      <a class="picture analyzer-detail" href="assets/filo-drum-spectrum.png" aria-label="Open the complete stage spectrum screenshot">
+        <img src="assets/filo-drum-spectrum.png" alt="Live spectrum in Clipper mode. The upper plot compares input and post-clip levels across frequency. The lower plot shows the difference in dB." width="1120" height="710" loading="lazy">
+      </a>
+      <figcaption><span>CLIPPER · LIVE</span> The same synthesized drum loop, viewed by frequency <a href="assets/filo-drum-spectrum.png">View full editor</a></figcaption>
+    </figure>
+    <div class="workflow analysis-notes">
+      <div><h3>Read the two plots.</h3><p>The upper lines compare the signal before and after the selected stage. The lower line shows the level change at each frequency, including stage gain. Switch to Limiter to compare post-clip with final output.</p></div>
+      <ul>
+        <li><strong>At peak</strong><span>Inspect the spectral change at the strongest reduction in the last 120 ms. The upper curves keep following the live signal.</span></li>
+        <li><strong>Levels, Reduction &amp; Hold</strong><span>Use the six-second history to follow individual hits. Set the vertical scale with the arrows or hold the display while audio keeps playing.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="download section" id="download" aria-labelledby="download-title">
+    <div><p class="eyebrow">FILO 1.0.5</p><h2 id="download-title">Bring Filo<br>into your session.</h2>
+      <p>Close your audio host, extract the ZIP and run the installer. In REAPER, open the FX browser and search for Filo.</p>
+      <a class="button primary" href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip" download>Download installer ZIP</a>
+      <div class="download-links"><a href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip.sha256" download>SHA256 checksum</a><a href="guides/INSTALLATION.md">Installation guide</a><a href="guides/README.md">Controls and signal path</a></div>
+    </div>
+    <aside><h3>Before you install</h3><ul><li>Windows x64 with a 64-bit CLAP host. REAPER is the reference host.</li><li>An OpenGL 2 driver for the editor.</li><li>The unsigned installer runs for the current user. Choose a CLAP folder that your host scans.</li></ul></aside>
+  </section>
+</main>
+<footer><a class="footer-brand" href="#main">FILO / CLIPPER + LIMITER</a><span>An original plugin by Ariel Grillo</span><a href="../index.html#contacto">Contact</a></footer>
+</body>
+</html>
