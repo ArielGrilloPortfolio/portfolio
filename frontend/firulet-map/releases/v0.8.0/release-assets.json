@@ -1,0 +1,48 @@
+{
+  "product": "FIRULET MAP",
+  "version": "0.8.0",
+  "publicationStatus": "public-downloads-verified",
+  "sourceCommit": "440afcaee36a81441085a851601b7be604abe0be",
+  "setupSha256": "eee7f0bbb4d740e12b0d44097050334f06f7991a44e49ef8fe4f7a799c89848e",
+  "downloads": [
+    {
+      "file": "FiruletMap-0.8.0-win-x64.zip",
+      "bytes": 201014542,
+      "sha256": "e2a8a5cea2c9ee2fe8efd387eab797acc70037e9e7d92afb72877ebb3478fe4b"
+    },
+    {
+      "file": "FiruletMap-0.8.0-win-x64-installer.zip",
+      "bytes": 201528950,
+      "sha256": "c5ff7ccf7ddc92f109bb11de625dbf98bbe8105dd5923c7356eb04a62887868e"
+    }
+  ],
+  "documents": [
+    {
+      "file": "FIRULET-MAP-0.8.0-guide-EN.pdf",
+      "sha256": "60fb1074c89294173794125d8a2125a1623a8e12ed84af41cd519f3346e4f94f"
+    },
+    {
+      "file": "FIRULET-MAP-0.8.0-guide-ES.pdf",
+      "sha256": "b1cdaf8742b7713b1bf0602f9bb3c58cb48f6d1dc80134573f0415c8e14b40e4"
+    },
+    {
+      "file": "RELEASE-NOTES-EN.md",
+      "sha256": "3eaf596ec7e671828ad2dc538c7dc10d7636bff13817e2100ba9122af79ddbf4"
+    },
+    {
+      "file": "RELEASE-NOTES-ES.md",
+      "sha256": "593c30b803ad5afadb074931b1a9ec4db6431d9ef98f956e7f3d04349b300dcd"
+    }
+  ],
+  "websiteReleaseNotes": [
+    {
+      "file": "RELEASE-NOTES-ES.md",
+      "sha256": "27e32af728d86245a807c481a7a072e3d811157197582fc6c1409843808ae409"
+    },
+    {
+      "file": "RELEASE-NOTES-EN.md",
+      "sha256": "3c6abaaadb5b4c89c545d2d9207ef8ef9f5091efee7776fa8aff312e73e08876"
+    }
+  ],
+  "documentsScope": "documents hashes identify the frozen packaged documents; websiteReleaseNotes records publication annotations added after acceptance."
+}
