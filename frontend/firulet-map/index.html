@@ -6,7 +6,7 @@
   <meta name="description" content="FIRULET MAP: explorá notas, tiempos y bends de guitarra. Portable e instalador 0.8.0 para Windows x64.">
   <title>FIRULET MAP | Ariel Grillo</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=i7-preview-20261029">
+  <link rel="stylesheet" href="styles.css?v=0.8.0-guitar-roll">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -22,20 +22,18 @@
         <p class="meta">0.8.0 · Windows x64</p>
         <p class="aside">La app está en inglés. <a href="#descargas">Elegir descarga y ver requisitos</a> · <a href="#novedades">Novedades y versiones anteriores</a></p>
       </div>
-      <figure class="map-card">
-        <div class="map-header"><span>ESCUCHÁ. MIRÁ. COMPARÁ.</span><span class="live-dot">LOCAL</span></div>
-        <svg viewBox="0 0 520 292" role="img" aria-labelledby="map-title map-desc">
-          <title id="map-title">Ilustración de un mapa de notas</title><desc id="map-desc">Bloques azules en el tiempo y una curva lima que sube durante un bend. No es una captura ni un análisis real.</desc>
-          <g stroke="#233448" stroke-width="1"><path d="M40 50H493M40 100H493M40 150H493M40 200H493M40 250H493"/><path d="M40 35V250M150 35V250M260 35V250M370 35V250M480 35V250"/></g>
-          <g fill="#173c4a" stroke="#52bad4"><rect x="48" y="184" width="102" height="33" rx="6"/><rect x="168" y="134" width="118" height="33" rx="6"/><rect x="308" y="84" width="165" height="33" rx="6"/></g>
-          <g fill="#e8faf5" font-size="13" font-family="Segoe UI, sans-serif"><text x="60" y="206">E3</text><text x="180" y="156">G3</text><text x="320" y="106">A3</text></g>
-          <g fill="none" stroke="#c2ff39" stroke-width="3" stroke-linecap="round"><path d="M50 197Q64 189 78 197T106 197T134 197H146M170 147Q184 139 198 147T226 147T254 147H282M310 98Q326 91 342 98T366 98Q388 98 400 78T436 62Q451 57 470 63"/></g>
-          <path d="M391 47H473" stroke="#b28be6" stroke-width="4" stroke-linecap="round"/><path d="M292 35V250" stroke="#dce8f0" stroke-width="1.5" stroke-dasharray="4 5"/>
-          <g fill="#91a6ba" font-size="11" font-family="Segoe UI, sans-serif"><text x="40" y="276">0 s</text><text x="254" y="276">2 s</text><text x="474" y="276">4 s</text></g>
-        </svg>
-        <div class="legend"><span><i class="teal"></i>Notas</span><span><i class="yellow"></i>Afinación</span><span><i class="purple"></i>Bends probables</span></div>
-        <figcaption>Ilustración del mapa. El resultado real depende de tu grabación.</figcaption>
+      <figure class="map-card real-map-card">
+        <div class="map-header"><span>GUITAR ROLL + PIANO ROLL</span><span class="live-dot">CAPTURA REAL</span></div>
+        <a class="roll-preview" href="#rolls" aria-label="Ver captura ampliada del guitar roll y piano roll"><div class="roll-capture"><img src="assets/guitar-piano-roll-0.8.0.jpg" width="1182" height="1010" alt="Captura real de FIRULET MAP: guitar roll de siete cuerdas arriba y piano roll abajo, con la misma nota seleccionada en ambos" decoding="async"></div></a>
+        <figcaption>Cuerdas y trastes arriba. Alturas y bends abajo. <a href="#rolls">Ver en detalle ↓</a></figcaption>
       </figure>
+    </section>
+    <section id="rolls" class="roll-spotlight" aria-labelledby="rolls-title">
+      <p class="eyebrow">DOS VISTAS · LA MISMA NOTA</p>
+      <h2 id="rolls-title">Mirá la melodía también en las cuerdas.</h2>
+      <p>El guitar roll muestra la cuerda y el traste de cada nota. Seleccioná desde cualquiera de los dos rolls y seguí la misma nota en ambos.</p>
+      <figure><div class="roll-shot-scroll" tabindex="0" role="region" aria-label="Captura de ambos rolls; desplazar horizontalmente en móvil"><div class="roll-capture"><img src="assets/guitar-piano-roll-0.8.0.jpg" width="1182" height="1010" alt="Captura real de FIRULET MAP: guitar roll de siete cuerdas arriba y piano roll abajo, con la misma nota seleccionada en ambos" loading="lazy" decoding="async"></div></div><figcaption>Captura real de FIRULET MAP 0.8.0 con un análisis de guitarra. Arriba, las siete cuerdas; abajo, las alturas y la curva medida. Las posiciones son sugerencias que podés reasignar. <span class="roll-mobile-hint">Deslizá la captura para ver el detalle.</span></figcaption></figure>
+      <div class="roll-features"><p><strong>Cambiá de cuerda.</strong> Arrastrá la nota verticalmente: su altura y duración se conservan.</p><p><strong>Repartí el espacio.</strong> Arrastrá el separador entre ambos rolls para dar más altura al que estés usando.</p><p><strong>Elegí tu instrumento.</strong> Guitarra de 6/7 cuerdas o bajo de 5/6, en afinación estándar.</p></div>
     </section>
     <section id="descargas" class="download-section" aria-labelledby="download-title">
       <p class="eyebrow">DOS FORMATOS · WINDOWS X64</p><h2 id="download-title">Elegí cómo instalar.</h2>

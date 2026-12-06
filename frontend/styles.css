@@ -633,3 +633,6 @@ body {
         font-size: 0.9rem;
     }
 }
+
+/* FIRULET MAP: real guitar/piano roll screenshot in the project card. */
+.firulet-project-image{position:relative;display:grid;align-content:center;overflow:hidden;background:#101a27}.firulet-roll-thumbnail{position:relative;width:100%;aspect-ratio:1124/484;overflow:hidden}.firulet-roll-thumbnail img{position:absolute;width:105.160142%;max-width:none;height:auto;left:-1.423488%;top:-85.950413%;display:block}.firulet-capture-label{position:absolute;left:12px;bottom:10px;padding:4px 8px;border-radius:4px;background:#0d1527ed;color:#9be7d2;font-size:10px;letter-spacing:.08em;font-weight:700;pointer-events:none}
