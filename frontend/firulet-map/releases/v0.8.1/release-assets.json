@@ -1,0 +1,48 @@
+{
+  "product": "FIRULET MAP",
+  "version": "0.8.1",
+  "publicationStatus": "published-and-accepted",
+  "sourceCommit": "38dac93c9c14222666bb65d450f543143f304e19",
+  "setupSha256": "e061e51ff468993c505e05a6c51eeb691f4ae5d01b2ffb379b6e7abb0b3ec577",
+  "downloads": [
+    {
+      "file": "FiruletMap-0.8.1-win-x64.zip",
+      "bytes": 201020631,
+      "sha256": "cda4155dcbf17d311d6bbccc2108f8113d44907839705c4bafb3bdc16a3dffe6"
+    },
+    {
+      "file": "FiruletMap-0.8.1-win-x64-installer.zip",
+      "bytes": 201547382,
+      "sha256": "0800c421505844c9ddcd4671cc9630921dd13acfacce152715fa4391acc1b939"
+    }
+  ],
+  "documents": [
+    {
+      "file": "FIRULET-MAP-0.8.1-guide-EN.pdf",
+      "sha256": "46d85a16349c85ea4adec507f1ff1b50b96c9cae8f5498328a5422df5bc457e7"
+    },
+    {
+      "file": "FIRULET-MAP-0.8.1-guide-ES.pdf",
+      "sha256": "e4368f16e071d2127681d5f2df3d49da9ec63fe0c5d6fbbff7e1fa7e5e1da69b"
+    },
+    {
+      "file": "RELEASE-NOTES-EN.md",
+      "sha256": "286fe2901a792042e1bb65a5b442c4bd93211b58b23008485e8c197092da994f"
+    },
+    {
+      "file": "RELEASE-NOTES-ES.md",
+      "sha256": "991fe4ca3dde0002471ca28121fea1d5bbb9979cb60c5e12ec6261a3d174f9ad"
+    }
+  ],
+  "humanValidation": {
+    "at": "2026-12-09T10:18:28.950005+00:00",
+    "date": "2026-12-09",
+    "result": "OK",
+    "version": "0.8.1",
+    "scope": "0.8.1 desktop and packages, including installation and upgrade; user-reported, not a new clean-host test by the agent.",
+    "source": "User: Probé la 0.8.1 y funciona bien, incluida la instalación y actualización. Pasame los comandos para subir los paquetes a la VPS."
+  },
+  "userUploadConfirmed": true,
+  "publicDownloadsVerified": true,
+  "provenanceLimit": "Source commit is packaging baseline; exact productive sources recorded in package sourceSha256. Frozen document hashes describe package contents; website notes add acceptance status without modifying accepted ZIPs."
+}
