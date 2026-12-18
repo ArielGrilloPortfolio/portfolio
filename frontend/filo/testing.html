@@ -38,7 +38,7 @@
 <nav aria-label="Chapters"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
 <article id="lab"><div><span class="kicker">The test bench</span><h2>Audio DSP Lab</h2>
 <p>We built a local test host so we could change the code, replay the same signal and see exactly what moved. A change to a filter could be tested before it ever reached a session.</p>
-<p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
+<p><a href="/audio-dsp-lab/index.html?lang=en">Audio DSP Lab · SIMD simulator ↗</a></p><p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
 <div><dl>
 <div><dt>01 / Generate repeatable inputs</dt><dd>Sine waves exposed aliasing. Impulses exposed delay. Bursts of seeded random samples stressed the peak detector. The same seed let us reproduce failures after every fix.</dd></div>
 <div><dt>02 / Run the processor and the plugin</dt><dd>We first isolated the C++ signal path. Then our CLAP host loaded the compiled plugin, sent stereo blocks, transport and automation events, saved its settings and reloaded them. This included work that a filter benchmark alone would miss.</dd></div>

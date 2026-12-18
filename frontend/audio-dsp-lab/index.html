@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explorá el laboratorio de audio de Ariel Grillo. Simulá SIMD, compará SSE2 y AVX2 y consultá las pruebas de Filo, Temple y Brasa.">
+<link rel="canonical" href="https://www.arielgrillo.es/audio-dsp-lab/">
+<title>Audio DSP Lab · Ariel Grillo</title>
+<link rel="stylesheet" href="lab.css?v=1">
+<script defer src="lab.js?v=1"></script>
+</head>
+<body>
+<header><a href="/index.html#proyectos_personales">← Ariel Grillo</a>
+<nav><a href="/audio-dsp-lab/index.html" lang="es">ES</a> / <a href="/audio-dsp-lab/index.html?lang=en" lang="en">EN</a></nav></header>
+<main>
+<nav class="jump"><a href="#simd">SIMD</a><a href="#cpu">SSE2 / AVX2</a><a href="#method" data-en="Methods">Método</a><a href="#reports" data-en="Reports ↓">Informes ↓</a></nav>
+<h1>Audio DSP <em>Lab.</em></h1>
+<p class="intro" data-en="Our local lab tests how plugins change sound and whether they process each block in time. Start with a simulation, then explore the measurements.">En nuestro laboratorio medimos cómo cambia el sonido un plugin y si llega a procesar cada bloque a tiempo. Probá el simulador y compará los resultados reales.</p>
+<section class="panel" id="simd">
+<div class="bar"><strong data-en="01 / SIMD · Parallel addition">01 / SIMD · Suma en paralelo</strong>
+<div class="offset"><label for="offset" data-en="Add">Sumá</label> <input id="offset" type="range" min="-5" max="5" value="3"> <output for="offset"></output></div></div>
+<p data-en="Each row starts with the same 16 signed 32-bit samples. One step adds your offset to one group in each unfinished row. Orange marks the latest sums. Green shows the updated waveform over the gray original.">Cada fila arranca con las mismas 16 muestras enteras de 32 bits con signo. Cada paso suma el valor elegido a un grupo por fila pendiente. El naranja marca las últimas sumas. La curva verde muestra el resultado sobre la señal original en gris.</p>
+<noscript>Activá JavaScript para usar el simulador. Los resultados y los informes están disponibles más abajo.</noscript>
+<div id="lanes"></div>
+<div class="bar"><div class="buttons"><button id="run" data-en="Run">Iniciar</button><button id="step" data-en="Step">Paso</button><button id="reset" data-en="Reset">Reiniciar</button></div>
+<span role="status"></span></div>
+</section>
+<p data-en="SIMD (Single Instruction, Multiple Data) applies one instruction to several values. Scalar addition takes 16 additions here. SSE2 packs four integers into 128 bits and needs four instructions. AVX2 packs eight into 256 bits and needs two. AVX already supports 256-bit floating-point math. AVX2 adds the wide integer operation shown here.">SIMD (Single Instruction, Multiple Data) aplica una instrucción a varios valores. Acá el cálculo escalar requiere 16 sumas. SSE2 agrupa cuatro enteros en 128 bits y necesita cuatro instrucciones. AVX2 agrupa ocho en 256 bits y necesita dos. AVX ya permite operar con números de punto flotante en 256 bits. AVX2 incorpora la suma de enteros de ese ancho que ves acá.</p>
+<a href="https://learn.microsoft.com/en-us/cpp/intrinsics/x64-amd64-intrinsics-list" data-en="Microsoft · x64 intrinsics ↗">Microsoft · Funciones intrínsecas de x64 ↗</a>
+<section id="cpu">
+<strong data-en="02 / Native measurements">02 / Mediciones nativas</strong>
+<h2 data-en="What happened in Filo?">¿Qué pasó en Filo?</h2>
+<p data-en="The diagram counts addition instructions. A real block also needs memory access and other operations. We timed Filo RC2 at 8× on one hybrid CPU, at 48 kHz with 128 samples per block. Lower times are better.">El diagrama cuenta instrucciones de suma. Un bloque real también requiere acceso a memoria y otras operaciones. Medimos Filo RC2 a 8× en un procesador híbrido, a 48 kHz con bloques de 128 muestras. Menos tiempo es mejor.</p>
+<table>
+<thead><tr><th data-en="Core · µs/block">Núcleo · µs/bloque</th><th>SSE2</th><th>AVX2</th><th data-en="Adaptive">Adaptativo</th></tr></thead>
+<tbody><tr><th data-en="Performance">Rendimiento</th><td>93.45</td><td>66.70</td><td>67.50</td></tr>
+<tr><th data-en="Efficiency">Eficiencia</th><td>170.60</td><td>145.40</td><td>170.45</td></tr></tbody></table>
+<p data-en="Each cell summarizes 90,000 blocks across two cores as the median of 12 window medians. AVX2 was typically faster, yet missed 61 deadlines on efficiency cores versus 54 for SSE2. Both met every deadline on performance cores in this test.">Cada celda resume 90.000 bloques en dos núcleos mediante la mediana de 12 medianas por ventana. AVX2 fue más rápido en el bloque típico, aunque en núcleos de eficiencia se pasó del plazo 61 veces frente a 54 con SSE2. En los de rendimiento ambos cumplieron todos los plazos en esta prueba.</p>
+<a id="report" href="/filo/pruebas.html#simd" data-en="Read the comparison ↗">Leé la comparación ↗</a> · <a href="/filo/filo-rc2-simd.csv" download data-en="Timing data ↓ CSV">Tiempos ↓ CSV</a>
+</section>
+<section id="method">
+<strong data-en="03 / Method">03 / Método</strong>
+<h2 data-en="How it works inside">Cómo funciona por dentro</h2>
+<div class="grid">
+<article><h3 data-en="01 · Signal">01 · Señal</h3><p data-en="We generate sine waves, impulses and bursts with a fixed random seed to replay the same input after a change.">Generamos tonos senoidales, impulsos y ráfagas con semilla fija para repetir la misma entrada después de cada cambio.</p></article>
+<article><h3>02 · CLAP</h3><p data-en="We feed blocks to the plugin and schedule parameter events at specific sample offsets to check automation.">Enviamos bloques al plugin y programamos eventos de parámetros en muestras concretas para comprobar la automatización.</p></article>
+<article><h3 data-en="03 · Timing">03 · Tiempo</h3><p data-en="We time native processing calls against the block duration. At 48 kHz, 128 samples give us about 2.67 ms for the whole audio chain.">Cronometramos las llamadas nativas y las comparamos con la duración del bloque. A 48 kHz, 128 muestras dejan unos 2,67 ms para toda la cadena.</p></article>
+<article><h3 data-en="04 · Peaks">04 · Picos</h3><p data-en="We check sample maxima against the ceiling. Reconstructing between samples can reveal higher peaks.">Contrastamos el máximo de las muestras con el techo. Al reconstruir la señal entre muestras pueden aparecer picos mayores.</p></article>
+<article><h3 data-en="05 · Spectrum">05 · Espectro</h3><p data-en="We measure energy at frequencies where harmonics fold back into the audible band and compare oversampling settings.">Medimos la energía donde los armónicos se pliegan hacia la banda audible y comparamos niveles de sobremuestreo.</p></article>
+<article><h3 data-en="06 · Listening">06 · Escucha</h3><p data-en="We listen for changes in drum attacks and check plugin behaviour in REAPER. An offline render alone cannot guarantee live performance.">Escuchamos cómo cambia el ataque de la batería y verificamos el plugin en REAPER. Un render offline por sí solo no garantiza el rendimiento en vivo.</p></article>
+</div></section>
+<section id="reports"><strong data-en="04 / Evidence by plugin">04 / Evidencia por plugin</strong>
+<h2 data-en="Plugin reports">Informes por plugin</h2>
+<div class="grid">
+<article><h3><a href="/filo/">Filo ↗</a></h3><p data-en="Release 1.1.0 spectral measurements and separate RC2 timing tests.">Mediciones espectrales de la versión 1.1.0 y pruebas de tiempo separadas de RC2.</p><a href="/filo/pruebas.html">Pruebas</a> · <a href="/filo/testing.html">Testing</a></article>
+<article><h3><a href="/temple/">Temple ↗</a></h3><p data-en="The report describes peak and RMS detection. At a 30 ms attack setting, CLEAN reached 63.2% in 29.9 ms and GLUE in 36.56 ms. Report 0.2.0, bundled with 0.2.2.">El informe describe detección de pico y RMS. Con un ataque de 30 ms, CLEAN llegó al 63,2 % en 29,9 ms y GLUE en 36,56 ms. Informe 0.2.0 incluido en el paquete 0.2.2.</p><a download href="/temple/guides/DSP-REPORT-0.2.2.md" data-en="DSP report ↓ MD">Informe DSP ↓ MD</a></article>
+<article><h3><a href="/brasa/">Brasa ↗</a></h3><p data-en="Candidate 2.0.0 missed its CPU overhead target in a short test. Added p99 time reached 0.1665 ms against a 0.1333 ms budget. No blocks overran.">La versión candidata 2.0.0 superó el objetivo de CPU en una prueba corta. El tiempo adicional en el percentil 99 llegó a 0,1665 ms frente a un límite de 0,1333 ms. Ningún bloque se atrasó.</p><a download href="/brasa/guides/RELEASE-2.0.0.md" data-en="Release notes ↓ MD">Notas técnicas ↓ MD</a></article>
+</div></section>
+</main>
+</body></html>

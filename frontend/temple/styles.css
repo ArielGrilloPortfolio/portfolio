@@ -394,7 +394,7 @@ footer {
     max-width:530px
   }
   h1 {
-    font-size:72px
+    font-size:clamp(44px,14vw,72px)
   }
   .intro {
     font-size:16px

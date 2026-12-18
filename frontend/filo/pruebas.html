@@ -38,7 +38,7 @@
 <nav aria-label="Capítulos"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Picos</a><a href="#music">03 Escucha</a><a href="#cpu">04 CPU</a><a href="#release">05 Versión final</a><a href="#data">06 Datos</a></nav>
 <article id="lab"><div><span class="kicker">El banco de pruebas</span><h2>Audio DSP Lab</h2>
 <p>Desarrollamos un host local para cambiar el código, repetir la misma señal y ver exactamente qué cambió. Así pudimos evaluar cada ajuste de los filtros antes de incorporarlo a una sesión.</p>
-<p><a href="#simd">Ir a SSE2 vs. AVX2 ↓</a></p></div>
+<p><a href="/audio-dsp-lab/index.html">Audio DSP Lab · Simulador SIMD ↗</a></p><p><a href="#simd">Ir a SSE2 vs. AVX2 ↓</a></p></div>
 <div><dl>
 <div><dt>01 / Generar entradas repetibles</dt><dd>Los senos revelaron el aliasing y los impulsos mostraron la latencia. Exigimos al detector de picos con ráfagas aleatorias. Fijar la semilla nos permitió reproducir los fallos después de cada corrección.</dd></div>
 <div><dt>02 / Probar el motor y el plugin</dt><dd>Primero aislamos el procesamiento en C++. Después el host CLAP cargó el plugin compilado, envió bloques estéreo, información de transporte y automatización, guardó los ajustes y los volvió a cargar. Así medimos también el trabajo que queda fuera de una prueba aislada de filtros.</dd></div>
