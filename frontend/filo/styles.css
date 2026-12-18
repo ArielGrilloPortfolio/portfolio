@@ -460,8 +460,6 @@ footer {
 .picture {display:block}
 figcaption {flex-wrap:wrap}
 .history {border-top:1px solid var(--line)}
-.analyzer-detail {aspect-ratio:1068/300;position:relative}
-.analyzer-detail img {position:absolute;width:104.87%;max-width:none;left:-2.44%;top:-23.33%}
 .analysis-notes {margin-top:32px}
 .analysis-notes p {margin-top:16px;color:var(--muted);max-width:50ch}
 .cards article:nth-child(2) .number {color:#a3c2a9}

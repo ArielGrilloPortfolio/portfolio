@@ -7,10 +7,11 @@
   <meta name="description" content="Filo pairs a soft-knee clipper with a stereo-linked sample-peak limiter. Compare both stages and measure integrated output loudness in your Windows CLAP host.">
   <meta property="og:title" content="Filo · Clipper + Limiter">
   <meta property="og:description" content="Two independent stages for shaping transients and setting the output ceiling.">
-  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-drum-reduction.png">
+  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-reduction.png">
+  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.arielgrillo.es/filo/">
-  <link rel="stylesheet" href="styles.css?v=1.1.0">
+  <link rel="stylesheet" href="styles.css?v=1.1.0-2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,8 +36,8 @@
       <p class="release">v1.1.0 <span>·</span> Windows x64 <span>·</span> CLAP</p>
     </div>
     <figure class="product">
-      <a class="picture" href="assets/filo-drum-reduction.png" aria-label="Open the Filo editor screenshot at full size"><img src="assets/filo-drum-reduction.png" width="1120" height="710" alt="Filo processing a drum loop. Short amber marks show clipped peaks. The green trace returns toward zero as limiter gain recovers." fetchpriority="high"></a>
-      <figcaption><span>EARLIER VERSION · REDUCTION</span> Native CLAP editor · six seconds on a drum bus</figcaption>
+      <a class="picture" href="assets/filo-110-reduction.png" aria-label="Open the Filo editor screenshot at full size"><img src="assets/filo-110-reduction.png" width="1120" height="710" alt="Filo 1.1.0 showing clipper and limiter reduction over time with Oversampling set to 8x." fetchpriority="high"></a>
+      <figcaption><span>FILO 1.1.0 · REDUCTION</span> Synthetic test signal · 8x oversampling</figcaption>
     </figure>
   </section>
   <div class="spec-strip" aria-label="Plugin essentials"><span>MONO + STEREO</span><span>8x OVERSAMPLING BY DEFAULT</span><span>288 SAMPLES OF LATENCY</span></div>
@@ -61,12 +62,12 @@
   </section>
 
   <section class="section analysis" aria-labelledby="analyzer-title">
-    <div class="section-heading"><p class="eyebrow">STAGE SPECTRUM</p><h2 id="analyzer-title">What changed at this hit?</h2></div>
+    <div class="section-heading"><p class="eyebrow">STAGE SPECTRUM</p><h2 id="analyzer-title">Which frequencies changed?</h2></div>
     <figure>
-      <a class="picture analyzer-detail" href="assets/filo-drum-spectrum.png" aria-label="Open the complete stage spectrum screenshot">
-        <img src="assets/filo-drum-spectrum.png" alt="Live spectrum in Clipper mode. The upper plot compares input and post-clip levels across frequency. The lower plot shows the difference in dB." width="1120" height="710" loading="lazy">
+      <a class="picture" href="assets/filo-110-spectrum.png" aria-label="Open the complete stage spectrum screenshot">
+        <img src="assets/filo-110-spectrum.png" alt="Filo 1.1.0 showing the stage spectrum and level changes by frequency with Oversampling set to 8x." width="1120" height="710" loading="lazy">
       </a>
-      <figcaption><span>EARLIER VERSION · SPECTRUM</span> The same synthesized drum loop, viewed by frequency <a href="assets/filo-drum-spectrum.png">View full editor</a></figcaption>
+      <figcaption><span>FILO 1.1.0 · SPECTRUM</span> Synthetic test signal · 8x oversampling <a href="assets/filo-110-spectrum.png">View full size</a></figcaption>
     </figure>
     <div class="workflow analysis-notes">
       <div><h3>Read the two plots.</h3><p>The upper lines compare the signal before and after the selected stage. The lower line shows the level change at each frequency, including stage gain. Switch to Limiter to compare post-clip with final output.</p></div>
