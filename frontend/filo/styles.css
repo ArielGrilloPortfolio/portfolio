@@ -472,3 +472,18 @@ figcaption {flex-wrap:wrap}
   .spec-strip,figcaption {font-size:.78rem}
   aside {padding:20px}
 }
+.lab-nav,.lab-actions a:first-child{color:var(--ember);font-weight:650}
+.lab-link{border:1px solid var(--ember);color:var(--ember)}
+.lab-link:hover{background:#ffb34e;color:#171410}
+.lab-feature{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center;margin:42px 0 0;padding:clamp(22px,3vw,44px);border:1px solid #62523a;background:linear-gradient(115deg,#2c241a,#191b17);border-radius:12px}
+.lab-feature .eyebrow{margin-bottom:14px}
+.lab-feature h2{font-size:clamp(30px,3.3vw,46px)}
+.lab-feature h2+p{color:var(--muted);max-width:54ch;margin:16px 0}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:600}
+.lab-figure{display:block;color:var(--paper);text-decoration:none;font:14px/1.5 Consolas,monospace}
+.lab-figure span,.lab-figure small{color:var(--muted);font-size:13px}
+.lab-figure div{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;margin:17px 0;color:#ffb34e}
+.lab-figure div+div{color:#a6d4bb}
+.lab-figure i{height:12px;background:linear-gradient(to right,currentColor 75.66%,#ffffff15 75.66%)}
+.lab-figure div+div i{background:linear-gradient(to right,currentColor 12.41%,#ffffff15 12.41%)}
+@media(max-width:850px){.lab-feature{grid-template-columns:1fr;gap:32px}.top{flex-wrap:wrap;gap:12px 20px}.lab-nav{order:1}.lab-figure small{font-size:12px}}

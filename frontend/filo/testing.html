@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we tested Filo 1.1.0 · Audio DSP Lab</title>
+<meta name="description" content="Explore 24 measurements of Filo and trace the design decisions behind its oversampling, peak control, CPU use and session migration.">
+<link rel="canonical" href="https://www.arielgrillo.es/filo/testing.html">
+<link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
+<link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/filo/pruebas.html">
+<meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
+<link rel="stylesheet" href="testing.css?v=110a">
+<script defer src="filo-110-data.js?v=110a"></script>
+<script defer src="testing.js?v=110a"></script>
+</head>
+<body>
+<header><a href="/filo/">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="es" href="pruebas.html">Leer en español ↗</a></header>
+<main>
+<section class="lead">
+<div><div class="kicker">Engineering notes &nbsp; / &nbsp; Filo 1.1.0</div>
+<h1>How we tested <em>Filo.</em></h1>
+<p>We sent a single 15.98 kHz tone through Filo. A second tone came back at <strong>3.85 kHz</strong>. Where did it come from, and could we turn it down without changing the limiter?</p>
+<p>Try switching from 8x to 1x. The orange line marks the unwanted component. Each setting shows a recording from the released plugin.</p>
+<a href="#data">Get the measurements ↓</a></div>
+<div class="scope">
+<div class="row"><span class="micro">Output spectrum</span><span class="micro">dBFS / kHz</span></div>
+<div class="controls">
+<label>Input tone<select id="tone"><option value="2969">15.98 kHz</option><option value="2261">12.17 kHz</option><option value="1493">8.04 kHz</option></select></label>
+<label>Input peak<select id="drive"><option value="1">0 dBFS</option><option value="2">+6.02 dBFS</option></select></label>
+</div>
+<div class="group" role="group" aria-label="Oversampling"><button data-mode="1">1x</button><button data-mode="2">2x</button><button data-mode="4">4x</button><button data-mode="8" aria-pressed="true">8x</button></div>
+<svg id="plot" role="img" aria-label="Measured spectrum"></svg>
+<output aria-live="polite">8x · −87.59 dBc</output>
+<small id="compare">1x reference · −24.34 dBc.</small>
+<small>Green shows the selected mode. Gray shows 1x. dBc measures the orange peak relative to the output tone. More negative means less of this component.</small>
+<noscript><a href="filo-110-measurements.csv">Download all 24 results</a></noscript>
+</div></section>
+<nav aria-label="Chapters"><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
+<article id="alias"><div><span class="kicker">01 / Signal path</span><h2>We tested each stage on its own.</h2>
+<p>The first clue came from Filo 1.0.5. We kept the input fixed and switched the clipper and limiter on and off.</p></div>
+<div><p>Clipping creates harmonics. At 44.1 kHz, the third harmonic of our tone lands near 47.95 kHz, beyond the 22.05 kHz limit. It folds back to 3.85 kHz. That is aliasing. We checked our analyzer against a clean pass-through and a known cubic distortion first.</p>
+<table><thead><tr><th>Filo 1.0.5 · Active stages</th><th>Folded third</th></tr></thead><tbody>
+<tr><td>Clipper</td><td>−24.34 dBc</td></tr><tr><td>Limiter</td><td>−87.68 dBc</td></tr><tr><td>Both</td><td>−24.34 dBc</td></tr></tbody></table>
+<small>15,983.02 Hz sine · 0 dBFS peak · 44.1 kHz</small>
+<p>The clipper dominated this test. We kept the limiter algorithm and tried running the clipper at up to 16 times the session rate, filtering before returning to the original rate.</p>
+<h3>Why start at 8x?</h3>
+<p>In the example above, 2x already removes most of that single peak. A wider set of high-frequency tests on the experimental CLAP exposed other folded components. We compared the worst one in each mode with the cost of processing a frame.</p>
+<table><thead><tr><th>Mode</th><th>Worst fold</th><th>Cycles/frame</th></tr></thead><tbody>
+<tr><td>1x</td><td>−11.84 dBc</td><td>1269</td></tr>
+<tr><td>2x</td><td>−21.89 dBc</td><td>1342</td></tr>
+<tr><td>4x</td><td>−35.14 dBc</td><td>1476</td></tr>
+<tr><td>8x</td><td>−80.20 dBc</td><td>1775</td></tr></tbody></table>
+<small>Prototype · single offline instance · median cycles with static controls across 36 cases per mode. Timings depend on the machine.</small>
+<p>8x gave the strongest suppression here and used about 40% more cycles than 1x. We made it the default and kept all four options for sessions with less CPU headroom.</p></div></article>
+<article id="peaks"><div><span class="kicker">02 / Peak control</span><h2>A quieter artifact revealed another problem.</h2>
+<figure><a href="assets/filo-110-reduction.png"><img width="1120" height="710" loading="lazy" src="assets/filo-110-reduction.png" alt="Filo 1.1.0 · Reduction · 8x"></a><figcaption>Release editor showing gain reduction on synthetic percussion.</figcaption></figure></div>
+<div><p>A filtered waveform can crest between samples. We estimated those peaks and tested the same lookahead gain correction in two places, before and after the original limiter.</p>
+<div class="stat">86 / 130 → 0 / 130</div>
+<p>Cases above the reconstructed ceiling when the correction moved from before to after the limiter. These were mono 8x experiments at factory settings. Without makeup gain, both positions had zero overshoots.</p>
+<p>We put the correction last. There was a cost. In this experiment RMS level fell by up to 1.26 dB. A finite set of reconstructed peaks cannot guarantee a true-peak ceiling for every signal.</p>
+<details open><summary>What stopped the first integration?</summary>
+<dl><div><dt>Bypass</dt><dd>Subtracting the delayed input left a residual peaking at −21.06 dBFS. After correcting alignment, the dry signal cancelled exactly.</dd></div>
+<div><dt>Automation</dt><dd>An abrupt threshold move produced a −4.25 dBFS sample step. After smoothing, the largest control step in the repeat test was −45.04 dBFS.</dd></div>
+<div><dt>Moving ceiling</dt><dd>We measured a 0.289 dB overshoot just before the ceiling rose. The revised protection left at least 0.223 dB of headroom in the repeat test.</dd></div>
+<div><dt>Quality changes</dt><dd>A fade alone left the 1x path vulnerable. We filtered that path and used a 5 ms transition with the same delay in every mode.</dd></div></dl></details></div></article>
+<article id="music"><div><span class="kicker">03 / Listening</span><h2>Could we hear it in music?</h2><p>Five recordings. Four modes. Two input levels. We matched all 40 renders to −18 LUFS integrated so a louder example would have less influence on the comparison.</p></div>
+<div><p>We subtracted each level-matched render from its 8x counterpart. The table shows the median level of the difference relative to the reference. Driving Filo harder increased the difference across all three comparisons.</p>
+<table><thead><tr><th>Input peak</th><th>1x</th><th>2x</th><th>4x</th></tr></thead><tbody><tr><td>0 dBFS</td><td>−65.52</td><td>−91.56</td><td>−112.06</td></tr><tr><td>+6 dBFS</td><td>−45.37</td><td>−68.58</td><td>−87.82</td></tr></tbody></table>
+<small>Relative RMS difference in dB · experimental CLAP · 8x reference. The residual includes all changes in the signal.</small>
+<p>We also built a blind ABX player. The listener could replay A and B, then decide which matched a hidden X. In one headphone session the deliberately exaggerated aliasing control was obvious, while ordinary music comparisons often felt like guessing.</p>
+<p><strong>We found measurable differences. We did not establish a reliable listening preference for 8x.</strong></p></div></article>
+<article id="cpu"><div><span class="kicker">04 / Performance</span><h2>What happens when the mix gets busy?</h2><p>A processor can be fast on average and still miss an audio deadline. We timed complete blocks, including the workers, mix and master.</p></div>
+<div><p>Early tests exposed late blocks at 32 and 64 samples with multiple instances. We timed individual stages, optimized the filters and peak detector, and tested two ways to choose CPU instructions on a hybrid Windows machine.</p>
+<table><thead><tr><th>RC2 · Scheduling</th><th>Adaptive</th><th>Fixed AVX2</th></tr></thead><tbody><tr><td>Windows</td><td>0</td><td>0</td></tr><tr><td>Forced rotation</td><td>87</td><td>70</td></tr></tbody></table>
+<small>Late blocks out of 27,648 per strategy and condition. Simulated 4, 8 and 16 stereo tracks plus a master at 8x. Four workers, 48 or 96 kHz, 128 or 256 samples at 48 kHz and 256 at 96 kHz.</small>
+<p>Fixed AVX2 helped when we forced workers to rotate between performance and efficiency cores every 32 blocks. With Windows scheduling, adaptive mode already chose AVX2 on 99.98% of calls and neither option consistently won on slow blocks. We kept adaptive selection.</p>
+<p>These offline deadlines measure processing time. A real session also depends on the driver, other plugins and the host.</p></div></article>
+<article id="release"><div><span class="kicker">05 / Release checks</span><h2>Would an old mix still open?</h2>
+<p>We shipped the candidate under a separate ID for side-by-side testing. The final build restored the original Filo identity so existing projects could find it.</p></div>
+<div><dl>
+<div><dt>Timing</dt><dd>With both stages off and gains at unity, the RC2 impulse returned exactly 288 samples later in all 20 combinations of four modes and five rates from 44.1 to 192 kHz. That delay is 6 ms at 48 kHz.</dd></div>
+<div><dt>Session recall</dt><dd>The final CLAP loaded 256 states generated by 1.0.5. All ten settings survived, Quality started at 8x, and all 256 states reopened after saving the eleventh control. The new processing can change the sound. Back up the project before saving.</dd></div>
+<div><dt>Audio parity</dt><dd>The release matched RC2 bit for bit over 493,440 stereo frames per processing path, with automatic selection, SSE2 and AVX2. This comparison included automated changes.</dd></div>
+<div><dt>REAPER</dt><dd>Manual checks covered the editor, bypass, delay compensation, automation and reopening sessions. RC2 was tested in REAPER 7.83 on Windows x64 at 96 kHz with a 1024-sample buffer. A separate manual migration check followed the final update. Other host and hardware combinations may behave differently.</dd></div></dl></div></article>
+<article id="data"><div><span class="kicker">06 / Audio DSP Lab</span><h2>Check the numbers.</h2><p>These files cover the interactive spectrum at the top. The other sections summarize development tests from different builds.</p></div>
+<div><p>We measured the Windows x64 CLAP 1.1.0 twice. All 24 captures matched byte for byte. The ZIP contains the raw samples, CSV, instructions and a short Python script that independently recalculates both frequency bins.</p>
+<div class="links"><a download href="filo-110-measurements.csv">Results · CSV ↓</a><a download href="filo-110-evidence.zip">Samples and verifier · ZIP ↓</a></div>
+<details><summary>Reproduce the spectrum test</summary>
+<ol><li>Use factory settings except Quality, stereo float32 at 44,100 Hz and 256 samples per block. Feed both channels the same sine at bins 1493, 2261 or 2969 of an 8192-point transform. Use a linear peak of 1 or 2. The second deliberately overloads the input. Keep monitoring muted.</li>
+<li>Discard 16,384 samples, then capture 8192. Compute the rectangular-window FFT. For input bin k, the folded third is at <code>abs((3k + 4096) mod 8192 − 4096)</code>.</li>
+<li>Subtract the carrier level in dBFS from the folded level in dBFS. The chart keeps the strongest bin per group of 16 for display. The orange marker uses the exact bin. Other artifacts can remain.</li></ol>
+<p>To verify the downloaded captures, extract the ZIP and run <code>python verify.py</code> (Python 3).</p></details></div></article>
+</main><footer><a href="/filo/">← Back to Filo</a><a href="/filo/#download">Download Filo 1.1.0 ↗</a></footer>
+</body></html>

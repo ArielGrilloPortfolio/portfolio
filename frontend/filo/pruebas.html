@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo probamos Filo 1.1.0 · Audio DSP Lab</title>
+<meta name="description" content="Explorá 24 mediciones de Filo y las decisiones sobre sobremuestreo, picos, consumo de CPU y migración de sesiones.">
+<link rel="canonical" href="https://www.arielgrillo.es/filo/pruebas.html">
+<link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
+<link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/filo/pruebas.html">
+<meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
+<link rel="stylesheet" href="testing.css?v=110a">
+<script defer src="filo-110-data.js?v=110a"></script>
+<script defer src="testing.js?v=110a"></script>
+</head>
+<body>
+<header><a href="/filo/">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="en" href="testing.html">Read in English ↗</a></header>
+<main>
+<section class="lead">
+<div><div class="kicker">Cuaderno de desarrollo &nbsp; / &nbsp; Filo 1.1.0</div>
+<h1>Cómo probamos <em>Filo.</em></h1>
+<p>Le enviamos a Filo un solo tono de 15,98 kHz. A la salida apareció otro de <strong>3,85 kHz</strong>. ¿De dónde salió y cómo podíamos bajarlo sin cambiar el limitador?</p>
+<p>Probá pasar de 8x a 1x. La línea naranja marca el componente no deseado. Cada ajuste muestra una captura de la versión publicada.</p>
+<a href="#data">Descargar las mediciones ↓</a></div>
+<div class="scope">
+<div class="row"><span class="micro">Espectro de salida</span><span class="micro">dBFS / kHz</span></div>
+<div class="controls">
+<label>Tono de entrada<select id="tone"><option value="2969">15,98 kHz</option><option value="2261">12,17 kHz</option><option value="1493">8,04 kHz</option></select></label>
+<label>Pico de entrada<select id="drive"><option value="1">0 dBFS</option><option value="2">+6,02 dBFS</option></select></label>
+</div>
+<div class="group" role="group" aria-label="Oversampling"><button data-mode="1">1x</button><button data-mode="2">2x</button><button data-mode="4">4x</button><button data-mode="8" aria-pressed="true">8x</button></div>
+<svg id="plot" role="img" aria-label="Espectro medido"></svg>
+<output aria-live="polite">8x · −87,59 dBc</output>
+<small id="compare">Referencia 1x · −24,34 dBc.</small>
+<small>Verde indica el modo elegido y gris, la referencia 1x. Los dBc comparan el pico naranja con el tono de salida. Cuanto más negativo el valor, menor es ese componente.</small>
+<noscript><a href="filo-110-measurements.csv">Descargá los 24 resultados</a></noscript>
+</div></section>
+<nav aria-label="Capítulos"><a href="#alias">01 Aliasing</a><a href="#peaks">02 Picos</a><a href="#music">03 Escucha</a><a href="#cpu">04 CPU</a><a href="#release">05 Versión final</a><a href="#data">06 Datos</a></nav>
+<article id="alias"><div><span class="kicker">01 / Ruta de señal</span><h2>Probamos cada etapa por separado.</h2>
+<p>La primera pista surgió en Filo 1.0.5. Mantuvimos la entrada fija y activamos el clipper y el limitador por separado.</p></div>
+<div><p>El recorte genera armónicos. A 44,1 kHz, el tercer armónico del tono cae cerca de 47,95 kHz, por encima del límite de 22,05 kHz. Al plegarse vuelve a aparecer en 3,85 kHz. Eso es aliasing. Primero verificamos el analizador con una señal sin procesar y una distorsión cúbica conocida.</p>
+<table><thead><tr><th>Filo 1.0.5 · Etapas activas</th><th>Tercer armónico plegado</th></tr></thead><tbody>
+<tr><td>Clipper</td><td>−24,34 dBc</td></tr><tr><td>Limitador</td><td>−87,68 dBc</td></tr><tr><td>Ambas</td><td>−24,34 dBc</td></tr></tbody></table>
+<small>Seno de 15.983,02 Hz · pico de 0 dBFS · 44,1 kHz</small>
+<p>En esta prueba predominaba el clipper. Conservamos el algoritmo del limitador y probamos procesar el clipper hasta 16 veces más rápido que la frecuencia de la sesión, con filtrado antes de volver a la frecuencia original.</p>
+<h3>¿Por qué arrancar en 8x?</h3>
+<p>En el ejemplo de arriba, 2x ya reduce gran parte de ese pico. Un ensayo más amplio con el CLAP experimental reveló otros componentes plegados. Comparamos el peor de cada modo con el costo de procesar una muestra estéreo.</p>
+<table><thead><tr><th>Modo</th><th>Peor plegado</th><th>Ciclos por muestra</th></tr></thead><tbody>
+<tr><td>1x</td><td>−11,84 dBc</td><td>1269</td></tr>
+<tr><td>2x</td><td>−21,89 dBc</td><td>1342</td></tr>
+<tr><td>4x</td><td>−35,14 dBc</td><td>1476</td></tr>
+<tr><td>8x</td><td>−80,20 dBc</td><td>1775</td></tr></tbody></table>
+<small>Prototipo · una instancia offline · mediana de ciclos con controles fijos en 36 casos por modo. Los tiempos dependen del equipo.</small>
+<p>8x fue el que más redujo el aliasing en esta batería y usó cerca de un 40 % más de ciclos que 1x. Lo elegimos por defecto y dejamos los cuatro modos disponibles para sesiones con menos margen de CPU.</p></div></article>
+<article id="peaks"><div><span class="kicker">02 / Control de picos</span><h2>Al reducir el aliasing apareció otro problema.</h2>
+<figure><a href="assets/filo-110-reduction.png"><img width="1120" height="710" loading="lazy" src="assets/filo-110-reduction.png" alt="Filo 1.1.0 · Reduction · 8x"></a><figcaption>Editor final con reducción de ganancia sobre percusión sintética.</figcaption></figure></div>
+<div><p>Una señal filtrada puede alcanzar su máximo entre dos muestras. Estimamos esos picos y probamos la misma corrección anticipada de ganancia en dos lugares, antes y después del limitador original.</p>
+<div class="stat">86 / 130 → 0 / 130</div>
+<p>Casos que superaron el techo estimado al mover la corrección de antes a después del limitador. Usamos un prototipo mono a 8x con ajustes de fábrica. Sin ganancia de compensación, ninguna posición excedió el techo.</p>
+<p>Dejamos la corrección al final. En este experimento el nivel RMS llegó a bajar 1,26 dB. Una serie finita de picos reconstruidos no garantiza un techo de pico verdadero para cualquier señal.</p>
+<details open><summary>¿Qué frenó la primera integración?</summary>
+<dl><div><dt>Bypass</dt><dd>Al restar la entrada retardada quedó un residuo de hasta −21,06 dBFS. Tras corregir la alineación, la señal seca canceló por completo.</dd></div>
+<div><dt>Automatización</dt><dd>Un cambio brusco de umbral produjo un salto de −4,25 dBFS entre muestras. Después de suavizar los cambios, el mayor salto de los controles fue de −45,04 dBFS.</dd></div>
+<div><dt>Techo variable</dt><dd>Medimos un exceso de 0,289 dB justo antes de que subiera el techo. La protección revisada dejó al menos 0,223 dB de margen al repetir la prueba.</dd></div>
+<div><dt>Cambios de calidad</dt><dd>El fundido por sí solo dejaba pasar picos en 1x. Filtramos esa ruta y usamos una transición de 5 ms con la misma latencia en todos los modos.</dd></div></dl></details></div></article>
+<article id="music"><div><span class="kicker">03 / Escucha</span><h2>¿Se escuchaba en la música?</h2><p>Cinco grabaciones, cuatro modos y dos niveles de entrada. Igualamos los 40 renders a −18 LUFS integrados para reducir la influencia de las diferencias de volumen.</p></div>
+<div><p>Restamos cada render igualado de su equivalente en 8x. La tabla muestra la mediana del nivel de la diferencia respecto de la referencia. Al exigir más a Filo, aumentó la diferencia en las tres comparaciones.</p>
+<table><thead><tr><th>Pico inicial</th><th>1x</th><th>2x</th><th>4x</th></tr></thead><tbody><tr><td>0 dBFS</td><td>−65,52</td><td>−91,56</td><td>−112,06</td></tr><tr><td>+6 dBFS</td><td>−45,37</td><td>−68,58</td><td>−87,82</td></tr></tbody></table>
+<small>Diferencia RMS relativa en dB · CLAP experimental · referencia 8x. El residuo incluye todos los cambios de la señal.</small>
+<p>También desarrollamos un comparador ciego ABX. El oyente podía repetir A y B y decidir cuál coincidía con una X oculta. En una sesión con auriculares, el ejemplo de control con aliasing exagerado fue evidente, mientras que en varias comparaciones musicales la respuesta se sintió como una adivinanza.</p>
+<p><strong>Medimos diferencias. La escucha no demostró una preferencia fiable por 8x.</strong></p></div></article>
+<article id="cpu"><div><span class="kicker">04 / Rendimiento</span><h2>¿Qué pasa cuando se llena la sesión?</h2><p>Un procesador puede ser rápido en promedio y aun así llegar tarde. Medimos el tiempo del bloque completo, incluidos los hilos de trabajo, la mezcla y el máster.</p></div>
+<div><p>Las primeras pruebas mostraron atrasos con varias instancias y bloques de 32 y 64 muestras. Medimos cada etapa, optimizamos los filtros y el detector de picos y probamos dos formas de elegir instrucciones en una CPU híbrida con Windows.</p>
+<table><thead><tr><th>RC2 · Asignación</th><th>Adaptativa</th><th>AVX2 fija</th></tr></thead><tbody><tr><td>Windows</td><td>0</td><td>0</td></tr><tr><td>Rotación forzada</td><td>87</td><td>70</td></tr></tbody></table>
+<small>Bloques tardíos de 27.648 por estrategia y condición. Simulamos 4, 8 y 16 pistas estéreo más máster a 8x. Cuatro hilos, bloques de 128 o 256 muestras a 48 kHz y de 256 a 96 kHz.</small>
+<p>Forzar AVX2 ayudó cuando rotamos los hilos entre núcleos de rendimiento y eficiencia cada 32 bloques. Con Windows a cargo, el selector ya usaba AVX2 en el 99,98 % de las llamadas y ninguna opción ganó sistemáticamente en los bloques más lentos. Conservamos la selección adaptativa.</p>
+<p>Los plazos offline miden el tiempo de procesamiento. Una sesión real también depende del controlador, los demás plugins y el host.</p></div></article>
+<article id="release"><div><span class="kicker">05 / Validación final</span><h2>¿Volvería a abrir una mezcla anterior?</h2>
+<p>La candidata tuvo un identificador propio para compararla en paralelo. La versión final recuperó la identidad original de Filo para que los proyectos existentes pudieran encontrarla.</p></div>
+<div><dl>
+<div><dt>Latencia</dt><dd>Con ambas etapas apagadas y ganancias unitarias, RC2 devolvió el impulso intacto 288 muestras después en las 20 combinaciones de cuatro modos y cinco frecuencias entre 44,1 y 192 kHz. Son 6 ms a 48 kHz.</dd></div>
+<div><dt>Recuperación de ajustes</dt><dd>El CLAP definitivo cargó 256 estados generados con 1.0.5. Conservó los diez ajustes, inició Quality en 8x y recuperó los 256 estados tras guardar el undécimo control. El nuevo procesamiento puede cambiar el sonido. Hacé una copia del proyecto antes de guardar.</dd></div>
+<div><dt>Equivalencia de audio</dt><dd>La versión final coincidió bit a bit con RC2 en 493.440 muestras estéreo por ruta, con selección automática, SSE2 y AVX2. La comparación incluyó automatización.</dd></div>
+<div><dt>REAPER</dt><dd>Las pruebas manuales incluyeron interfaz, bypass, compensación de latencia, automatización y reapertura de sesiones. RC2 se probó en REAPER 7.83 para Windows x64 a 96 kHz con un buffer de 1024 muestras. Después de actualizar a la versión final se comprobó la migración manualmente. Otros hosts y equipos pueden dar resultados diferentes.</dd></div></dl></div></article>
+<article id="data"><div><span class="kicker">06 / Audio DSP Lab</span><h2>Revisá los números.</h2><p>Estos archivos corresponden al espectro interactivo del inicio. Las otras secciones resumen pruebas de desarrollo de distintas versiones.</p></div>
+<div><p>Medimos dos veces el CLAP 1.1.0 de Windows x64. Las 24 capturas coincidieron byte por byte. El ZIP incluye las muestras, el CSV, instrucciones y un script de Python que recalcula por separado ambos componentes.</p>
+<div class="links"><a download href="filo-110-measurements.csv">Resultados · CSV ↓</a><a download href="filo-110-evidence.zip">Muestras y verificador · ZIP ↓</a></div>
+<details><summary>Cómo reproducir la medición</summary>
+<ol><li>Usá los ajustes de fábrica salvo Quality, estéreo float32 a 44.100 Hz y bloques de 256 muestras. Enviá a ambos canales el mismo seno en las posiciones 1493, 2261 o 2969 de una transformada de 8192 puntos. Usá amplitud pico lineal 1 o 2. La segunda sobrecarga la entrada a propósito. Mantené silenciada la escucha.</li>
+<li>Descartá 16.384 muestras y capturá las 8192 siguientes. Calculá la FFT con ventana rectangular. Para la posición k, el tercer armónico plegado está en <code>abs((3k + 4096) mod 8192 − 4096)</code>.</li>
+<li>Restá el nivel del tono en dBFS al nivel del componente plegado en dBFS. El gráfico muestra el máximo de cada grupo de 16 posiciones. El marcador naranja usa la posición exacta. Pueden quedar otros artefactos.</li></ol>
+<p>Para verificar las capturas descargadas, extraé el ZIP y ejecutá <code>python verify.py</code> (Python 3).</p></details></div></article>
+</main><footer><a href="/filo/">← Volver a Filo</a><a href="/filo/#download">Descargar Filo 1.1.0 ↗</a></footer>
+</body></html>
