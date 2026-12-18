@@ -35,7 +35,16 @@
 <small>Green shows the selected mode. Gray shows 1x. dBc measures the orange peak relative to the output tone. More negative means less of this component.</small>
 <noscript><a href="filo-110-measurements.csv">Download all 24 results</a></noscript>
 </div></section>
-<nav aria-label="Chapters"><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
+<nav aria-label="Chapters"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
+<article id="lab"><div><span class="kicker">The test bench</span><h2>Audio DSP Lab</h2>
+<p>We built a local test host so we could change the code, replay the same signal and see exactly what moved. A change to a filter could be tested before it ever reached a session.</p>
+<p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
+<div><dl>
+<div><dt>01 / Generate repeatable inputs</dt><dd>Sine waves exposed aliasing. Impulses exposed delay. Bursts of seeded random samples stressed the peak detector. The same seed let us reproduce failures after every fix.</dd></div>
+<div><dt>02 / Run the processor and the plugin</dt><dd>We first isolated the C++ signal path. Then our CLAP host loaded the compiled plugin, sent stereo blocks, transport and automation events, saved its settings and reloaded them. This included work that a filter benchmark alone would miss.</dd></div>
+<div><dt>03 / Measure and repeat</dt><dd>Python analyzed the renders. Native timers separated upsampling, clipping, downsampling and peak detection. We repeated short-buffer tests and alternated the order of competing implementations to reduce timing bias.</dd></div>
+<div><dt>04 / Check the session</dt><dd>The lab ran without an audio device. We used a separate listening tool for blind comparisons and returned to a DAW for the editor, host bypass and project recall.</dd></div>
+</dl></div></article>
 <article id="alias"><div><span class="kicker">01 / Signal path</span><h2>We tested each stage on its own.</h2>
 <p>The first clue came from Filo 1.0.5. We kept the input fixed and switched the clipper and limiter on and off.</p></div>
 <div><p>Clipping creates harmonics. At 44.1 kHz, the third harmonic of our tone lands near 47.95 kHz, beyond the 22.05 kHz limit. It folds back to 3.85 kHz. That is aliasing. We checked our analyzer against a clean pass-through and a known cubic distortion first.</p>
@@ -71,10 +80,22 @@
 <p><strong>We found measurable differences. We did not establish a reliable listening preference for 8x.</strong></p></div></article>
 <article id="cpu"><div><span class="kicker">04 / Performance</span><h2>What happens when the mix gets busy?</h2><p>A processor can be fast on average and still miss an audio deadline. We timed complete blocks, including the workers, mix and master.</p></div>
 <div><p>Early tests exposed late blocks at 32 and 64 samples with multiple instances. We timed individual stages, optimized the filters and peak detector, and tested two ways to choose CPU instructions on a hybrid Windows machine.</p>
+<h3 id="simd">SSE2 vs. AVX2</h3>
+<p>These CPU instruction sets let Filo process several numbers at once. We ran identical audio through both paths on the same hybrid processor. The samples matched exactly. The time to finish a block depended on the core.</p>
+<table><thead><tr><th>Core</th><th>SSE2</th><th>AVX2</th><th>Adaptive</th></tr></thead><tbody>
+<tr><td>Performance (P)</td><td>93.45</td><td>66.70</td><td>67.50</td></tr>
+<tr><td>Efficiency (E)</td><td>170.60</td><td>145.40</td><td>170.45</td></tr>
+</tbody></table>
+<small>RC2 at 8x · 48 kHz · 128 samples. Microseconds per block, lower is faster. Median of 12 window medians per cell, two cores per class, 90,000 blocks per cell.</small>
+<p>AVX2 finished a typical block sooner on both core types. But on efficiency cores SSE2 missed 54 deadlines and AVX2 missed 61. Neither missed one on performance cores. Those rare events made it worth testing a whole mix before changing the selector.</p>
+<a href="filo-rc2-simd.csv" download>Download all timing windows · CSV ↓</a>
+<h3>Should we force AVX2 on every core?</h3>
+<p>On this machine the adaptive selector used AVX2 on performance cores and SSE2 on efficiency cores. We compared it with always using AVX2 as workers moved between cores.</p>
 <table><thead><tr><th>RC2 · Scheduling</th><th>Adaptive</th><th>Fixed AVX2</th></tr></thead><tbody><tr><td>Windows</td><td>0</td><td>0</td></tr><tr><td>Forced rotation</td><td>87</td><td>70</td></tr></tbody></table>
 <small>Late blocks out of 27,648 per strategy and condition. Simulated 4, 8 and 16 stereo tracks plus a master at 8x. Four workers, 48 or 96 kHz, 128 or 256 samples at 48 kHz and 256 at 96 kHz.</small>
 <p>Fixed AVX2 helped when we forced workers to rotate between performance and efficiency cores every 32 blocks. With Windows scheduling, adaptive mode already chose AVX2 on 99.98% of calls and neither option consistently won on slow blocks. We kept adaptive selection.</p>
-<p>These offline deadlines measure processing time. A real session also depends on the driver, other plugins and the host.</p></div></article>
+<p>These offline deadlines measure processing time. A real session also depends on the driver, other plugins and the host.</p>
+<details><summary>One hour of audio and a high-rate stress test</summary><p>At 48 kHz, four RC2 instances each processed one hour of audio offline without processing errors. Private memory grew by 80 KiB after the first minute. A separate single-instance timing sweep missed 2566 of 480,000 deadlines. Of those, 2337 occurred at 192 kHz. Completing a render and keeping up with a live session are different tests.</p></details></div></article>
 <article id="release"><div><span class="kicker">05 / Release checks</span><h2>Would an old mix still open?</h2>
 <p>We shipped the candidate under a separate ID for side-by-side testing. The final build restored the original Filo identity so existing projects could find it.</p></div>
 <div><dl>

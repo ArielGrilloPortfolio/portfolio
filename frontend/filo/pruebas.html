@@ -35,7 +35,16 @@
 <small>Verde indica el modo elegido y gris, la referencia 1x. Los dBc comparan el pico naranja con el tono de salida. Cuanto más negativo el valor, menor es ese componente.</small>
 <noscript><a href="filo-110-measurements.csv">Descargá los 24 resultados</a></noscript>
 </div></section>
-<nav aria-label="Capítulos"><a href="#alias">01 Aliasing</a><a href="#peaks">02 Picos</a><a href="#music">03 Escucha</a><a href="#cpu">04 CPU</a><a href="#release">05 Versión final</a><a href="#data">06 Datos</a></nav>
+<nav aria-label="Capítulos"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Picos</a><a href="#music">03 Escucha</a><a href="#cpu">04 CPU</a><a href="#release">05 Versión final</a><a href="#data">06 Datos</a></nav>
+<article id="lab"><div><span class="kicker">El banco de pruebas</span><h2>Audio DSP Lab</h2>
+<p>Desarrollamos un host local para cambiar el código, repetir la misma señal y ver exactamente qué cambió. Así pudimos evaluar cada ajuste de los filtros antes de incorporarlo a una sesión.</p>
+<p><a href="#simd">Ir a SSE2 vs. AVX2 ↓</a></p></div>
+<div><dl>
+<div><dt>01 / Generar entradas repetibles</dt><dd>Los senos revelaron el aliasing y los impulsos mostraron la latencia. Exigimos al detector de picos con ráfagas aleatorias. Fijar la semilla nos permitió reproducir los fallos después de cada corrección.</dd></div>
+<div><dt>02 / Probar el motor y el plugin</dt><dd>Primero aislamos el procesamiento en C++. Después el host CLAP cargó el plugin compilado, envió bloques estéreo, información de transporte y automatización, guardó los ajustes y los volvió a cargar. Así medimos también el trabajo que queda fuera de una prueba aislada de filtros.</dd></div>
+<div><dt>03 / Medir y repetir</dt><dd>Analizamos los renders con Python. Cronometramos por separado la subida de frecuencia, el recorte, la bajada de frecuencia y la detección de picos en código nativo. Repetimos las pruebas con buffers chicos y alternamos el orden de las implementaciones para reducir el sesgo.</dd></div>
+<div><dt>04 / Comprobar la sesión</dt><dd>El laboratorio funcionó sin dispositivo de audio. Usamos un comparador ciego para la escucha y volvimos al DAW para comprobar la interfaz, el bypass del host y la recuperación de proyectos.</dd></div>
+</dl></div></article>
 <article id="alias"><div><span class="kicker">01 / Ruta de señal</span><h2>Probamos cada etapa por separado.</h2>
 <p>La primera pista surgió en Filo 1.0.5. Mantuvimos la entrada fija y activamos el clipper y el limitador por separado.</p></div>
 <div><p>El recorte genera armónicos. A 44,1 kHz, el tercer armónico del tono cae cerca de 47,95 kHz, por encima del límite de 22,05 kHz. Al plegarse vuelve a aparecer en 3,85 kHz. Eso es aliasing. Primero verificamos el analizador con una señal sin procesar y una distorsión cúbica conocida.</p>
@@ -71,10 +80,22 @@
 <p><strong>Medimos diferencias. La escucha no demostró una preferencia fiable por 8x.</strong></p></div></article>
 <article id="cpu"><div><span class="kicker">04 / Rendimiento</span><h2>¿Qué pasa cuando se llena la sesión?</h2><p>Un procesador puede ser rápido en promedio y aun así llegar tarde. Medimos el tiempo del bloque completo, incluidos los hilos de trabajo, la mezcla y el máster.</p></div>
 <div><p>Las primeras pruebas mostraron atrasos con varias instancias y bloques de 32 y 64 muestras. Medimos cada etapa, optimizamos los filtros y el detector de picos y probamos dos formas de elegir instrucciones en una CPU híbrida con Windows.</p>
+<h3 id="simd">SSE2 vs. AVX2</h3>
+<p>Estos conjuntos de instrucciones permiten procesar varios números a la vez. Enviamos el mismo audio por ambas rutas en un procesador híbrido. Las muestras coincidieron bit a bit. El tiempo para completar cada bloque dependía del núcleo.</p>
+<table><thead><tr><th>Núcleo</th><th>SSE2</th><th>AVX2</th><th>Adaptativa</th></tr></thead><tbody>
+<tr><td>Rendimiento (P)</td><td>93,45</td><td>66,70</td><td>67,50</td></tr>
+<tr><td>Eficiencia (E)</td><td>170,60</td><td>145,40</td><td>170,45</td></tr>
+</tbody></table>
+<small>RC2 en 8x · 48 kHz · 128 muestras. Microsegundos por bloque, menos es más rápido. Mediana de las medianas de 12 ventanas por celda, dos núcleos por clase y 90.000 bloques por celda.</small>
+<p>AVX2 tardó menos en ambos tipos de núcleo para un bloque típico. Sin embargo, en los de eficiencia SSE2 registró 54 atrasos y AVX2 registró 61. En los de rendimiento ambas rutas terminaron a tiempo en todos los casos. Esos eventos poco frecuentes justificaban probar una mezcla antes de cambiar el selector.</p>
+<a href="filo-rc2-simd.csv" download>Descargar todas las ventanas de medición · CSV ↓</a>
+<h3>¿Convenía forzar AVX2 en todos los núcleos?</h3>
+<p>En este equipo, el selector adaptativo usaba AVX2 en los núcleos de rendimiento y SSE2 en los de eficiencia. Lo comparamos con AVX2 permanente mientras los hilos se movían entre núcleos.</p>
 <table><thead><tr><th>RC2 · Asignación</th><th>Adaptativa</th><th>AVX2 fija</th></tr></thead><tbody><tr><td>Windows</td><td>0</td><td>0</td></tr><tr><td>Rotación forzada</td><td>87</td><td>70</td></tr></tbody></table>
 <small>Bloques tardíos de 27.648 por estrategia y condición. Simulamos 4, 8 y 16 pistas estéreo más máster a 8x. Cuatro hilos, bloques de 128 o 256 muestras a 48 kHz y de 256 a 96 kHz.</small>
 <p>Forzar AVX2 ayudó cuando rotamos los hilos entre núcleos de rendimiento y eficiencia cada 32 bloques. Con Windows a cargo, el selector ya usaba AVX2 en el 99,98 % de las llamadas y ninguna opción ganó sistemáticamente en los bloques más lentos. Conservamos la selección adaptativa.</p>
-<p>Los plazos offline miden el tiempo de procesamiento. Una sesión real también depende del controlador, los demás plugins y el host.</p></div></article>
+<p>Los plazos offline miden el tiempo de procesamiento. Una sesión real también depende del controlador, los demás plugins y el host.</p>
+<details><summary>Una hora de audio y una prueba a alta frecuencia</summary><p>A 48 kHz, cuatro instancias de RC2 procesaron una hora de audio cada una sin errores de procesamiento, en modo offline. La memoria privada creció 80 KiB después del primer minuto. En otro ensayo de tiempos con una instancia hubo 2566 atrasos en 480.000 bloques. De ellos, 2337 ocurrieron a 192 kHz. Completar un render y sostener una sesión en vivo son pruebas distintas.</p></details></div></article>
 <article id="release"><div><span class="kicker">05 / Validación final</span><h2>¿Volvería a abrir una mezcla anterior?</h2>
 <p>La candidata tuvo un identificador propio para compararla en paralelo. La versión final recuperó la identidad original de Filo para que los proyectos existentes pudieran encontrarla.</p></div>
 <div><dl>
