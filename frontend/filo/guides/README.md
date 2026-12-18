@@ -1,6 +1,6 @@
-# Filo 1.0.5
+# Filo 1.1.0
 
-Filo is a Windows x64 CLAP effect for mono and stereo tracks. The clipper trims individual peaks first. The stereo-linked limiter then applies a shared gain envelope to both channels. Each stage has an independent Active switch. Both bypassed stages pass the dry signal after the 3 ms transition.
+Filo is a Windows x64 CLAP effect for mono and stereo tracks. The clipper trims individual peaks first. The stereo-linked limiter then applies a shared gain envelope to both channels. Each stage has an independent Active switch. Both bypassed stages pass the dry signal with latency compensation handled by the host.
 
 ## Controls
 
@@ -10,7 +10,15 @@ Filo is a Windows x64 CLAP effect for mono and stereo tracks. The clipper trims 
 | Limiter | Threshold −24 to 0 dB, Ceiling −18 to 0 dB, Release 1–100 dB/s |
 | Constant gain | Couples Threshold and Ceiling edits in the editor, preserving their difference within their ranges. Host automation sets each parameter independently. |
 
-The clipper has a symmetric hard or quadratic soft knee. The limiter has immediate attack, a sample-peak ceiling and constant-rate release. Its makeup gain is the difference between ceiling and threshold. Both stages run at the host sample rate with zero reported latency. Intersample peaks may exceed the ceiling.
+The clipper has a symmetric hard or quadratic soft knee. Use Quality in the header to cycle between 1x, 8x (default), 2x and 4x. Higher oversampling can reduce aliasing at increased CPU cost. Every mode reports 288 samples of latency (6 ms at 48 kHz), including when both stages are off. Intersample peaks may exceed the ceiling.
+
+## Changelog
+
+### 1.1.0
+
+- Added oversampling, lookahead and adaptive CPU dispatch from RC2. The reported tail is 512 samples.
+- Added Quality as parameter 10 with sample-offset automation. The original ten controls retain their IDs and block-rate automation.
+- Kept the original Filo CLAP identity. Sessions saved with 1.0.5 restore all ten settings with Quality at 8x. Expect changes in sound, CPU load and timing compared with 1.0.5.
 
 ## Output loudness
 

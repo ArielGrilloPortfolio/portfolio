@@ -254,7 +254,7 @@ figcaption span {
 }
 .delta-key small {
   display:block;
-  font-size:8px;
+  font-size:11px;
   letter-spacing:.1em;
   color:var(--muted);
   margin-top:7px
@@ -362,7 +362,7 @@ footer {
     padding-top:50px
   }
   h1 {
-    font-size:76px
+    font-size:clamp(54px,7vw,66px)
   }
   .cards article {
     padding:22px
@@ -459,7 +459,7 @@ footer {
 .product {transform:none}
 .picture {display:block}
 figcaption {flex-wrap:wrap}
-.analysis {border-top:1px solid var(--line)}
+.history {border-top:1px solid var(--line)}
 .analyzer-detail {aspect-ratio:1068/300;position:relative}
 .analyzer-detail img {position:absolute;width:104.87%;max-width:none;left:-2.44%;top:-23.33%}
 .analysis-notes {margin-top:32px}
@@ -467,6 +467,10 @@ figcaption {flex-wrap:wrap}
 .cards article:nth-child(2) .number {color:#a3c2a9}
 @media (max-width:700px) {
   h1 {font-size:clamp(54px,13vw,72px)}
-  .spec-strip {letter-spacing:.05em;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .spec-strip {letter-spacing:.05em;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
   .analysis-notes {margin-top:24px}
+  .actions,.download-links {row-gap:14px}
+  .button {width:100%;justify-content:center;text-align:center}
+  .spec-strip,figcaption {font-size:.78rem}
+  aside {padding:20px}
 }
