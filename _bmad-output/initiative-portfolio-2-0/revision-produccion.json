@@ -1,0 +1,86 @@
+[
+  {
+    "lens": "edge-case-hunter",
+    "location": "frontend/languages.js:11-21",
+    "trigger_condition": "Volver al caso de fútbol con Globant y Adevinta abiertos y cambiar de idioma",
+    "guard_snippet": "Priorizar el caso visible seleccionado y probar en ambos sentidos",
+    "potential_consequence": "Se abre Adevinta y se pierde la posición"
+  },
+  {
+    "lens": "verification-gap",
+    "location": "tooling/scripts/e01.cjs:155-172",
+    "trigger_condition": "Solo se comprueba el href de Trama y GoalTracker",
+    "guard_snippet": "Interceptar la navegación con clic y Enter",
+    "potential_consequence": "Un bloqueo de interacción pasaría inadvertido"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:4",
+    "trigger_condition": "Favicon vacío",
+    "guard_snippet": "Añadir icono propio",
+    "potential_consequence": "Pestaña difícil de reconocer"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:16",
+    "trigger_condition": "Vista previa de Filo para la portada",
+    "guard_snippet": "Diseñar imagen del portfolio",
+    "potential_consequence": "Confusión de marca"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:16",
+    "trigger_condition": "Falta og:image:alt",
+    "guard_snippet": "Describir la imagen en cada idioma",
+    "potential_consequence": "Vista previa sin descripción alternativa"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:149",
+    "trigger_condition": "Trama y GoalTracker llevan fuera del sitio",
+    "guard_snippet": "Identificar ambos destinos externos",
+    "potential_consequence": "Salida inesperada"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:181",
+    "trigger_condition": "JPEG único para GoalTracker",
+    "guard_snippet": "Medir variantes adaptables",
+    "potential_consequence": "Posible transferencia excesiva en móvil"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:189",
+    "trigger_condition": "Laboratorio enlazado con index.html",
+    "guard_snippet": "Usar la URL canónica",
+    "potential_consequence": "Métricas divididas"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:197",
+    "trigger_condition": "Experiencias plegadas",
+    "guard_snippet": "Mostrar cantidad de casos",
+    "potential_consequence": "Casos difíciles de descubrir"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:208",
+    "trigger_condition": "Flechas en nombres de enlaces",
+    "guard_snippet": "Ocultar símbolos decorativos a tecnologías de asistencia",
+    "potential_consequence": "Lectura redundante"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:279",
+    "trigger_condition": "Grafía .Net",
+    "guard_snippet": "Normalizar a .NET",
+    "potential_consequence": "Inconsistencia editorial"
+  },
+  {
+    "lens": "adversarial",
+    "location": "frontend/index.html:428",
+    "trigger_condition": "Alternancia de voseo y tuteo",
+    "guard_snippet": "Unificar tratamiento",
+    "potential_consequence": "Cambio de tono"
+  }
+]

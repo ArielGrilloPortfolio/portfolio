@@ -104,3 +104,7 @@ Conservar el sitio estático. E01 y E02 comparten la portada con E03 y E04. E05 
 ## Cierre de implementación
 
 Las siete épicas y 22 historias están terminadas. La [validación final de E05](tickets/epic-idiomas/evidencia/validacion-final.md) cubre el hallazgo 27. La publicación y las verificaciones en la VPS se tramitan por separado.
+
+## Cierre en producción
+
+El 19 de diciembre de 2026 se cerró Portfolio 2.0 tras comprobar la revisión publicada cd2b25b. Se conserva el estado done de las siete épicas y sus 22 historias. El [informe de cierre](../../docs/portfolio-2-0-cierre.md) registra el defecto de navegación entre idiomas que pasa a mantenimiento y las mejoras opcionales.
