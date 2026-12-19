@@ -1,0 +1,44 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Navegar desde un teléfono"
+description = "The homepage shall keep the title visible below the navigation bar."
+verify = "Comprobar nombre y menú a 320, 390, 768 y 1440 px, Escape y foco."
+covers = ["E01-REQ-01"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e01-movil.md"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Volver a una sección"
+description = "The browser shall restore the destination section after back navigation."
+verify = "Abrir Experiencia y Proyectos, volver y recargar con movimiento reducido."
+covers = ["E01-REQ-02"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e01-movil.md"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Explorar tarjetas con carga diferida"
+description = "The homepage shall transfer less than one megabyte of median initial resources at 390 pixels."
+verify = "Medir tres cargas limpias, decodificar imágenes y probar ratón y Enter."
+covers = ["E01-REQ-03"]
+okrs = ["OKR-1"]
+invariants = ["INV-1"]
+after = []
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e01-movil.md"]

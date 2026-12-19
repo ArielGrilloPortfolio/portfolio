@@ -1,6 +1,6 @@
 # E01 · Pruebas locales de portada
 
-Chrome local, raíz frontend en 127.0.0.1, altura 844 px y escala 1. Para repetir, ejecutar `node tooling/scripts/e01.cjs` desde la raíz con Python, Chrome y playwright-core disponible en NODE_PATH.
+Chrome local, raíz frontend en 127.0.0.1, altura 844 px y escala 1. Para repetir las comprobaciones históricas en la revisión ea3b557fa43720bde69214b523309351ca075a61, ejecutar `node tooling/scripts/e01.cjs` desde la raíz con Python, Chrome y playwright-core disponible en NODE_PATH.
 
 ## Transferencia inicial a 390 px
 
