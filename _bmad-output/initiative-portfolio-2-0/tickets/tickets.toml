@@ -1,0 +1,55 @@
+[[epic]]
+id = 1
+slug = "epic-movil"
+title = "Navegación móvil y rendimiento"
+description = "El visitante puede leer el nombre, ir a Contacto y explorar proyectos sin descargar todas las imágenes de entrada."
+covers = ["CAP-1"]
+okrs = ["OKR-1"]
+after = []
+
+[[epic]]
+id = 2
+slug = "epic-identidad"
+title = "Identidad visual y rediseño de portada"
+description = "El visitante identifica a Ariel, su especialidad y los caminos hacia la experiencia profesional y los proyectos."
+covers = ["CAP-2"]
+okrs = ["OKR-2"]
+after = [{ epic = 1, needs = "Navegación móvil operativa y presupuesto de carga medido" }]
+
+[[epic]]
+id = 3
+slug = "epic-trayectoria"
+title = "Presentación profesional y casos de estudio"
+description = "Quien evalúa el perfil puede distinguir responsabilidades, decisiones técnicas y resultados respaldados."
+covers = ["CAP-3"]
+okrs = ["OKR-3"]
+after = []
+
+[[epic]]
+id = 4
+slug = "epic-productos"
+title = "Productos y Audio DSP Lab"
+description = "El visitante llega desde la portada a cada producto y puede contrastar la propuesta de audio con mediciones."
+covers = ["CAP-4"]
+okrs = ["OKR-4"]
+after = [{ epic = 2, needs = "Componentes y jerarquía de portada acordados" }]
+
+[[epic]]
+id = 5
+slug = "epic-idiomas"
+title = "Internacionalización, SEO y accesibilidad"
+description = "El visitante puede encontrar la página adecuada, entender su idioma y recorrerla con tecnologías de asistencia."
+covers = ["CAP-5"]
+okrs = ["OKR-5"]
+after = [{ epic = 2, needs = "Componentes y jerarquía de portada acordados" }]
+
+[[epic]]
+id = 6
+slug = "epic-entrega"
+title = "Pruebas automatizadas y despliegue robusto"
+description = "El equipo detecta regresiones antes de publicar y puede recuperar la configuración anterior si falla una entrega."
+covers = ["CAP-6"]
+okrs = ["OKR-6"]
+after = []
+
+
