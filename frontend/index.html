@@ -1,410 +1,365 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <link rel="icon" href="data:,">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=e01">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
-    <!-- Navegación -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#inicio" class="nav-logo">Mi Portfolio</a>
-            <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menú</button>
-            <ul class="nav-menu" id="menu">
-                <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
-                <li class="nav-item"><a href="#acerca" class="nav-link">Acerca de</a></li>
-                <li class="nav-item"><a href="#experiencia_compañias" class="nav-link">Experiencia en compañías</a></li>
-                <li class="nav-item"><a href="#proyectos_personales" class="nav-link">Proyectos personales</a></li>
-                <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Sección Inicio -->
-    <section tabindex="-1" id="inicio" class="section hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Hola, soy Ariel Grillo</h1>
-            <p class="hero-subtitle">Arquitecto .Net | Team Leader</p>
-            <p class="hero-description">Construyendo soluciones innovadoras y experiencias digitales excepcionales</p>
-            <p class="hero-description">Soy arquitecto de software y líder de proyectos tecnológicos con más de 20 años de experiencia diseñando, desarrollando e implementando sistemas backend escalables y robustos. A lo largo de mi carrera he trabajado desde la concepción técnica hasta la ejecución y entrega, liderando equipos multidisciplinares y gestionando productos desde etapas tempranas hasta producción.
-Mi enfoque combina una profunda comprensión técnica con habilidades de liderazgo: facilito la colaboración efectiva entre desarrolladores, producto y partes interesadas para transformar ideas complejas en soluciones de software eficientes.
-Además de mi trayectoria en tecnología, soy músico y compositor activo, con varias piezas publicadas en plataformas digitales, lo que refleja mi creatividad, disciplina y capacidad para gestionar proyectos artísticos independientes.</p>
-            <a href="#experiencia_compañias" class="cta-button">Ver mi experiencia en compañías</a>
-            <a href="#proyectos_personales" class="cta-button">Ver mis proyectos personales</a>
-        </div>
-    </section>
-
-    <!-- Sección Acerca de -->
-    <section tabindex="-1" id="acerca" class="section about">
-        <div class="container">
-            <h2 class="section-title">Acerca de mí</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        Arquitecto de software con más de 20 años de experiencia en diseño e implementación de soluciones backend escalables. 
-                        Mi especialidad es la arquitectura de microservicios con enfoque DDD (Domain-Driven Design) y desarrollo de aplicaciones robustas en entorno .NET.
-                    </p>
-                    <p>
-                        Mi fortaleza es transformar ideas complejas en soluciones técnicas eficientes, liderando equipos multidisciplinares y asegurando calidad arquitectónica en cada entrega.
-                    </p>
-                    <div class="skills">
-                        <h3>Habilidades Técnicas</h3>
-                        <ul class="skills-list">
-                            <li>.NET / .NET Core</li>
-                            <li>C#</li>
-                            <li>ASP.NET MVC</li>
-                            <li>Web API / REST</li>
-                            <li>Microservicios</li>
-                            <li>DDD</li>
-                            <li>Azure Cloud</li>
-                            <li>SQL Server</li>
-                            <li>PostgreSQL</li>
-                            <li>Entity Framework</li>
-                            <li>Java / Kotlin</li>
-                            <li>Docker</li>
-                            <li>Kafka / EDA</li>
-                            <li>AWS</li>
-                            <li>Git / TFS</li>
-                            <li>Design Patterns</li>
-                            <li>Technical Leadership</li>
-                            <li>Architecture Design</li>
-                        </ul>
-                    </div>
-                </div>
+    <head>
+        <link rel="icon" href="data:," />
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Ariel Grillo · Software y audio DSP</title>
+        <link rel="stylesheet" href="styles.css?v=e02" />
+    </head>
+    <body>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#inicio" class="nav-logo">
+                    <svg
+                        class="mark"
+                        viewBox="0 0 36 36"
+                        aria-hidden="true"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="4"
+                    >
+                        <path d="M2 30L15 5L28 30H15L20 20H34V31"></path>
+                    </svg>
+                    Ariel Grillo
+                </a>
+                <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden="">
+                    Menú
+                </button>
+                <ul class="nav-menu" id="menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#proyectos_personales" class="nav-link">Proyectos</a></li>
+                    <li><a href="#experiencia_compañias" class="nav-link">Experiencia</a></li>
+                    <li><a href="#acerca" class="nav-link">Perfil</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
             </div>
-        </div>
-    </section>
-
-    <!-- Sección Experiencia en compañías -->
-    <section tabindex="-1" id="experiencia_compañias" class="section projects">
-        <div class="container">
-            <h2 class="section-title">Experiencia en diferentes compañías</h2>
-            <div class="projects-grid">
-                <!-- Proyecto 1 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto1-480.webp">
-                        <img src="images/proyecto1.jpg"
-                             width="500" height="300" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">.NET Architect - Globant</h3>
-                        <p class="project-description">
-                            Arquitecto de software orientado a DDD y arquitectura de microservicios en entorno .NET con cloud Azure. Liderazgo técnico de equipos multidisciplinares.
+        </nav>
+        <main>
+            <section tabindex="-1" id="inicio" class="section hero">
+                <div class="intro">
+                    <div class="copy">
+                        <p class="kicker">Software y audio DSP</p>
+                        <h1>Ariel Grillo<span>.</span></h1>
+                        <p class="lead">Arquitecto .NET, líder técnico y músico</p>
+                    </div>
+                    <div class="summary">
+                        <p class="bio">
+                            Llevo más de 20 años diseñando sistemas distribuidos y liderando equipos. Como
+                            músico, desarrollo plugins de audio y herramientas para explorar la armonía.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">.NET</span>
-                            <span class="tech-badge">Azure</span>
-                            <span class="tech-badge">DDD</span>
-                            <span class="tech-badge">Microservices</span>
+                        <div class="actions">
+                            <a href="#proyectos_personales" class="cta-button">
+                                Explorar proyectos
+                                <span aria-hidden="true">↓</span>
+                            </a>
+                            <a href="#experiencia_compañias" class="cta-button">
+                                Ver experiencia
+                                <span aria-hidden="true">↓</span>
+                            </a>
                         </div>
-                        <a href="#" class="project-link">Nov 2024 - Presente →</a>
                     </div>
                 </div>
-
-                <!-- Proyecto 2 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto2-480.webp">
-                        <img src="images/proyecto2.jpg"
-                             width="500" height="300" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Software Architect - GRUPO SOLUTIO</h3>
-                        <p class="project-description">
-                            Arquitecto de soluciones para Sportian, La Liga Tech y Globant. Diseño de soluciones en entorno .Net e infraestructura Azure Cloud.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">.NET</span>
-                            <span class="tech-badge">Azure Cloud</span>
-                            <span class="tech-badge">Architecture</span>
-                        </div>
-                        <a href="#" class="project-link">Mar 2024 - Oct 2024 →</a>
+            </section>
+            <section tabindex="-1" id="proyectos_personales" class="section projects">
+                <div class="container">
+                    <h2 class="section-title">Proyectos</h2>
+                    <div class="projects-grid">
+                        <a href="filo/" class="product">
+                            <picture>
+                                <source
+                                    type="image/webp"
+                                    srcset="images/filo-portada-420.webp 420w, images/filo-portada.webp 840w"
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img src="images/filo-portada.jpg" alt="" loading="lazy" />
+                            </picture>
+                            <div>
+                                <h3>Filo</h3>
+                                <span>Clipper y limitador</span>
+                            </div>
+                        </a>
+                        <a href="temple/" class="product">
+                            <picture>
+                                <source
+                                    type="image/webp"
+                                    srcset="
+                                        images/temple-portada-420.webp 420w,
+                                        images/temple-portada.webp     840w
+                                    "
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img src="images/temple-portada.jpg" alt="" loading="lazy" />
+                            </picture>
+                            <div>
+                                <h3>Temple</h3>
+                                <span>Compresor de bus estéreo · Candidato</span>
+                            </div>
+                        </a>
+                        <a href="brasa/" class="product">
+                            <picture>
+                                <source
+                                    type="image/webp"
+                                    srcset="
+                                        images/brasa-portada-420.webp 420w,
+                                        images/brasa-portada.webp     840w
+                                    "
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img src="images/brasa-portada.jpg" alt="" loading="lazy" />
+                            </picture>
+                            <div>
+                                <h3>Brasa</h3>
+                                <span>Saturación · Candidato</span>
+                            </div>
+                        </a>
+                        <a href="firulet-map/" class="product">
+                            <picture>
+                                <source
+                                    type="image/webp"
+                                    srcset="
+                                        images/firulet-map-portada-420.webp 420w,
+                                        images/firulet-map-portada.webp     840w
+                                    "
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img src="images/firulet-map-portada.jpg" alt="" loading="lazy" />
+                            </picture>
+                            <div>
+                                <h3>FIRULET MAP</h3>
+                                <span>Mapa de notas para guitarra</span>
+                            </div>
+                        </a>
+                        <a href="https://trama.arielgrillo.es" class="product">
+                            <picture>
+                                <source
+                                    type="image/webp"
+                                    srcset="
+                                        images/trama-laboratorio-portada-420.webp 420w,
+                                        images/trama-laboratorio-portada.webp     840w
+                                    "
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img
+                                    class="trama"
+                                    src="images/trama-laboratorio-portada.jpg"
+                                    alt=""
+                                    loading="lazy"
+                                />
+                            </picture>
+                            <div>
+                                <h3>Trama</h3>
+                                <span>Laboratorio de armonía</span>
+                            </div>
+                        </a>
+                        <a href="https://www.goaltracker.es" class="product">
+                            <picture>
+                                <source
+                                    type="image/png"
+                                    srcset="
+                                        images/goal-tracker-portada-420.png  420w,
+                                        images/goal-tracker-portada.png     1054w
+                                    "
+                                    sizes="(max-width:360px) 90vw, (max-width:930px) 45vw, min(30vw,415px)"
+                                />
+                                <img src="images/goal-tracker-portada.jpg" alt="" loading="lazy" />
+                            </picture>
+                            <div>
+                                <h3>Goal Tracker</h3>
+                                <span>Gestión de objetivos y proyectos</span>
+                            </div>
+                        </a>
+                    </div>
+                    <a class="lab" href="/audio-dsp-lab/index.html">Audio DSP Lab · Pruebas y mediciones →</a>
+                </div>
+            </section>
+            <section tabindex="-1" id="experiencia_compañias" class="section projects">
+                <div class="container">
+                    <h2 class="section-title">Experiencia profesional</h2>
+                    <div class="projects-grid">
+                        <details>
+                            <summary>
+                                <span>Nov 2024 - Presente</span>
+                                <strong>.NET Architect - Globant</strong>
+                            </summary>
+                            <p class="project-description">
+                                Arquitecto de software orientado a DDD y arquitectura de microservicios en
+                                entorno .NET con cloud Azure. Liderazgo técnico de equipos multidisciplinares.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">.NET</span>
+                                <span class="tech-badge">Azure</span>
+                                <span class="tech-badge">DDD</span>
+                                <span class="tech-badge">Microservices</span>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span>Mar 2024 - Oct 2024</span>
+                                <strong>Software Architect - GRUPO SOLUTIO</strong>
+                            </summary>
+                            <p class="project-description">
+                                Arquitecto de soluciones para Sportian, La Liga Tech y Globant. Diseño de
+                                soluciones en entorno .Net e infraestructura Azure Cloud.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">.NET</span>
+                                <span class="tech-badge">Azure Cloud</span>
+                                <span class="tech-badge">Architecture</span>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span>Oct 2019 - Mar 2024</span>
+                                <strong>Microservicios - Adevinta Spain</strong>
+                            </summary>
+                            <p class="project-description">
+                                Desarrollo de arquitectura de microservicios con Java/Kotlin, PostgreSQL y
+                                Kafka. Implementación de arquitectura orientada a eventos (EDA) en AWS.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Java/Kotlin</span>
+                                <span class="tech-badge">Kafka</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">AWS</span>
+                                <span class="tech-badge">Docker</span>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span>Jul 2016 - Dic 2018</span>
+                                <strong>Sistema de Ajustes - Aerolínea</strong>
+                            </summary>
+                            <p class="project-description">
+                                Arquitecto y Technical Lead. Sistema de gestión de ajustes de precios para
+                                aerolíneas. Web API backend con control centralizado de información.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Web API</span>
+                                <span class="tech-badge">C#</span>
+                                <span class="tech-badge">SQL Server</span>
+                                <span class="tech-badge">Technical Lead</span>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span>Jul 2007 - Dic 2013</span>
+                                <strong>Portal de Comunidades Privadas</strong>
+                            </summary>
+                            <p class="project-description">
+                                Aplicación web MVC para comunidades privadas virtuales enfocada en análisis de
+                                mercados. Desarrollo full-stack con controles avanzados.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">ASP.NET MVC</span>
+                                <span class="tech-badge">C#</span>
+                                <span class="tech-badge">SQL Server</span>
+                                <span class="tech-badge">jQuery</span>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span>Jul 2007 - Nov 2013</span>
+                                <strong>Sistema de Seguimiento con GPS</strong>
+                            </summary>
+                            <p class="project-description">
+                                Aplicación web multi-capa para seguimiento de personas. Integración de
+                                tecnologías GPS y celular miniaturizadas para monitoreo en tiempo real.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">.NET Framework</span>
+                                <span class="tech-badge">WebForms</span>
+                                <span class="tech-badge">SQL Server</span>
+                                <span class="tech-badge">GPS</span>
+                            </div>
+                        </details>
                     </div>
                 </div>
-
-                <!-- Proyecto 3 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto3-480.webp">
-                        <img src="images/proyecto3.jpg"
-                             width="500" height="300" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Microservicios - Adevinta Spain</h3>
-                        <p class="project-description">
-                            Desarrollo de arquitectura de microservicios con Java/Kotlin, PostgreSQL y Kafka. Implementación de arquitectura orientada a eventos (EDA) en AWS.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Java/Kotlin</span>
-                            <span class="tech-badge">Kafka</span>
-                            <span class="tech-badge">PostgreSQL</span>
-                            <span class="tech-badge">AWS</span>
-                            <span class="tech-badge">Docker</span>
+            </section>
+            <section tabindex="-1" id="acerca" class="section about">
+                <div class="container">
+                    <h2 class="section-title">Acerca de mí</h2>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <p>
+                                Arquitecto de software con más de 20 años de experiencia en diseño e
+                                implementación de soluciones backend escalables. Mi especialidad es la
+                                arquitectura de microservicios con enfoque DDD (Domain-Driven Design) y
+                                desarrollo de aplicaciones robustas en entorno .NET.
+                            </p>
+                            <p>
+                                Mi fortaleza es transformar ideas complejas en soluciones técnicas eficientes,
+                                liderando equipos multidisciplinares y asegurando calidad arquitectónica en
+                                cada entrega.
+                            </p>
+                            <div class="skills">
+                                <h3>Habilidades Técnicas</h3>
+                                <ul class="skills-list">
+                                    <li>.NET / .NET Core</li>
+                                    <li>C#</li>
+                                    <li>ASP.NET MVC</li>
+                                    <li>Web API / REST</li>
+                                    <li>Microservicios</li>
+                                    <li>DDD</li>
+                                    <li>Azure Cloud</li>
+                                    <li>SQL Server</li>
+                                    <li>PostgreSQL</li>
+                                    <li>Entity Framework</li>
+                                    <li>Java / Kotlin</li>
+                                    <li>Docker</li>
+                                    <li>Kafka / EDA</li>
+                                    <li>AWS</li>
+                                    <li>Git / TFS</li>
+                                    <li>Design Patterns</li>
+                                    <li>Technical Leadership</li>
+                                    <li>Architecture Design</li>
+                                </ul>
+                            </div>
                         </div>
-                        <a href="#" class="project-link">Oct 2019 - Mar 2024 →</a>
                     </div>
                 </div>
-
-                <!-- Proyecto 4 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto4-480.webp 480w, images/proyecto4-960.webp 960w" sizes="auto, 100vw">
-                        <img src="images/proyecto4-480.jpg" srcset="images/proyecto4-480.jpg 480w, images/proyecto4-960.jpg 960w" sizes="auto, 100vw"
-                             width="5076" height="2855" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Sistema de Ajustes - Aerolínea</h3>
-                        <p class="project-description">
-                            Arquitecto y Technical Lead. Sistema de gestión de ajustes de precios para aerolíneas. Web API backend con control centralizado de información.
+            </section>
+            <section tabindex="-1" id="contacto" class="section contact">
+                <div class="container">
+                    <h2 class="section-title">Contáctame</h2>
+                    <div class="contact-content">
+                        <p class="contact-text">
+                            ¿Tienes un proyecto en mente? Me encantaría conocer más sobre él.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Web API</span>
-                            <span class="tech-badge">C#</span>
-                            <span class="tech-badge">SQL Server</span>
-                            <span class="tech-badge">Technical Lead</span>
+                        <div class="social-links">
+                            <div class="social-icons">
+                                <a
+                                    href="https://github.com/arielgrillo"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="social-icon"
+                                    title="GitHub"
+                                >
+                                    GitHub ↗
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/in/arielgrillo/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="social-icon"
+                                    title="LinkedIn"
+                                >
+                                    LinkedIn ↗
+                                </a>
+                                <a href="mailto:info@arielgrillo.es" class="social-icon" title="Email">
+                                    info@arielgrillo.es
+                                </a>
+                            </div>
                         </div>
-                        <a href="#" class="project-link">Jul 2016 - Dic 2018 →</a>
                     </div>
                 </div>
-
-                <!-- Proyecto 5 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto5-480.webp 480w, images/proyecto5-960.webp 960w" sizes="auto, 100vw">
-                        <img src="images/proyecto5-480.jpg" srcset="images/proyecto5-480.jpg 480w, images/proyecto5-960.jpg 960w" sizes="auto, 100vw"
-                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Portal de Comunidades Privadas</h3>
-                        <p class="project-description">
-                            Aplicación web MVC para comunidades privadas virtuales enfocada en análisis de mercados. Desarrollo full-stack con controles avanzados.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">ASP.NET MVC</span>
-                            <span class="tech-badge">C#</span>
-                            <span class="tech-badge">SQL Server</span>
-                            <span class="tech-badge">jQuery</span>
-                        </div>
-                        <a href="#" class="project-link">Jul 2007 - Dic 2013 →</a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 6 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/proyecto6-480.webp">
-                        <img src="images/proyecto6.jpg"
-                             width="500" height="300" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Sistema de Seguimiento con GPS</h3>
-                        <p class="project-description">
-                            Aplicación web multi-capa para seguimiento de personas. Integración de tecnologías GPS y celular miniaturizadas para monitoreo en tiempo real.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">.NET Framework</span>
-                            <span class="tech-badge">WebForms</span>
-                            <span class="tech-badge">SQL Server</span>
-                            <span class="tech-badge">GPS</span>
-                        </div>
-                        <a href="#" class="project-link">Jul 2007 - Nov 2013 →</a>
-                    </div>
-                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="container">
+                <p>© 2026 Ariel Grillo. Todos los derechos reservados.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Sección Proyectos personales -->
-    <section tabindex="-1" id="proyectos_personales" class="section projects">
-        <div class="container">
-            <h2 class="section-title">Proyectos personales</h2>
-            <p style="text-align:center;margin-bottom:2rem"><a class="cta-button" href="/audio-dsp-lab/index.html">Audio DSP Lab · Cómo probamos los plugins ↗</a></p>
-            <div class="projects-grid">
-                <!-- FILO -->
-                <div class="project-card">
-                    <div class="project-image plugin-brand">
-                        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
-                            <path d="M6 39h9l10-20h12l-8 20h21" fill="none" stroke="#f7b242" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M19 12h24" fill="none" stroke="#a3c2a9" stroke-width="3" stroke-linecap="round"/>
-                        </svg><span>FILO</span>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">FILO · Clipper + Limiter</h3>
-                        <p class="project-description">Recortá los transitorios y controlá el techo de salida con dos etapas independientes. Elegí el sobremuestreo (8x por defecto), compará el espectro de cada etapa y medí la sonoridad integrada en LUFS.</p>
-                        <div class="project-tech"><span class="tech-badge">C++ / iPlug2</span><span class="tech-badge">CLAP</span><span class="tech-badge">DSP</span><span class="tech-badge">Windows x64</span></div>
-                        <a href="filo/" class="project-link">Filo 1.1.0 para Windows x64</a>
-                    </div>
-                </div>
-
-                <!-- TEMPLE -->
-                <div class="project-card">
-                    <div class="project-image plugin-brand">
-                        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M7 37a23 23 0 0 1 42 0" fill="none" stroke="#c29150" stroke-width="4" stroke-linecap="round"/><path d="M28 41 18 16" fill="none" stroke="#eee9dc" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="41" r="5" fill="#ef9c35"/></svg><span>TEMPLE</span>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">TEMPLE · Stereo Bus Compressor</h3>
-                        <p class="project-description">Stereo bus and mastering compressor with CLEAN and GLUE responses, detector filtering, adjustable stereo linking, parallel compression and Level Match. Resizable relic interface with measured input/output history and an analog GR needle. Windows x64 CLAP development candidate.</p>
-                        <div class="project-tech"><span class="tech-badge">C++ / iPlug2</span><span class="tech-badge">CLAP</span><span class="tech-badge">DSP</span><span class="tech-badge">Windows x64</span></div>
-                        <a href="temple/" class="project-link">Temple 0.2.2 · Windows candidate</a>
-                    </div>
-                </div>
-
-                <!-- BRASA -->
-                <div class="project-card">
-                    <div class="project-image plugin-brand">
-                        <svg viewBox="0 0 48 56" width="48" height="56" aria-hidden="true"><path fill="#f4b53b" d="M39 1 12 34l3 20 16-3z"/><path fill="#ef682b" d="M28 20 2 48l13 6 14-20z"/></svg><span>BRASA</span>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">BRASA · Warmth + Bite</h3>
-                        <p class="project-description">Un saturador CLAP para mezcla y mastering, con prioridad en master y buses. Warmth y Bite combinan cuerpo y carácter, con protección de graves, mezcla paralela y escucha momentánea de la diferencia con DELTA. Interfaz relic ajustable, analizador de entrada/salida y procesamiento local. La v2 es candidata; su validación de sobrecosto de CPU sigue pendiente.</p>
-                        <div class="project-tech"><span class="tech-badge">C++ / iPlug2</span><span class="tech-badge">CLAP</span><span class="tech-badge">DSP</span><span class="tech-badge">Windows x64</span></div>
-                        <a href="brasa/" class="project-link">Brasa 2.0.0 · Candidato Windows →</a>
-                    </div>
-                </div>
-
-                <!-- FIRULET MAP -->
-                <div class="project-card">
-                    <div class="project-image firulet-project-image"><div class="firulet-roll-thumbnail"><img src="firulet-map/assets/guitar-piano-roll-0.8.0.jpg" alt="Guitar roll y piano roll sincronizados en FIRULET MAP" width="1182" height="1010" loading="lazy" decoding="async"></div><span class="firulet-capture-label">GUITAR ROLL + PIANO ROLL</span></div>
-                    <div class="project-info">
-                        <h3 class="project-title">FIRULET MAP</h3>
-                        <p class="project-description">Una app de escritorio para sacar melodías de guitarra de oído: notas, tiempos, curva de afinación y bends probables, con documentos .firulet, edición, anotaciones, reanálisis de tramos, rejilla, synth local y MIDI sin cuantización. Análisis local de guitarra aislada y monofónica. La versión 0.8.1 mejora la edición con zoom, la selección múltiple, las sugerencias de cuerdas cercanas y el arrastre MIDI.</p>
-                        <div class="project-tech"><span class="tech-badge">C# / Avalonia</span><span class="tech-badge">.NET</span><span class="tech-badge">Audio</span><span class="tech-badge">Windows x64</span></div>
-                        <a href="firulet-map/" class="project-link">Descargas Windows 0.8.1 →</a>
-                    </div>
-                </div>
-
-                <!-- Trama: publicar esta card solo después de verificar app y acceso Google públicos. -->
-                <div class="project-card">
-                    <div class="project-image plugin-brand">
-                        <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M8 16h40M8 28h40M8 40h40M16 8v40M28 8v40M40 8v40" fill="none" stroke="#c29150" stroke-width="2"/><circle cx="28" cy="28" r="6" fill="#eee9dc"/></svg><span>TRAMA</span>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Trama · Laboratorio de armonía</h3>
-                        <p class="project-description">Explorá escalas, acordes y progresiones para guitarra y bajo. Construí armonías y guardalas en tu biblioteca privada, con acceso mediante Google.</p>
-                        <div class="project-tech"><span class="tech-badge">React</span><span class="tech-badge">TypeScript</span><span class="tech-badge">PostgreSQL</span></div>
-                        <a href="https://trama.arielgrillo.es" class="project-link">Abrir Trama →</a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 1 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/goaltracker-480.webp 480w, images/goaltracker-960.webp 960w" sizes="auto, 100vw">
-                        <img src="images/goaltracker-480.jpg" srcset="images/goaltracker-480.jpg 480w, images/goaltracker-960.jpg 960w" sizes="auto, 100vw"
-                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Goal Tracker - .Net + React</h3>
-                        <p class="project-description">
-                            GoalTracker es una herramienta de gestión de objetivos y proyectos que te ayuda a organizar tu trabajo, visualizar tu progreso y mantener el control de tus deadlines. Categoriza proyectos, asigna tareas, y monitorea el estado de cada iniciativa en tiempo real.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">.NET</span>
-                            <span class="tech-badge">PostgreSQL</span>
-                            <span class="tech-badge">CQRS + MediatR</span>
-                            <span class="tech-badge">React + Tailwind CSS</span>
-                            <span class="tech-badge">GitHub Actions</span>
-                        </div>
-                        <a href="https://www.goaltracker.es" class="project-link">www.goaltracker.es</a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 2 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/harmonizer-480.webp 480w, images/harmonizer-960.webp 960w" sizes="auto, 100vw">
-                        <img src="images/harmonizer-480.jpg" srcset="images/harmonizer-480.jpg 480w, images/harmonizer-960.jpg 960w" sizes="auto, 100vw"
-                             width="6144" height="3456" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Harmonizer - .Net + Win Forms a migrar a MAUI</h3>
-                        <p class="project-description">
-                            Harmonizer es una herramienta para poder analizar y descubrir armonías. Está en proceso de migración a MAUI para ser multiplataforma, pero actualmente es una aplicación de escritorio con Win Forms. Permite cargar archivos MIDI, analizar su contenido armónico y generar visualizaciones interactivas para descubrir nuevas armonías y progresiones. Se encuntra en desarrollo, pero ya cuenta con funcionalidades de análisis armónico, generación de progresiones y visualización de acordes. Es un proyecto personal que refleja mi pasión por la música y la tecnología, combinando mis habilidades técnicas con mi creatividad musical para crear una herramienta única para músicos y compositores.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">.NET</span>
-                            <span class="tech-badge">SqlLite</span>
-                            <span class="tech-badge">CQRS + MediatR</span>
-                            <span class="tech-badge">Win Form => MAUI</span>
-                            <span class="tech-badge">GitHub Actions</span>
-                        </div>
-                        <a href="https://github.com/arielgrillo/harmonizer" class="project-link">github.com/arielgrillo/harmonizer</a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 3 -->
-                <div class="project-card">
-                    <picture class="project-image">
-                        <source type="image/webp" srcset="images/backery-admin-480.webp 480w, images/backery-admin-960.webp 960w" sizes="auto, 100vw">
-                        <img src="images/backery-admin-480.jpg" srcset="images/backery-admin-480.jpg 480w, images/backery-admin-960.jpg 960w" sizes="auto, 100vw"
-                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="project-info">
-                        <h3 class="project-title">Backery Admin - Python + Django + React</h3>
-                        <p class="project-description">
-                            Backery Admin es una aplicación para la gestión administrativa de una panadería. Permite controlar inventarios y ventas de manera eficiente. Está desarrollada con Python + Django en el backend y React en el frontend, utilizando Tailwind CSS para el diseño. La aplicación facilita la organización y optimización de las operaciones diarias, mejorando la productividad y el control del negocio.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge">Python + Django REST</span>
-                            <span class="tech-badge">PostgreSQL</span>
-                            <span class="tech-badge">CQRS + MediatR</span>
-                            <span class="tech-badge">React + Tailwind CSS</span>
-                            <span class="tech-badge">GitHub Actions</span>
-                        </div>
-                        <a href="https://github.com/orgs/bucky-cakeshop/repositories" class="project-link">Github repositories</a>
-                    </div>
-                </div>
-
-
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Sección Contacto -->
-    <section tabindex="-1" id="contacto" class="section contact">
-        <div class="container">
-            <h2 class="section-title">Contáctame</h2>
-            <div class="contact-content">
-                <p class="contact-text">¿Tienes un proyecto en mente? Me encantaría conocer más sobre él.</p>
-                
-                <!-- <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" placeholder="Tu nombre" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Tu email" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="Tu mensaje" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">Enviar mensaje</button>
-                </form> -->
-
-                <div class="social-links">
-                    <p>Puedes encontrarme en:</p>
-                    <div class="social-icons">
-                        <a href="https://github.com/arielgrillo" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/arielgrillo/" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                        <a href="mailto:info@arielgrillo.es" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Mi Portfolio. Todos los derechos reservados.</p>
-        </div>
-    </footer>
-
-    <script src="script.js?v=e01"></script>
-</body>
+        </footer>
+        <script src="script.js?v=e02"></script>
+    </body>
 </html>

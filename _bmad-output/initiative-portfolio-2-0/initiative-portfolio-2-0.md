@@ -1,5 +1,6 @@
 ---
 type: initiative
+status: in-progress
 title: Portfolio 2.0
 parent: none
 okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-6"]
@@ -93,6 +94,6 @@ Conservar el sitio estático. E01 y E02 comparten la portada con E03 y E04. E05 
 
 - Decision: 2026-12-19 · Ariel solicitó iniciar Portfolio 2.0 con las seis épicas de la revisión BMAD.
 - Assumption: El esfuerzo es relativo. Las historias propuestas en cada ficha se detallarán antes de implementar. No hay fechas ni responsables individuales asignados.
-- Open question: ¿Qué dirección visual y mensaje inicial prefiere Ariel para E02?
+- Decision: 2026-12-19 · Ariel aprobó C1, con proyectos primero, sin ilustración y con seis tarjetas visibles y capturas reales.
 - Open question: ¿Qué caso y resultados autoriza Ariel a publicar en E03?
 - Open question: ¿Qué páginas de E05 tendrán versión completa en ambos idiomas?

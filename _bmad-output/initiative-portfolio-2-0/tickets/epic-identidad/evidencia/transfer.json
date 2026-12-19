@@ -1,0 +1,293 @@
+[
+  {
+    "html": 19993,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e02",
+        10628
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e02",
+        2640
+      ],
+      [
+        "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        14440
+      ],
+      [
+        "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        24468
+      ],
+      [
+        "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        23180
+      ],
+      [
+        "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        11560
+      ],
+      [
+        "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        15626
+      ],
+      [
+        "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        31104
+      ]
+    ],
+    "bytes": 133646,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 19881
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e02",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 10515
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e02",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2540
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 14329
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 24357
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 23069
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 11449
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 15515
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        "type": "Image",
+        "status": 200,
+        "bytes": 30992
+      }
+    ],
+    "cdpHtml": 19881,
+    "cdpBytes": 132766,
+    "failures": []
+  },
+  {
+    "html": 19993,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e02",
+        10628
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e02",
+        2640
+      ],
+      [
+        "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        14440
+      ],
+      [
+        "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        24468
+      ],
+      [
+        "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        23180
+      ],
+      [
+        "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        11560
+      ],
+      [
+        "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        15626
+      ],
+      [
+        "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        31104
+      ]
+    ],
+    "bytes": 133646,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 19881
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e02",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 10515
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e02",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2540
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 14329
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 24357
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 23069
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 11449
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 15515
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        "type": "Image",
+        "status": 200,
+        "bytes": 30992
+      }
+    ],
+    "cdpHtml": 19881,
+    "cdpBytes": 132766,
+    "failures": []
+  },
+  {
+    "html": 19993,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e02",
+        10628
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e02",
+        2640
+      ],
+      [
+        "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        14440
+      ],
+      [
+        "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        24468
+      ],
+      [
+        "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        23180
+      ],
+      [
+        "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        11560
+      ],
+      [
+        "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        15626
+      ],
+      [
+        "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        31104
+      ]
+    ],
+    "bytes": 133646,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 19881
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e02",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 10515
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e02",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2540
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/filo-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 14329
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/temple-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 24357
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/brasa-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 23069
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/firulet-map-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 11449
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/trama-laboratorio-portada-420.webp",
+        "type": "Image",
+        "status": 200,
+        "bytes": 15515
+      },
+      {
+        "url": "http://127.0.0.1:8764/images/goal-tracker-portada-420.png",
+        "type": "Image",
+        "status": 200,
+        "bytes": 30992
+      }
+    ],
+    "cdpHtml": 19881,
+    "cdpBytes": 132766,
+    "failures": []
+  }
+]

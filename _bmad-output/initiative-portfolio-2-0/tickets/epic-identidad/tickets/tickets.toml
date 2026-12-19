@@ -1,0 +1,44 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Reconocer el perfil"
+description = "The homepage shall present Ariel Grillo as a .NET architect, technical lead and musician above six visible projects."
+verify = "Comparar la portada con C1. Comprobar las capturas, el orden y la ausencia de elementos descartados."
+covers = ["E02-REQ-01"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = ["epic-movil"]
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/DESIGN.md", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/EXPERIENCE.md"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e02-portada.md"]
+
+[[entry]]
+id = 2
+type = "story"
+title = "Elegir un recorrido"
+description = "The homepage shall link directly to projects and professional experience through distinct keyboard-accessible actions."
+verify = "Activar ambos botones y abrir cada puesto. Probar Atrás, foco, las cuatro anchuras y el presupuesto inicial de 1 MB."
+covers = ["E02-REQ-02"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = ["epic-movil"]
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/DESIGN.md", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/EXPERIENCE.md"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e02-portada.md"]
+
+[[entry]]
+id = 3
+type = "story"
+title = "Contactar desde la portada"
+description = "The contact section shall expose email, GitHub and LinkedIn links without an icon font or JavaScript."
+verify = "Verificar los tres nombres y destinos sin CDN ni JS. No enviar mensajes ni simular confirmaciones."
+covers = ["E02-REQ-03"]
+okrs = ["OKR-2"]
+invariants = ["INV-1"]
+after = ["epic-movil"]
+hitl = false
+risk = "medium"
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/DESIGN.md", "_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/ux-epic-portada/EXPERIENCE.md"]
+references = ["_bmad-output/initiative-portfolio-2-0/plan-e02-portada.md"]

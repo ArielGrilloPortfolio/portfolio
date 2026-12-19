@@ -33,7 +33,11 @@ navbar.addEventListener('focusout', event => {
 });
 
 function updateCurrent() {
-    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= navbar.offsetHeight + 20);
+    const target = document.querySelector('section:target');
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = end && target && target.getBoundingClientRect().top >= 0
+        ? sections.indexOf(target)
+        : end ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= navbar.offsetHeight + 20);
     links.forEach((link, i) => {
         if (i === Math.max(index, 0)) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');

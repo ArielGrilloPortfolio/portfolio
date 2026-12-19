@@ -1,0 +1,19 @@
+{
+  "width": 390,
+  "first": {
+    "x": 19.5,
+    "y": 372.640625,
+    "width": 351,
+    "height": 47
+  },
+  "second": {
+    "x": 19.5,
+    "y": 429.640625,
+    "width": 351,
+    "height": 47
+  },
+  "keyboard": true,
+  "mouse": true,
+  "history": true,
+  "contactWithoutJS": true
+}
