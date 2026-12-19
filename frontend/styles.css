@@ -417,18 +417,30 @@ details p {
     margin-bottom: 1rem;
 }
 
-.skills-list {
+.skill-groups {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 2rem;
+}
+.skill-groups h4 {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
     list-style: none;
-    grid-template-columns: repeat(auto-fit, minmax(116px, 1fr));
     gap: 8px;
 }
 .skills-list li {
-    text-align: center;
     border-radius: 8px;
     font-weight: 500;
-    padding: 5px;
-    font-size: 14px;
+    padding: 6px 10px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 .contact-text {
     font-size: 1.2rem;
@@ -437,8 +449,7 @@ details p {
 }
 
 .skills {
-    grid-column: 2;
-    grid-row: 1/4;
+    grid-column: 1 / -1;
     margin: 0;
 }
 
