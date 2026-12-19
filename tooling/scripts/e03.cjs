@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const dir = '_bmad-output/initiative-portfolio-2-0/tickets/epic-trayectoria';
-const url = 'http://127.0.0.1:8765/';
+const url = (process.env.TEST_SITE || 'http://127.0.0.1:8765') + '/';
 const cases = [
     ['accesos-futbol', 'globant', 'globant'],
     ['datos-deportivos', 'globant', 'datos-deportivos'],
@@ -49,7 +49,7 @@ const normalize = text => text.replace(/\s+/g, ' ').trim();
             }
             await page.close();
         }
-        fs.writeFileSync(dir + '/evidencia/casos.json', JSON.stringify(report, null, 2) + '\n');
+        fs.writeFileSync((process.env.REPORT_DIR || dir + '/evidencia') + '/casos.json', JSON.stringify(report, null, 2) + '\n');
         console.log(report.length + ' checks passed');
     } finally {
         await browser.close();

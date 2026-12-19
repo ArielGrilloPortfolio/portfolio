@@ -2,8 +2,8 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const out = '_bmad-output/initiative-portfolio-2-0/tickets/epic-productos/evidencia';
-const root = 'http://127.0.0.1:8765/';
+const out = process.env.REPORT_DIR || '_bmad-output/initiative-portfolio-2-0/tickets/epic-productos/evidencia';
+const root = (process.env.TEST_SITE || 'http://127.0.0.1:8765') + '/';
 fs.mkdirSync(out, {recursive:true});
 
 async function products(browser) {

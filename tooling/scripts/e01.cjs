@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core');
 const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const out = '_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/evidencia';
+const out = process.env.REPORT_DIR || '_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/evidencia';
 fs.mkdirSync(out, { recursive: true });
 const server = spawn('python', ['-m', 'http.server', '8764', '--bind', '127.0.0.1', '--directory', 'frontend'], {stdio:'ignore'});
 const url = 'http://127.0.0.1:8764/';

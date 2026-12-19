@@ -1,3 +1,5 @@
 
 # Local release staging and previews
 .local/
+
+tooling/node_modules/

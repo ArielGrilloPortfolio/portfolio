@@ -2,9 +2,9 @@
 const { chromium } = require('playwright-core');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
-const root = 'http://127.0.0.1:8765';
+const root = process.env.TEST_SITE || 'http://127.0.0.1:8765';
 const origin = 'https://www.arielgrillo.es';
-const out = '_bmad-output/initiative-portfolio-2-0/tickets/epic-idiomas/evidencia';
+const out = process.env.REPORT_DIR || '_bmad-output/initiative-portfolio-2-0/tickets/epic-idiomas/evidencia';
 const paths = [...fs.readFileSync('frontend/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const pages = fs.readdirSync('frontend',{recursive:true}).filter(f=>f.endsWith('.html'))
     .map(f=>origin+'/'+f.replaceAll('\\','/').replace(/index\.html$/,''));

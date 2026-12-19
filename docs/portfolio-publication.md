@@ -53,6 +53,27 @@ Si falta un archivo o difiere un valor, informar la URL y los valores esperados 
 
 1. Actualizar las páginas afectadas en `frontend/`, incluidas la portada, las traducciones, las guías y las notas que correspondan. Preservar el acceso a descargas anteriores.
 2. Probar con `frontend/` como raíz del servidor local. Revisar navegación, enlaces y recursos. Cuando cambie un recurso con caché inmutable, actualizar su URL en las páginas que lo cargan.
-3. Revisar el diff y el alcance autorizado. Un push a `main` activa el [despliegue de producción](../.github/workflows/ci-cd.yml). El flujo actualiza el sitio por SSH, instala la configuración de Nginx, ejecuta `nginx -t` y solicita la recarga. No ejecuta pruebas del frontend.
+3. Revisar el diff y el alcance autorizado. Un push a `main` activa el [despliegue de producción](../.github/workflows/ci-cd.yml). El flujo exige que pase el trabajo `verify` antes de abrir la sesión SSH. Los pull requests y los pushes a ramas `codex/**` ejecutan solo las verificaciones.
 4. Tras el despliegue, comprobar la ejecución de la Action y abrir las URL públicas afectadas. Verificar el contenido esperado, los enlaces finales y la disponibilidad de versiones anteriores. En Filo, tener en cuenta que una descarga completa del instalador puede incrementar el contador público.
 5. Registrar en `docs/` la evidencia de la entrega, separando preparación local, confirmación de subida, verificación pública y despliegue. Indicar cualquier paso pendiente. Si falla la web, identificar el último cambio publicado y proponer la corrección o reversión sin borrar paquetes históricos.
+
+## Controles de Portfolio 2.0
+
+Desde la raíz, con Node 24, Python 3.12 o posterior, Chrome, OpenSSL y Docker disponibles, ejecutar los siguientes comandos. El servidor de pruebas de portada necesita el puerto 8764 libre. Los informes de navegador se guardan en `.local/ci/`.
+
+```sh
+npm ci --prefix tooling --ignore-scripts
+python tooling/scripts/check_site.py
+python tooling/scripts/browser_checks.py
+python tooling/scripts/test_delivery.py
+```
+
+En CI, `BASE_SHA` identifica la base de la comparación de recursos. Si cambia un archivo ya referenciado, actualizar cada URL que lo consumía, por ejemplo el parámetro `?v=`. Las referencias con versión se sirven con caché inmutable. El simulador de entrega usa un contenedor sin red, un certificado local y un ZIP de prueba. Los errores de configuración y los 404 intencionales forman parte de la simulación.
+
+## Activación y recuperación
+
+Antes del primer push autorizado a main, confirmar que la VPS dispone de Git, tar, flock, curl, cmp, Nginx y systemd. La cuenta SSH debe poder leer el remoto desde `/var/www/portfolio` y ejecutar el script de entrega con sudo no interactivo. Confirmar espacio para una copia adicional de la web y que la VPS puede validar el certificado de www.arielgrillo.es sobre 127.0.0.1. La configuración nueva requiere el enlace `/var/www/portfolio-live/current` que crea la entrega. No copiarla por separado al servidor anterior.
+
+El flujo serializa las entregas y descarta las revisiones superadas por otra punta de main. Exporta el commit probado con `git archive` sin actualizar el árbol de trabajo de la VPS. El [script de activación](../tooling/scripts/deploy.sh) toma un bloqueo, prepara una carpeta por revisión, guarda la configuración y los enlaces anteriores, ejecuta `nginx -t`, cambia el enlace activo y recarga Nginx. Comprueba por HTTPS local el SHA de `/revision.txt`, ambas portadas y el sitemap contra los archivos de la entrega. Después de una publicación autorizada, comparar también el SHA público con el commit de Actions y comprobar las rutas afectadas.
+
+Si falla la validación, recarga o comprobación de contenido, el script restaura la configuración y el enlace anteriores y vuelve a validar y recargar. Revisar la salida de Actions y confirmar la revisión servida. Si aparece `URGENT`, detener nuevas entregas y revisar en la VPS la copia indicada en el registro, la configuración y el destino de current antes de recargar. Para revertir una entrega ya aceptada, preparar un commit de reversión y repetir el flujo autorizado. Las carpetas de versiones y copias se conservan en `/var/www/portfolio-live/`. Vigilar el espacio en disco. El directorio externo de binarios y el contador quedan fuera del cambio de versión.

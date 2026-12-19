@@ -1,13 +1,58 @@
 name: Deployment-Portfolio
 on:
+  pull_request:
   push:
-    branches: 
-      - main    
+    branches: [main, 'codex/**']
+
+permissions:
+  contents: read
+
 jobs:
-  Deploy-Frontend-ssh:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: publish frontend app
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix tooling --ignore-scripts
+      - name: Check syntax, URLs, anchors and cache versions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          find frontend tooling/scripts -type f \( -name '*.js' -o -name '*.cjs' \) -print0 | xargs -0 -n1 node --check
+          sh -n tooling/scripts/deploy.sh
+          sh -n tooling/scripts/test_delivery.sh
+          python tooling/scripts/check_site.py
+      - name: Test navigation, accessibility, languages and payloads
+        run: python tooling/scripts/browser_checks.py
+      - name: Exercise Nginx and rollback offline
+        run: python tooling/scripts/test_delivery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ github.sha }}
+          path: .local/ci/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: portfolio-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Publish only the tested revision
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.HOST }}
@@ -15,19 +60,17 @@ jobs:
           password: ${{ secrets.PASSWORD }}
           port: ${{ secrets.PORT }}
           command_timeout: 30m
-          script: | 
+          script: |
+            set -eu
             cd /var/www/portfolio
-            git pull
-
-            #Elimino la versión anterior
-            sudo rm -f /etc/nginx/sites-enabled/arielgrillo.es /etc/nginx/sites-available/arielgrillo.es
-            
-            #Sobreescribo el existente
-            sudo cp -f /var/www/portfolio/frontend/Deploy/portfolio_fe.config /etc/nginx/sites-available/portfolio_fe.config
-            
-            #Crear el symlink
-            sudo rm -f /etc/nginx/sites-enabled/portfolio_fe.config
-            sudo ln -sfn /etc/nginx/sites-available/portfolio_fe.config /etc/nginx/sites-enabled/portfolio_fe.config
-                        
-            sudo nginx -t
-            sudo systemctl reload nginx
+            sha='${{ github.sha }}'
+            git fetch --no-tags origin refs/heads/main
+            if [ "$(git rev-parse FETCH_HEAD)" != "$sha" ]; then
+              echo "Superseded by a newer revision of main"
+              exit 0
+            fi
+            work=$(mktemp -d)
+            trap 'rm -rf -- "$work"' EXIT
+            git archive --format=tar --output="$work/release.tar" "$sha" frontend tooling/scripts/deploy.sh
+            tar -xf "$work/release.tar" -C "$work"
+            sudo -n sh "$work/tooling/scripts/deploy.sh" "$work/frontend" "$sha"

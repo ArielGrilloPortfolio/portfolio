@@ -22,7 +22,7 @@ El sitio usa HTML, CSS y JavaScript estáticos. La documentación de publicació
 ## Ejecución y verificación
 
 - Serví `frontend/` como raíz local. Validá cada JavaScript modificado con `node --check <archivo>` y probá las páginas afectadas en el navegador.
-- Verificá los cambios antes de hacer push a `main`. El [flujo de producción](.github/workflows/ci-cd.yml) despliega sin ejecutar pruebas del frontend. Después, comprobá la ejecución y el contenido de las URL públicas.
+- Verificá los cambios antes de hacer push a `main`. El [flujo de producción](.github/workflows/ci-cd.yml) exige las pruebas del frontend y la simulación de entrega antes de desplegar. Después, comprobá la ejecución y el contenido de las URL públicas.
 
 ## Convenciones
 
