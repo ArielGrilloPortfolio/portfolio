@@ -1,0 +1,41 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Detectar regresiones antes del despliegue"
+description = "Probar sintaxis, rutas, anclas, tarjetas, idioma, accesibilidad y peso. Introducir un fallo controlado y comprobar que el paso de despliegue no se inicia."
+verify = "Ejecutar pruebas y rechazar un ancla rota antes de publicar."
+covers = ["E06-REQ-01"]
+okrs = ["OKR-6"]
+invariants = ["INV-1", "INV-2"]
+context = [".github/workflows/ci-cd.yml", "tooling/scripts/check_site.py"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Servir la ruta y los recursos correctos"
+description = "Comprobar 404 real, parámetros en redirecciones, actualización de recursos inmutables y alias. Con ZIP local solo un GET completo suma dos bytes al contador."
+verify = "Probar Nginx en Docker con archivos locales y solicitudes completas y parciales."
+covers = ["E06-REQ-02"]
+okrs = ["OKR-6"]
+invariants = ["INV-1", "INV-2"]
+context = ["frontend/Deploy/portfolio_fe.config"]
+after = []
+hitl = false
+risk = "high"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Recuperar una entrega fallida"
+description = "Serializar despliegues, detenerse al primer error, validar Nginx y restaurar archivos y enlaces ante fallo. Verificar revisión y contenido tras la entrega autorizada."
+verify = "Simular configuración inválida, fallo tras activar y dos entregas concurrentes."
+covers = ["E06-REQ-03"]
+okrs = ["OKR-6"]
+invariants = ["INV-1", "INV-2"]
+context = ["tooling/scripts/deploy.sh", "docs/portfolio-publication.md"]
+after = []
+hitl = false
+risk = "high"

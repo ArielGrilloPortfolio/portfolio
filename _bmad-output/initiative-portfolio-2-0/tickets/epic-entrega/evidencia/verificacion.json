@@ -1,0 +1,23 @@
+{
+  "revision": "02f557b124843aac738308003eab2dbf7dee0c8e",
+  "environment": "local",
+  "pages": 16,
+  "references": 456,
+  "broken_anchor_exit": 1,
+  "actionlint_exit": 0,
+  "resource_bytes": [
+    138339,
+    138339,
+    138339
+  ],
+  "case_checks": 12,
+  "measurements": 24,
+  "audits": 64,
+  "violations": 0,
+  "nginx": [
+    "PASS initial and subsequent rollback, failed content verification",
+    "PASS serialized concurrent releases",
+    "PASS sitemap content, 404, redirects, cache policy",
+    "PASS four aliases and Filo counter 0 -> 2"
+  ]
+}
