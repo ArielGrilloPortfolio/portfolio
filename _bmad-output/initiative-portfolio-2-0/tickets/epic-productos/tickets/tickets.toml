@@ -1,0 +1,41 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Descubrir productos"
+description = "Abrir Filo, Brasa, Temple y FIRULET MAP desde tarjetas utilizables con teclado. Conservar su marca, estado de versión, guías e históricos."
+verify = "Abrir las cinco rutas con teclado y ratón. Medir bytes en móvil y escritorio."
+covers = ["E04-REQ-01"]
+okrs = ["OKR-4"]
+invariants = ["INV-1", "INV-3"]
+context = ["frontend/index.html", "frontend/brasa/index.html", "frontend/temple/index.html"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Explorar la evidencia DSP"
+description = "Entrar al laboratorio y a las pruebas de Filo. Cambiar parámetros en ES y EN. Mostrar indisponibilidad en lugar de un gráfico anterior si faltan datos."
+verify = "Comparar las 24 selecciones en ambos idiomas y simular datos ausentes y parciales."
+covers = ["E04-REQ-02"]
+okrs = ["OKR-4"]
+invariants = ["INV-3"]
+context = ["frontend/filo/testing.js", "frontend/filo/testing.html", "frontend/filo/pruebas.html"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Consultar una descarga"
+description = "Simular contador lento, ausente y desordenado. Mantener el enlace usable y evitar cifras falsas. Probar con archivos locales sin incrementar el contador público."
+verify = "Interceptar el contador localmente y verificar respuestas lentas, inválidas y fuera de orden."
+covers = ["E04-REQ-03"]
+okrs = ["OKR-4"]
+invariants = ["INV-1", "INV-2"]
+context = ["frontend/filo/download-count.js", "frontend/filo/index.html"]
+after = []
+hitl = false
+risk = "low"

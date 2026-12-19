@@ -8,8 +8,24 @@
   let mode = 8;
   function paint() {
     const k = +tone.value, peak = +drive.value;
-    const find = m => measurements.find(r => r[0] === k && r[2] === peak && r[3] === m);
+    modes.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.mode === mode)));
+    const rows = typeof measurements !== 'undefined' && Array.isArray(measurements) ? measurements : [];
+    const find = m => rows.find(r => Array.isArray(r) && r[0] === k && r[2] === peak && r[3] === m);
     const row = find(mode), base = find(1);
+    const spectrum = m => typeof spectra !== 'undefined' && spectra?.[[k,peak,m].join('-')];
+    const validRow = r => r && [4,5,7,8].every(i => Number.isFinite(r[i]));
+    const validBins = bins => Array.isArray(bins) && bins.length > 0 &&
+      bins.every(pair => Array.isArray(pair) && Number.isFinite(pair[0]) && Number.isFinite(pair[1]));
+    if (!validRow(row) || !validRow(base) || !validBins(spectrum(mode)) || !validBins(spectrum(1))) {
+      const message = es ? 'Medición no disponible' : 'Measurement unavailable';
+      plot.replaceChildren();
+      plot.style.display = 'none';
+      plot.removeAttribute('aria-label');
+      document.querySelector('output').textContent = message;
+      document.querySelector('#compare').textContent = '';
+      return;
+    }
+    plot.style.removeProperty('display');
     const width = Math.max(240, plot.clientWidth);
     const right = width - 12, bottom = 210;
     const x = bin => 35 + bin * (right-35) / 4096;
@@ -24,7 +40,7 @@
       svg+=line(px,20,px,bottom,'#35392f') + label(px,230,hz/1000+'k',undefined,'middle');
     }
     const stems = (m,color) => {
-      for (const [bin,db] of spectra[[k,peak,m].join('-')]) {
+      for (const [bin,db] of spectrum(m)) {
         if (db > -120) svg+=line(x(bin),bottom,x(bin),y(db),color,bin===k?3:1.4);
       }
     };
@@ -34,11 +50,10 @@
     svg+=line(px,bottom,px,py,'#ffb34e',3)+'<circle cx="'+px+'" cy="'+py+'" r="4" fill="#ffb34e"/>';
     svg+=label(px,py-10,num(row[5]/1000)+' kHz','#ffb34e',px>width/2?'end':'start');
     plot.innerHTML=svg;
-    const result = mode+'x  ·  '+num(row[8])+' dBc';
+    const result = mode+'x  Â·  '+num(row[8])+' dBc';
     document.querySelector('output').textContent=result;
-    plot.setAttribute('aria-label',(es?'Tercer armónico plegado a ':'Folded third harmonic at ')+num(row[5])+' Hz, '+result);
-    document.querySelector('#compare').textContent=(es?'Referencia 1x':'1x reference')+' · '+num(base[8])+' dBc. '+(mode===1?(es?'Elegí otro modo para comparar.':'Select another mode to compare.'):(es?'Reducción de ':'Reduction of ')+num(base[8]-row[8])+' dB.');
-    modes.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)));
+    plot.setAttribute('aria-label',(es?'Tercer armÃ³nico plegado a ':'Folded third harmonic at ')+num(row[5])+' Hz, '+result);
+    document.querySelector('#compare').textContent=(es?'Referencia 1x':'1x reference')+' Â· '+num(base[8])+' dBc. '+(mode===1?(es?'ElegÃ­ otro modo para comparar.':'Select another mode to compare.'):(es?'ReducciÃ³n de ':'Reduction of ')+num(base[8]-row[8])+' dB.');
   }
   modes.forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;paint()});
   tone.onchange=drive.onchange=paint;
