@@ -496,7 +496,7 @@ details p {
         border-bottom: 1px solid var(--border-color);
     }
 
-    .interactive .nav-toggle[aria-expanded="false"] + .nav-menu {
+    .interactive.compact .nav-toggle[aria-expanded="false"] + .nav-menu {
         display: none;
     }
 

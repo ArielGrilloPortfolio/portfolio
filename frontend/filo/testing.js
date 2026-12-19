@@ -70,8 +70,15 @@
     plot.setAttribute('aria-label',(es?'Tercer armónico plegado a ':'Folded third harmonic at ')+num(row[5])+' Hz, '+result);
     document.querySelector('#compare').textContent=(es?'Referencia 1x':'1x reference')+' · '+num(base[8])+' dBc. '+(mode===1?(es?'Elegí otro modo para comparar.':'Select another mode to compare.'):(es?'Reducción de ':'Reduction of ')+num(base[8]-row[8])+' dB.');
   }
-  modes.forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;paint()});
-  tone.onchange=drive.onchange=paint;
+  function selectMeasurement() {
+    const url = new URL(location.href);
+    for (const control of [tone, drive]) url.searchParams.set(control.id, control.value);
+    url.searchParams.set('mode', mode);
+    history.replaceState(history.state, '', url);
+    paint();
+  }
+  modes.forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;selectMeasurement()});
+  tone.onchange=drive.onchange=selectMeasurement;
   window.addEventListener('resize',paint);
   paint();
 })();

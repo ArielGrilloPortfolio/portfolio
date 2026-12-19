@@ -15,8 +15,12 @@ a.language:focus-visible {
 }
 @media (min-width: 64.01rem) {
     .nav-container .language {
-        order: 2;
+        margin-right: auto;
+        margin-left: 1.5rem;
     }
+}
+header.top .lab-nav {
+    order: 0;
 }
 header.top {
     align-items: center;
@@ -24,7 +28,10 @@ header.top {
     column-gap: 1rem;
 }
 @media (max-width: 32rem) {
-    header.top {
+    header.top .lab-nav {
+    order: 0;
+}
+header.top {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         gap: .25rem .75rem;

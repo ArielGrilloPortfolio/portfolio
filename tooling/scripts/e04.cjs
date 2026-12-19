@@ -14,8 +14,17 @@ async function products(browser) {
             const url = route.request().url();
             return url === root+'filo/download-count' || !url.startsWith(root) ? route.abort() : route.continue();
         });
-        for (const path of ['filo/es.html', 'brasa/es.html', 'temple/es.html', 'firulet-map/', '/audio-dsp-lab/index.html']) {
-            await page.goto(root);
+        // Upper bounds in bytes with every lazy image decoded, at DPR 1.
+        const routes = [
+            ['filo/es.html','filo/',1600000],
+            ['brasa/es.html','brasa/',width === 390 ? 220000 : 1150000],
+            ['temple/es.html','temple/',width === 390 ? 220000 : 800000],
+            ['firulet-map/','firulet-map/en.html',250000],
+            ['/audio-dsp-lab/index.html','/audio-dsp-lab/en.html',50000]
+        ];
+        for (const [es,en,budget] of routes) for (const path of [es,en]) {
+            const spanish = path === es;
+            await page.goto(spanish ? root : root+'en.html');
             const link = page.locator('a[href="'+path+'"]');
             if (width === 390) await link.click();
             else await link.press('Enter');
@@ -27,7 +36,8 @@ async function products(browser) {
             });
             const bytes = await page.evaluate(() => performance.getEntriesByType('navigation')[0].encodedBodySize +
                 performance.getEntriesByType('resource').reduce((n,r)=>n+r.encodedBodySize,0));
-            assert(bytes > 0);
+            assert.equal(await page.locator('html').getAttribute('lang'), spanish ? 'es' : 'en');
+            assert(bytes > 0 && bytes <= budget, path+' '+bytes+' / '+budget);
             report.push({width,path,bytes});
         }
         await page.close();
@@ -88,6 +98,17 @@ async function measurementsTest(browser) {
 }
 
 async function counterTest(browser) {
+    for (const path of ['filo/', 'filo/es.html']) {
+        const online = await browser.newPage();
+        await online.route(root+'filo/download-count', r => r.fulfill(
+            r.request().method() === 'HEAD'
+                ? {status:200, headers:{'content-type':'application/octet-stream','content-length':'42'}}
+                : {status:405}));
+        await online.goto(root+path);
+        await online.waitForSelector('#download-count:not([hidden])',{timeout:3000});
+        assert.equal(await online.innerText('#download-count'),'21');
+        await online.close();
+    }
     const page = await browser.newPage({acceptDownloads:true});
     await page.addInitScript(() => { window.fetch = async () => { throw Error('offline'); }; });
 

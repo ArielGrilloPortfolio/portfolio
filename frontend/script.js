@@ -9,8 +9,14 @@ function closeMenu() {
 }
 
 function syncLayout() {
+    const focused = document.activeElement;
     closeMenu();
     toggle.hidden = !compact.matches;
+    if (compact.matches && links.includes(focused)) toggle.focus({preventScroll:true});
+    navbar.classList.toggle('compact', compact.matches);
+    if (!compact.matches && focused === toggle) {
+        (links.find(link => link.hasAttribute('aria-current')) || links[0]).focus({preventScroll:true});
+    }
 }
 
 navbar.classList.add('interactive');
@@ -53,7 +59,8 @@ function syncFragment() {
         target.scrollIntoView();
     }
     // A quick keyboard action can move focus into the section before hashchange.
-    if (target && !target.contains(document.activeElement)) {
+    const scope = target?.matches('summary') ? job : target;
+    if (target && !scope.contains(document.activeElement)) {
         target.focus({ preventScroll: true });
     }
     updateCurrent();

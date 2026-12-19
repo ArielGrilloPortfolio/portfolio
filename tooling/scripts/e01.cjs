@@ -1,12 +1,10 @@
-/* Run from repo root with playwright-core, Chrome and Python available. */
+/* Run from repo root with playwright-core, Chrome and frontend served on port 8765. */
 const { chromium } = require('playwright-core');
-const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const out = process.env.REPORT_DIR || '_bmad-output/initiative-portfolio-2-0/tickets/epic-identidad/evidencia';
 fs.mkdirSync(out, { recursive: true });
-const server = spawn('python', ['-m', 'http.server', '8764', '--bind', '127.0.0.1', '--directory', 'frontend'], {stdio:'ignore'});
-const url = 'http://127.0.0.1:8764/';
+const url = (process.env.TEST_SITE || 'http://127.0.0.1:8765') + '/';
 const report = [];
 async function thumbnails(page, extension, large = false) {
     const names = ['filo','temple','brasa','firulet-map','trama-laboratorio','goal-tracker'];
@@ -188,4 +186,4 @@ async function verify(browser) {
     const browser = await chromium.launch({channel:'chrome'});
     try { await verify(browser); }
     finally { await browser.close(); }
-})().finally(()=>server.kill());
+})();

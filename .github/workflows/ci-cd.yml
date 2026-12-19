@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: npm ci --prefix tooling --ignore-scripts
@@ -35,7 +35,7 @@ jobs:
         run: python tooling/scripts/browser_checks.py
       - name: Exercise Nginx and rollback offline
         run: python tooling/scripts/test_delivery.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-${{ github.sha }}
@@ -67,7 +67,7 @@ jobs:
             git fetch --no-tags origin refs/heads/main
             if [ "$(git rev-parse FETCH_HEAD)" != "$sha" ]; then
               echo "Superseded by a newer revision of main"
-              exit 0
+              exit 1
             fi
             work=$(mktemp -d)
             trap 'rm -rf -- "$work"' EXIT
