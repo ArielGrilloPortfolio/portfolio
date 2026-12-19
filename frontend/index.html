@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" href="data:,">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Portfolio</title>
-    <link rel="stylesheet" href="styles.css?v=firulet-guitar-roll-080">
+    <link rel="stylesheet" href="styles.css?v=e01">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -12,7 +13,8 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="#inicio" class="nav-logo">Mi Portfolio</a>
-            <ul class="nav-menu">
+            <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden>Menú</button>
+            <ul class="nav-menu" id="menu">
                 <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
                 <li class="nav-item"><a href="#acerca" class="nav-link">Acerca de</a></li>
                 <li class="nav-item"><a href="#experiencia_compañias" class="nav-link">Experiencia en compañías</a></li>
@@ -23,7 +25,7 @@
     </nav>
 
     <!-- Sección Inicio -->
-    <section id="inicio" class="section hero">
+    <section tabindex="-1" id="inicio" class="section hero">
         <div class="hero-content">
             <h1 class="hero-title">Hola, soy Ariel Grillo</h1>
             <p class="hero-subtitle">Arquitecto .Net | Team Leader</p>
@@ -37,7 +39,7 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
     </section>
 
     <!-- Sección Acerca de -->
-    <section id="acerca" class="section about">
+    <section tabindex="-1" id="acerca" class="section about">
         <div class="container">
             <h2 class="section-title">Acerca de mí</h2>
             <div class="about-content">
@@ -78,13 +80,17 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
     </section>
 
     <!-- Sección Experiencia en compañías -->
-    <section id="experiencia_compañias" class="section projects">
+    <section tabindex="-1" id="experiencia_compañias" class="section projects">
         <div class="container">
             <h2 class="section-title">Experiencia en diferentes compañías</h2>
             <div class="projects-grid">
                 <!-- Proyecto 1 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto1.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto1-480.webp">
+                        <img src="images/proyecto1.jpg"
+                             width="500" height="300" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">.NET Architect - Globant</h3>
                         <p class="project-description">
@@ -102,7 +108,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 2 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto2.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto2-480.webp">
+                        <img src="images/proyecto2.jpg"
+                             width="500" height="300" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Software Architect - GRUPO SOLUTIO</h3>
                         <p class="project-description">
@@ -119,7 +129,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 3 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto3.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto3-480.webp">
+                        <img src="images/proyecto3.jpg"
+                             width="500" height="300" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Microservicios - Adevinta Spain</h3>
                         <p class="project-description">
@@ -138,7 +152,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 4 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto4.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto4-480.webp 480w, images/proyecto4-960.webp 960w" sizes="auto, 100vw">
+                        <img src="images/proyecto4-480.jpg" srcset="images/proyecto4-480.jpg 480w, images/proyecto4-960.jpg 960w" sizes="auto, 100vw"
+                             width="5076" height="2855" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Sistema de Ajustes - Aerolínea</h3>
                         <p class="project-description">
@@ -156,7 +174,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 5 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto5.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto5-480.webp 480w, images/proyecto5-960.webp 960w" sizes="auto, 100vw">
+                        <img src="images/proyecto5-480.jpg" srcset="images/proyecto5-480.jpg 480w, images/proyecto5-960.jpg 960w" sizes="auto, 100vw"
+                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Portal de Comunidades Privadas</h3>
                         <p class="project-description">
@@ -174,7 +196,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 6 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/proyecto6.jpg');"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/proyecto6-480.webp">
+                        <img src="images/proyecto6.jpg"
+                             width="500" height="300" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Sistema de Seguimiento con GPS</h3>
                         <p class="project-description">
@@ -194,7 +220,7 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
     </section>
 
     <!-- Sección Proyectos personales -->
-    <section id="proyectos_personales" class="section projects">
+    <section tabindex="-1" id="proyectos_personales" class="section projects">
         <div class="container">
             <h2 class="section-title">Proyectos personales</h2>
             <p style="text-align:center;margin-bottom:2rem"><a class="cta-button" href="/audio-dsp-lab/index.html">Audio DSP Lab · Cómo probamos los plugins ↗</a></p>
@@ -267,7 +293,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 1 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/goaltracker.jpg'); border-radius: 16px 16px 0 0;"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/goaltracker-480.webp 480w, images/goaltracker-960.webp 960w" sizes="auto, 100vw">
+                        <img src="images/goaltracker-480.jpg" srcset="images/goaltracker-480.jpg 480w, images/goaltracker-960.jpg 960w" sizes="auto, 100vw"
+                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Goal Tracker - .Net + React</h3>
                         <p class="project-description">
@@ -286,7 +316,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 2 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/harmonizer.jpg'); border-radius: 16px 16px 0 0;"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/harmonizer-480.webp 480w, images/harmonizer-960.webp 960w" sizes="auto, 100vw">
+                        <img src="images/harmonizer-480.jpg" srcset="images/harmonizer-480.jpg 480w, images/harmonizer-960.jpg 960w" sizes="auto, 100vw"
+                             width="6144" height="3456" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Harmonizer - .Net + Win Forms a migrar a MAUI</h3>
                         <p class="project-description">
@@ -305,7 +339,11 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
                 <!-- Proyecto 3 -->
                 <div class="project-card">
-                    <div class="project-image" style="background-image: url('images/backery-admin.jpg'); border-radius: 16px 16px 0 0;"></div>
+                    <picture class="project-image">
+                        <source type="image/webp" srcset="images/backery-admin-480.webp 480w, images/backery-admin-960.webp 960w" sizes="auto, 100vw">
+                        <img src="images/backery-admin-480.jpg" srcset="images/backery-admin-480.jpg 480w, images/backery-admin-960.jpg 960w" sizes="auto, 100vw"
+                             width="6000" height="4000" alt="" loading="lazy" decoding="async">
+                    </picture>
                     <div class="project-info">
                         <h3 class="project-title">Backery Admin - Python + Django + React</h3>
                         <p class="project-description">
@@ -329,7 +367,7 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
 
 
     <!-- Sección Contacto -->
-    <section id="contacto" class="section contact">
+    <section tabindex="-1" id="contacto" class="section contact">
         <div class="container">
             <h2 class="section-title">Contáctame</h2>
             <div class="contact-content">
@@ -367,6 +405,6 @@ Además de mi trayectoria en tecnología, soy músico y compositor activo, con v
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=e01"></script>
 </body>
 </html>

@@ -1,0 +1,179 @@
+[
+  {
+    "html": 28511,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e01",
+        15721
+      ],
+      [
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        19052
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e01",
+        2366
+      ]
+    ],
+    "bytes": 37139,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 28399
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e01",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 15608
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 19415
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e01",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2266
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 108682
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 150815
+      }
+    ],
+    "cdpHtml": 28399,
+    "cdpBytes": 296786,
+    "failures": []
+  },
+  {
+    "html": 28511,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e01",
+        15721
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e01",
+        2366
+      ],
+      [
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        19052
+      ]
+    ],
+    "bytes": 37139,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 28399
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e01",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 15608
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 19409
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e01",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2266
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 108701
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 150776
+      }
+    ],
+    "cdpHtml": 28399,
+    "cdpBytes": 296760,
+    "failures": []
+  },
+  {
+    "html": 28511,
+    "resources": [
+      [
+        "http://127.0.0.1:8764/styles.css?v=e01",
+        15721
+      ],
+      [
+        "http://127.0.0.1:8764/script.js?v=e01",
+        2366
+      ],
+      [
+        "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        19052
+      ]
+    ],
+    "bytes": 37139,
+    "network": [
+      {
+        "url": "http://127.0.0.1:8764/",
+        "type": "Document",
+        "status": 200,
+        "bytes": 28399
+      },
+      {
+        "url": "http://127.0.0.1:8764/styles.css?v=e01",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 15608
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+        "type": "Stylesheet",
+        "status": 200,
+        "bytes": 19421
+      },
+      {
+        "url": "http://127.0.0.1:8764/script.js?v=e01",
+        "type": "Script",
+        "status": 200,
+        "bytes": 2266
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 108674
+      },
+      {
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+        "type": "Font",
+        "status": 200,
+        "bytes": 150813
+      }
+    ],
+    "cdpHtml": 28399,
+    "cdpBytes": 296782,
+    "failures": []
+  }
+]

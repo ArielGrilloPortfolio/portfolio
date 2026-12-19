@@ -20,7 +20,7 @@
 }
 
 html {
-    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
 }
 
 body {
@@ -28,14 +28,14 @@ body {
     background-color: var(--dark-bg);
     color: var(--text-light);
     line-height: 1.6;
-    overflow-x: hidden;
+
 }
 
 /* ============================================
    Navbar
    ============================================ */
 .navbar {
-    position: fixed;
+    position: sticky;
     top: 0;
     width: 100%;
     background: rgba(15, 15, 30, 0.95);
@@ -105,7 +105,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 6rem 2rem 4rem;
-    scroll-margin-top: 60px;
+    overflow-wrap: anywhere;
 }
 
 .container {
@@ -285,8 +285,7 @@ body {
 .project-image {
     width: 100%;
     height: 200px;
-    background-size: cover;
-    background-position: center;
+    flex-shrink: 0;
     transition: var(--transition);
 }
 
@@ -636,3 +635,81 @@ body {
 
 /* FIRULET MAP: real guitar/piano roll screenshot in the project card. */
 .firulet-project-image{position:relative;display:grid;align-content:center;overflow:hidden;background:#101a27}.firulet-roll-thumbnail{position:relative;width:100%;aspect-ratio:1124/484;overflow:hidden}.firulet-roll-thumbnail img{position:absolute;width:105.160142%;max-width:none;height:auto;left:-1.423488%;top:-85.950413%;display:block}.firulet-capture-label{position:absolute;left:12px;bottom:10px;padding:4px 8px;border-radius:4px;background:#0d1527ed;color:#9be7d2;font-size:10px;letter-spacing:.08em;font-weight:700;pointer-events:none}
+
+
+picture.project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero .cta-button {
+    margin: .5rem;
+    max-width: calc(100% - 1rem);
+}
+
+.nav-link[aria-current] {
+    color: var(--primary-color);
+}
+
+.nav-link[aria-current]::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    color: inherit;
+    background: var(--card-bg);
+    font: inherit;
+    border: 1px solid var(--primary-color);
+    border-radius: .5rem;
+    padding: .6rem 1rem;
+    cursor: pointer;
+}
+
+@media (max-width: 64rem) {
+    .navbar {
+        padding: .75rem 0;
+    }
+
+    .nav-container {
+        flex-wrap: wrap;
+    }
+
+    .navbar:not(.interactive) {
+        position: static;
+    }
+
+    .navbar .nav-menu {
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: var(--dark-bg);
+    }
+
+    .interactive .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        max-height: calc(100dvh - 5rem);
+        overflow-y: auto;
+        padding: 0 1rem;
+    }
+
+    .interactive .nav-toggle[aria-expanded="false"] + .nav-menu {
+        display: none;
+    }
+
+    .navbar .nav-link {
+        display: block;
+        font-size: 1rem;
+        padding: .65rem .25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
