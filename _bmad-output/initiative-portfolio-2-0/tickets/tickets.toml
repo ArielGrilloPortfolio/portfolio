@@ -52,4 +52,11 @@ covers = ["CAP-6"]
 okrs = ["OKR-6"]
 after = []
 
-
+[[epic]]
+id = 7
+slug = "epic-estabilizacion"
+title = "Estabilización y preparación para producción"
+description = "Resolver los hallazgos de la revisión integral antes de publicar."
+covers = ["CAP-7"]
+okrs = ["OKR-7"]
+after = [{ epic = 6, needs = "Ensayos de entrega en aislamiento" }]

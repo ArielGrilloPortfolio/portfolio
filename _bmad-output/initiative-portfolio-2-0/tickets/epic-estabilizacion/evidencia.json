@@ -1,0 +1,118 @@
+{
+  "revision": "c091afd",
+  "pages": 16,
+  "references": 456,
+  "case_checks": 12,
+  "measurements": 24,
+  "audits": 64,
+  "violations": 0,
+  "products": [
+    {
+      "width": 390,
+      "path": "filo/es.html",
+      "bytes": 1317916
+    },
+    {
+      "width": 390,
+      "path": "filo/",
+      "bytes": 1317360
+    },
+    {
+      "width": 390,
+      "path": "brasa/es.html",
+      "bytes": 156504
+    },
+    {
+      "width": 390,
+      "path": "brasa/",
+      "bytes": 156137
+    },
+    {
+      "width": 390,
+      "path": "temple/es.html",
+      "bytes": 166333
+    },
+    {
+      "width": 390,
+      "path": "temple/",
+      "bytes": 165933
+    },
+    {
+      "width": 390,
+      "path": "firulet-map/",
+      "bytes": 164524
+    },
+    {
+      "width": 390,
+      "path": "firulet-map/en.html",
+      "bytes": 164156
+    },
+    {
+      "width": 390,
+      "path": "/audio-dsp-lab/index.html",
+      "bytes": 14278
+    },
+    {
+      "width": 390,
+      "path": "/audio-dsp-lab/en.html",
+      "bytes": 13940
+    },
+    {
+      "width": 1440,
+      "path": "filo/es.html",
+      "bytes": 1317916
+    },
+    {
+      "width": 1440,
+      "path": "filo/",
+      "bytes": 1317360
+    },
+    {
+      "width": 1440,
+      "path": "brasa/es.html",
+      "bytes": 964708
+    },
+    {
+      "width": 1440,
+      "path": "brasa/",
+      "bytes": 964341
+    },
+    {
+      "width": 1440,
+      "path": "temple/es.html",
+      "bytes": 640427
+    },
+    {
+      "width": 1440,
+      "path": "temple/",
+      "bytes": 640027
+    },
+    {
+      "width": 1440,
+      "path": "firulet-map/",
+      "bytes": 161510
+    },
+    {
+      "width": 1440,
+      "path": "firulet-map/en.html",
+      "bytes": 164156
+    },
+    {
+      "width": 1440,
+      "path": "/audio-dsp-lab/index.html",
+      "bytes": 14278
+    },
+    {
+      "width": 1440,
+      "path": "/audio-dsp-lab/en.html",
+      "bytes": 13940
+    }
+  ],
+  "nginx": [
+    "PASS preflight, invalid config, failed and stale reload, HUP and HTTPS rollback",
+    "PASS serialized concurrent releases",
+    "PASS sitemap content, 404, redirects, cache policy",
+    "PASS four aliases and Filo counter 0 -> 2",
+    "PASS partial rollback continues and alerts"
+  ]
+}

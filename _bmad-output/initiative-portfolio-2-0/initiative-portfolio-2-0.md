@@ -3,7 +3,7 @@ type: initiative
 status: in-progress
 title: Portfolio 2.0
 parent: none
-okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-6"]
+okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-6", "OKR-7"]
 sources: ["AGENTS.md", "docs/portfolio-publication.md", "_bmad-output/initiative-portfolio-2-0/auditoria.md"]
 risk: high
 ---
@@ -28,6 +28,7 @@ Quien visita el portfolio puede reconocer el perfil de Ariel Grillo, evaluar su 
 | [E04 · Productos y Audio DSP Lab](tickets/epic-productos/epic-productos.md) | E02 | Medio |
 | [E05 · Internacionalización, SEO y accesibilidad](tickets/epic-idiomas/epic-idiomas.md) | E02 | Medio |
 | [E06 · Pruebas automatizadas y despliegue robusto](tickets/epic-entrega/epic-entrega.md) | Independiente | Medio-alto |
+| [E07 · Estabilización y preparación para producción](tickets/epic-estabilizacion/epic-estabilizacion.md) | E06 | Alto |
 
 **Primera entrega · Acceso móvil.** Empezar por E01 y reproducir los defectos en 320 y 390 px. En paralelo, E06 prepara pruebas sobre la versión actual y E03 reúne material publicable. Conservar capturas y mediciones antes y después.
 
@@ -49,6 +50,7 @@ Metas propuestas para la aceptación. El alcance inicial son las nueve páginas 
 | OKR-4 | Hay cuatro fichas y un laboratorio. Brasa y Temple transfieren unos 6,58 y 4,33 MB en la sesión auditada. | Cuatro fichas y el laboratorio accesibles desde la portada. Las dos versiones de las pruebas de Filo ofrecen resultados equivalentes. | Recorrer las cinco rutas y comparar una misma selección en pruebas y testing. Repetir con datos bloqueados y registrar bytes por ficha. | E04 |
 | OKR-5 | Portada sin descripción, idiomas mezclados y avisos de axe en portada, Filo y laboratorio. | Todas las páginas públicas tienen título, descripción e idioma correctos, sin los avisos auditados ni destinos de idioma inexistentes. | Auditar las nueve rutas iniciales y las nuevas con axe, teclado, lector de pantalla y revisión de metadatos en cada idioma. | E05 |
 | OKR-6 | El push a main ejecuta el despliegue sin pruebas del frontend. | Una regresión bloquea la entrega, una configuración inválida se revierte y una URL inexistente devuelve 404. | Simular en entorno aislado fallos, dos entregas concurrentes y una ejecución correcta. Guardar revisión, resultados y evidencia de recuperación. | E06 |
+| OKR-7 | 28 observaciones de la revisión integral. | Corregir los recorridos y verificar la activación y la recuperación en aislamiento. | Contrastar cada observación con evidencia y explicitar las pendientes. | E07 |
 
 ## Capabilities
 
@@ -60,6 +62,7 @@ Metas propuestas para la aceptación. El alcance inicial son las nueve páginas 
 | CAP-4 | [Productos y Audio DSP Lab](tickets/epic-productos/epic-productos.md) | E04 | OKR-4 |
 | CAP-5 | [Internacionalización, SEO y accesibilidad](tickets/epic-idiomas/epic-idiomas.md) | E05 | OKR-5 |
 | CAP-6 | [Pruebas automatizadas y despliegue robusto](tickets/epic-entrega/epic-entrega.md) | E06 | OKR-6 |
+| CAP-7 | [Estabilización](tickets/epic-estabilizacion/epic-estabilizacion.md) | E07 | OKR-7 |
 
 ## Reglas comunes
 

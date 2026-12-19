@@ -1,0 +1,55 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Trayectoria y navegación"
+description = "Corregir la duración del proyecto GPS y conservar el foco y el contexto bilingüe."
+verify = "Probar teclado, cambio de ancho, puestos y sección visible en ES y EN."
+covers = ["E07-REQ-01"]
+okrs = ["OKR-7"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["frontend/languages.js", "frontend/script.js"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Mediciones y controles de regresión"
+description = "Compartir la selección de Filo y controlar rutas, descargas, contador y peso en ambos idiomas."
+verify = "Verificar recarga, contrato HEAD, presupuestos y manifiesto local."
+covers = ["E07-REQ-02"]
+okrs = ["OKR-7"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["frontend/filo/testing.js", "tooling/scripts/e04.cjs"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Caché y CI"
+description = "Evitar versiones obsoletas, puertos fijos y falsas confirmaciones de publicación."
+verify = "Simular primer push, cambio de recurso y revisión superada."
+covers = ["E07-REQ-03"]
+okrs = ["OKR-7"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = [".github/workflows/ci-cd.yml", "tooling/scripts/check_site.py"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Activación y recuperación"
+description = "Validar la candidata antes de activarla y recuperar la entrega incluso ante fallos parciales."
+verify = "Simular recarga fallida, procesos anteriores, señal, restauración parcial y concurrencia."
+covers = ["E07-REQ-04"]
+okrs = ["OKR-7"]
+invariants = ["INV-1", "INV-2", "INV-3"]
+context = ["tooling/scripts/deploy.sh", "tooling/scripts/test_delivery.sh"]
+after = []
+hitl = false
+risk = "high"
