@@ -14,7 +14,7 @@ const step = find('#step')
 const samples = [1,3,6,8,7,5,3,1,-1,-3,-6,-8,-7,-5,-3,-1]
 const rows = [[en ? 'Scalar' : 'Escalar',1], ['SSE2',4], ['AVX2',8]].map(([name,width]) => {
   const row = document.createElement('div')
-  row.innerHTML = '<div class="bar"><b></b><small></small></div><div class="cells"></div>'
+  row.innerHTML = '<div class="bar"><b></b><small></small></div><div class="cells" role="img"></div>'
   row.querySelector('b').textContent = name + ' × ' + width
   const wave = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   wave.setAttribute('viewBox','0 0 160 32')
@@ -24,7 +24,7 @@ const rows = [[en ? 'Scalar' : 'Escalar',1], ['SSE2',4], ['AVX2',8]].map(([name,
   row.firstChild.insertAdjacentElement('afterend',wave)
   const cells = samples.map(() => row.lastChild.appendChild(document.createElement('span')))
   find('#lanes').append(row)
-  return {width,cells,wave,count:row.querySelector('small')}
+  return {width,cells,wave,group:row.lastChild,count:row.querySelector('small')}
 })
 
 if (params.has('offset')) input.value = params.get('offset')
@@ -40,28 +40,37 @@ function updateLanguageLinks() {
 }
 window.addEventListener('hashchange', updateLanguageLinks)
 let timer
+// Rewriting all 48 samples at every step can drown out live announcements.
+function setText(node, value) {
+  if (node.textContent !== value) node.textContent = value
+}
 function draw() {
   updateLanguageLinks()
   const offset = Number(input.value)
-  find('output').value = offset > 0 ? '+' + offset : offset
-  for (const {width,cells,wave,count} of rows) {
+  setText(find('output'), offset > 0 ? '+' + offset : String(offset))
+  for (const {width,cells,wave,group,count} of rows) {
     const end = Math.min(samples.length, tick * width)
     const points = stop => samples.map((v,i) => [5+10*i,16-v-(i<stop?offset:0)].join(',')).join(' ')
     wave.children[1].setAttribute('points',points(0))
     wave.children[2].setAttribute('points',points(end))
-    count.textContent = end / width + ' / ' + samples.length / width + (en ? ' groups' : ' grupos')
+    setText(count, end / width + ' / ' + samples.length / width + (en ? ' groups' : ' grupos'))
+    const values = samples.map((v,i) => v + (i < end ? offset : 0))
+    const label = (en ? 'Samples: ' : 'Muestras: ') + values.join(', ')
+    if (group.getAttribute('aria-label') !== label) group.setAttribute('aria-label', label)
     cells.forEach((cell,i) => {
       const done = i < end
-      cell.textContent = samples[i] + (done ? offset : 0)
+      setText(cell, String(values[i]))
       cell.className = done ? (i >= end-width ? 'hot' : 'done') : ''
     })
   }
   step.disabled = tick === samples.length
-  run.textContent = timer ? (en ? 'Pause' : 'Pausar') :
-    step.disabled ? (en ? 'Replay' : 'Repetir') : (en ? 'Run' : 'Iniciar')
-  find('[role=status]').textContent = step.disabled
+  setText(run, timer ? (en ? 'Pause' : 'Pausar') :
+    step.disabled ? (en ? 'Replay' : 'Repetir') : (en ? 'Run' : 'Iniciar'))
+  const status = find('[role=status]')
+  status.setAttribute('aria-live', timer ? 'off' : 'polite')
+  setText(status, step.disabled
     ? (en ? '16 / 16 · Identical results' : '16 / 16 · Resultados idénticos')
-    : (en ? 'Step ' : 'Paso ') + tick + ' / ' + samples.length
+    : (en ? 'Step ' : 'Paso ') + tick + (en ? ' of ' : ' de ') + samples.length)
 }
 function pause() {
   clearInterval(timer)

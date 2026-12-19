@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="lab.css?v=07e0aceee189fb02">
-<script defer src="lab.js?v=c680c2c2e629d27b"></script>
+<script defer src="lab.js?v=e5f764a52a9c9d1d"></script>
 <link rel="stylesheet" href="/skip.css?v=b2ab384a54565e63">
 </head>
 <body>
@@ -34,7 +34,7 @@
 <noscript>Activá JavaScript para usar el simulador. Los resultados y los informes están disponibles más abajo.</noscript>
 <div id="lanes"></div>
 <div class="bar"><div class="buttons"><button id="run">Iniciar</button><button id="step">Paso</button><button id="reset">Reiniciar</button></div>
-<span role="status"></span></div>
+<span role="status" aria-live="polite" aria-atomic="true"></span></div>
 </section>
 <p>SIMD (Single Instruction, Multiple Data) aplica una instrucción a varios valores. Acá el cálculo escalar requiere 16 sumas. SSE2 agrupa cuatro enteros en 128 bits y necesita cuatro instrucciones. AVX2 agrupa ocho en 256 bits y necesita dos. AVX ya permite operar con números de punto flotante en 256 bits. AVX2 incorpora la suma de enteros de ese ancho que ves acá.</p>
 <a href="https://learn.microsoft.com/en-us/cpp/intrinsics/x64-amd64-intrinsics-list">Microsoft · Funciones intrínsecas de x64 ↗</a>

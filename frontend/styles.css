@@ -259,6 +259,7 @@ button:focus-visible {
 }
 .product h3::after {
     content: "↗";
+    content: "↗" / "";
     color: var(--primary-color);
 }
 .product:hover h3,
@@ -275,6 +276,7 @@ summary span {
 }
 .lab {
     display: inline-block;
+    text-wrap: balance;
     margin: 26px 0;
     text-underline-offset: 5px;
 }
@@ -311,12 +313,14 @@ summary strong {
 }
 summary::after {
     content: "+";
+    content: "+" / "";
     color: var(--primary-color);
     font-size: 24px;
     margin-left: auto;
 }
 details[open] summary::after {
     content: "−";
+    content: "−" / "";
 }
 details p {
     max-width: 80ch;

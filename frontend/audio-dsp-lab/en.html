@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="lab.css?v=07e0aceee189fb02">
-<script defer src="lab.js?v=c680c2c2e629d27b"></script>
+<script defer src="lab.js?v=e5f764a52a9c9d1d"></script>
 <link rel="stylesheet" href="/skip.css?v=b2ab384a54565e63">
 </head>
 <body>
@@ -34,7 +34,7 @@
 <noscript>Enable JavaScript to run the simulator. Results and reports are available below.</noscript>
 <div id="lanes"></div>
 <div class="bar"><div class="buttons"><button id="run">Run</button><button id="step">Step</button><button id="reset">Reset</button></div>
-<span role="status"></span></div>
+<span role="status" aria-live="polite" aria-atomic="true"></span></div>
 </section>
 <p>SIMD (Single Instruction, Multiple Data) applies one instruction to several values. Scalar addition takes 16 additions here. SSE2 packs four integers into 128 bits and needs four instructions. AVX2 packs eight into 256 bits and needs two. AVX already supports 256-bit floating-point math. AVX2 adds the wide integer operation shown here.</p>
 <a href="https://learn.microsoft.com/en-us/cpp/intrinsics/x64-amd64-intrinsics-list">Microsoft · x64 intrinsics ↗</a>
