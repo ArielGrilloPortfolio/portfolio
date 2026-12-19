@@ -95,5 +95,5 @@ Conservar el sitio estático. E01 y E02 comparten la portada con E03 y E04. E05 
 - Decision: 2026-12-19 · Ariel solicitó iniciar Portfolio 2.0 con las seis épicas de la revisión BMAD.
 - Assumption: El esfuerzo es relativo. Las historias propuestas en cada ficha se detallarán antes de implementar. No hay fechas ni responsables individuales asignados.
 - Decision: 2026-12-19 · Ariel aprobó C1, con proyectos primero, sin ilustración y con seis tarjetas visibles y capturas reales.
-- Open question: ¿Qué caso y resultados autoriza Ariel a publicar en E03?
+- Decision: Ariel aprobó los casos de accesos para fútbol, Juegos Olímpicos y herramientas para profesionales de coches.net y motos.net.
 - Open question: ¿Qué páginas de E05 tendrán versión completa en ambos idiomas?

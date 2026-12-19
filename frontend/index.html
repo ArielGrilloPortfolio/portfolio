@@ -5,7 +5,7 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Ariel Grillo · Software y audio DSP</title>
-        <link rel="stylesheet" href="styles.css?v=e02" />
+        <link rel="stylesheet" href="styles.css?v=e03" />
     </head>
     <body>
         <nav class="navbar">
@@ -178,20 +178,81 @@
                     <h2 class="section-title">Experiencia profesional</h2>
                     <div class="projects-grid">
                         <details>
-                            <summary>
+                            <summary id="globant">
                                 <span>Nov 2024 - Presente</span>
-                                <strong>.NET Architect - Globant</strong>
+                                <strong>Arquitecto .NET y líder técnico · Globant</strong>
                             </summary>
                             <p class="project-description">
-                                Arquitecto de software orientado a DDD y arquitectura de microservicios en
-                                entorno .NET con cloud Azure. Liderazgo técnico de equipos multidisciplinares.
+                                Defino estándares de arquitectura, pautas técnicas y patrones de integración.
+                                Acompaño al equipo en las decisiones de diseño y colaboro con producto y con
+                                los responsables técnicos del cliente. También exploro herramientas de
+                                desarrollo asistido por IA.
                             </p>
-                            <div class="project-tech">
-                                <span class="tech-badge">.NET</span>
-                                <span class="tech-badge">Azure</span>
-                                <span class="tech-badge">DDD</span>
-                                <span class="tech-badge">Microservices</span>
+                            <div class="case-links">
+                                <a href="#accesos-futbol">Entradas y control de accesos ↓</a>
+                                <a href="#datos-deportivos">Juegos Olímpicos ↓</a>
                             </div>
+                            <article class="case" id="accesos-futbol" tabindex="-1" aria-labelledby="accesos-futbol-titulo">
+                                <p class="case-date">Noviembre 2024 – Junio 2025</p>
+                                <h3 id="accesos-futbol-titulo">Entradas y control de accesos para partidos de fútbol</h3>
+                                <h4>El desafío</h4>
+                                <p>
+                                    La plataforma debía coordinar la creación de accesos y su uso por sistemas externos.
+                                    En una arquitectura distribuida, el reto era poder seguir el recorrido de cada acceso
+                                    y mantener el servicio ante fallos.
+                                </p>
+                                <h4>Mi aporte</h4>
+                                <p>
+                                    Como arquitecto .NET y líder técnico, diseñé los microservicios encargados de crear
+                                    los accesos. El equipo trabajó con microservicios .NET en Azure, diseño guiado por el
+                                    dominio (DDD) y MassTransit para la mensajería.
+                                </p>
+                                <h4>Decisión de integración</h4>
+                                <p>
+                                    En ese momento, los sistemas externos no podían consumir eventos. Por eso elegí que
+                                    consultaran los accesos de forma síncrona mediante una API REST.
+                                </p>
+                                <h4>Resultados</h4>
+                                <p>
+                                    Mejoramos la trazabilidad de los accesos y la capacidad del sistema para responder
+                                    ante fallos. También optimizamos las validaciones y dimos más flexibilidad a la
+                                    gestión de los diseños de pases.
+                                </p>
+                                <div class="case-actions">
+                                    <a href="#globant">↑ Volver a Globant</a>
+                                    <a href="#contacto">Contacto ↓</a>
+                                </div>
+                            </article>
+                            <article class="case" id="datos-deportivos" tabindex="-1" aria-labelledby="datos-deportivos-titulo">
+                                <p class="case-date">Desde julio de 2025</p>
+                                <h3 id="datos-deportivos-titulo">Procesamiento de datos deportivos para los Juegos Olímpicos</h3>
+                                <h4>El desafío</h4>
+                                <p>
+                                    Durante los Juegos Olímpicos, la plataforma debe procesar datos deportivos en tiempo
+                                    real. Junto con el arquitecto y el delivery manager, trabajé para que el equipo
+                                    pudiera planificar según su capacidad y detectar bloqueos entre reuniones.
+                                </p>
+                                <h4>Cómo incorporé la IA al seguimiento del equipo</h4>
+                                <p>
+                                    Además de usar IA para programar, la utilicé para analizar el backlog y las métricas
+                                    de capacidad del equipo. Ese análisis nos ayudó a estimar cuánto trabajo podíamos
+                                    asumir en cada sprint.
+                                </p>
+                                <p>
+                                    De una reunión diaria a la siguiente, usé IA para comparar el estado de los tickets e
+                                    identificar qué tareas habían avanzado y cuáles estaban bloqueadas. También la utilicé
+                                    para preparar las revisiones de sprint.
+                                </p>
+                                <h4>Resultados</h4>
+                                <p>
+                                    El equipo tuvo una visión más clara del avance y de los bloqueos. Pudimos planificar
+                                    mejor y responder con mayor precisión a las solicitudes externas.
+                                </p>
+                                <div class="case-actions">
+                                    <a href="#globant">↑ Volver a Globant</a>
+                                    <a href="#contacto">Contacto ↓</a>
+                                </div>
+                            </article>
                         </details>
                         <details>
                             <summary>
@@ -209,14 +270,10 @@
                             </div>
                         </details>
                         <details>
-                            <summary>
+                            <summary id="adevinta">
                                 <span>Oct 2019 - Mar 2024</span>
-                                <strong>Microservicios - Adevinta Spain</strong>
+                                <strong>Senior Developer · Adevinta Spain</strong>
                             </summary>
-                            <p class="project-description">
-                                Desarrollo de arquitectura de microservicios con Java/Kotlin, PostgreSQL y
-                                Kafka. Implementación de arquitectura orientada a eventos (EDA) en AWS.
-                            </p>
                             <div class="project-tech">
                                 <span class="tech-badge">Java/Kotlin</span>
                                 <span class="tech-badge">Kafka</span>
@@ -224,6 +281,37 @@
                                 <span class="tech-badge">AWS</span>
                                 <span class="tech-badge">Docker</span>
                             </div>
+                            <article class="case" id="coches-motos" tabindex="-1" aria-labelledby="coches-motos-titulo">
+                                <p class="case-date">Octubre 2019 – Marzo 2024</p>
+                                <h3 id="coches-motos-titulo">Herramientas para profesionales de coches.net y motos.net</h3>
+                                <p>
+                                    Los profesionales de la compraventa de vehículos necesitaban gestionar su stock,
+                                    publicar anuncios y consultar estadísticas. Como desarrollador sénior, participé en la
+                                    definición de la estrategia y en el desarrollo de herramientas para esas tareas y para
+                                    gestionar productos de visibilidad.
+                                </p>
+                                <h4>Del monolito a los microservicios</h4>
+                                <p>
+                                    Migramos algunas funcionalidades del monolito .NET a microservicios en Kotlin. Para
+                                    hacerlo por etapas, desarrollamos componentes de transición que facilitaban el
+                                    traslado de cada funcionalidad mientras el resto seguía en el monolito.
+                                </p>
+                                <h4>Tres usos de los eventos</h4>
+                                <p>
+                                    Con Kafka procesábamos eventos de dominio para reflejar cambios en el negocio, eventos
+                                    de integración para comunicar servicios y eventos de datos para generar estadísticas.
+                                </p>
+                                <h4>Resultado para los profesionales</h4>
+                                <p>
+                                    Los profesionales pudieron administrar su inventario, gestionar la publicación y la
+                                    visibilidad de sus anuncios y consultar estadísticas para decidir cómo mejorar la
+                                    gestión de su stock.
+                                </p>
+                                <div class="case-actions">
+                                    <a href="#adevinta">↑ Volver a Adevinta</a>
+                                    <a href="#contacto">Contacto ↓</a>
+                                </div>
+                            </article>
                         </details>
                         <details>
                             <summary>
@@ -360,6 +448,6 @@
                 <p>© 2026 Ariel Grillo. Todos los derechos reservados.</p>
             </div>
         </footer>
-        <script src="script.js?v=e02"></script>
+        <script src="script.js?v=e03"></script>
     </body>
 </html>

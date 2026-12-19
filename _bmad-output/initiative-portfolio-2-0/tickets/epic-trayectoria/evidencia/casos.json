@@ -1,0 +1,74 @@
+[
+  {
+    "width": 320,
+    "id": "accesos-futbol",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 320,
+    "id": "datos-deportivos",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 320,
+    "id": "coches-motos",
+    "job": "adevinta",
+    "contact": true
+  },
+  {
+    "width": 390,
+    "id": "accesos-futbol",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 390,
+    "id": "datos-deportivos",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 390,
+    "id": "coches-motos",
+    "job": "adevinta",
+    "contact": true
+  },
+  {
+    "width": 768,
+    "id": "accesos-futbol",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 768,
+    "id": "datos-deportivos",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 768,
+    "id": "coches-motos",
+    "job": "adevinta",
+    "contact": true
+  },
+  {
+    "width": 1440,
+    "id": "accesos-futbol",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 1440,
+    "id": "datos-deportivos",
+    "job": "globant",
+    "contact": true
+  },
+  {
+    "width": 1440,
+    "id": "coches-motos",
+    "job": "adevinta",
+    "contact": true
+  }
+]

@@ -321,6 +321,52 @@ details[open] summary::after {
 details p {
     max-width: 80ch;
 }
+.case {
+    margin-bottom: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--wash);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    color: var(--text-muted);
+}
+.case h3 {
+    max-width: 38ch;
+    color: var(--text-light);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    line-height: 1.2;
+    margin: .4rem 0 1rem;
+    text-wrap: balance;
+}
+.case h4 {
+    color: var(--secondary-color);
+    margin: 1.25rem 0 .25rem;
+}
+.case-date {
+    font-size: .9rem;
+}
+.case-links,
+.case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+}
+.case-links {
+    margin-bottom: 1rem;
+}
+.case-actions {
+    margin-top: 1.5rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--border-color);
+    justify-content: space-between;
+}
+.case-actions a,
+.case-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--primary-color);
+    text-underline-offset: .25em;
+}
 .product .trama {
     object-position: center 51%;
 }

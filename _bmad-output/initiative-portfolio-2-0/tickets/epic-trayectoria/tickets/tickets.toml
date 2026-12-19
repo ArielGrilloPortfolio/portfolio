@@ -1,0 +1,41 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Consultar la trayectoria"
+description = "Consultar los seis puestos mediante controles nativos, sin fechas con enlaces vacíos."
+verify = "Comprobar todas las anclas y abrir y cerrar los seis puestos con teclado a 320, 390, 768 y 1440 px."
+covers = ["E03-REQ-01"]
+okrs = ["OKR-3"]
+invariants = ["INV-1"]
+context = ["frontend/index.html", "frontend/styles.css"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Entender una decisión de arquitectura"
+description = "Ariel valida el contexto, su rol, las alternativas, la decisión y el resultado de un caso que puede divulgar."
+verify = "Contrastar las afirmaciones con las fuentes y obtener la aprobación del contenido sin datos confidenciales."
+covers = ["E03-REQ-02"]
+okrs = ["OKR-3"]
+invariants = ["INV-1","INV-3"]
+context = ["frontend/index.html"]
+after = [1]
+hitl = true
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Pasar del caso al contacto"
+description = "Abrir el caso, volver al puesto de origen sin perder la posición y acceder a Contacto."
+verify = "Probar teclado, retorno, foco y acceso al correo sin enviar mensajes en los cuatro anchos."
+covers = ["E03-REQ-03"]
+okrs = ["OKR-3"]
+invariants = ["INV-1"]
+context = ["frontend/index.html", "frontend/styles.css", "frontend/script.js"]
+after = [2]
+hitl = false
+risk = "low"

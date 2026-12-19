@@ -46,7 +46,12 @@ function updateCurrent() {
 
 function syncFragment() {
     closeMenu();
-    const target = document.querySelector('section:target');
+    const target = document.querySelector('section:target, .case:target, summary:target');
+    const job = target?.closest('details');
+    if (job && !job.open) {
+        job.open = true;
+        target.scrollIntoView();
+    }
     // A quick keyboard action can move focus into the section before hashchange.
     if (target && !target.contains(document.activeElement)) {
         target.focus({ preventScroll: true });
