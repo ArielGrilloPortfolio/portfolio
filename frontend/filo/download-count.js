@@ -14,7 +14,7 @@ async function showDownloads() {
         !/^\d+$/.test(size) || !Number.isSafeInteger(Number(size)) || Number(size) % 2) return
     const total = Number(size) / 2
     badge.textContent = String(total)
-    badge.setAttribute('aria-label', total + ' Filo downloads')
+    badge.setAttribute('aria-label', total + (document.documentElement.lang === 'es' ? ' descargas de Filo' : ' Filo downloads'))
     badge.hidden = false
   } catch {
     // Keep the download link usable if the counter is offline.

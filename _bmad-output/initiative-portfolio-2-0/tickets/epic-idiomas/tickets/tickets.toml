@@ -1,0 +1,41 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Cambiar de idioma"
+description = "Inventariar las páginas ES y EN, acordar cobertura y conservar el contexto al cambiar de idioma. No ofrecer traducciones inexistentes."
+verify = "Verificar idioma de destino y conservación de controles y sección en los cambios ES/EN."
+covers = ["E05-REQ-01"]
+okrs = ["OKR-5"]
+invariants = ["INV-1", "INV-3"]
+context = ["frontend/audio-dsp-lab/lab.js", "frontend/filo/testing.js"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Encontrar y compartir páginas"
+description = "Validar títulos, descripciones, URL canónica, tarjetas sociales, sitemap y alternates recíprocos. Excluir duplicados y rutas de error."
+verify = "Contrastar sitemap, URL canónicas, imágenes y enlaces recíprocos con archivos locales."
+covers = ["E05-REQ-02"]
+okrs = ["OKR-5"]
+invariants = ["INV-1", "INV-3"]
+context = ["frontend/sitemap.xml", "frontend/index.html"]
+after = []
+hitl = false
+risk = "low"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Navegar sin ratón"
+description = "Comprobar salto al contenido, región principal, nombres accesibles, idioma de textos y navegación diferenciada. Repetir axe y verificar manualmente el foco."
+verify = "Repetir axe y probar salto, foco, regiones y lector de pantalla."
+covers = ["E05-REQ-03"]
+okrs = ["OKR-5"]
+invariants = ["INV-1", "INV-3"]
+context = ["frontend/index.html", "frontend/filo/index.html", "frontend/audio-dsp-lab/index.html"]
+after = []
+hitl = false
+risk = "low"

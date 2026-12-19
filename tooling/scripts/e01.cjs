@@ -160,7 +160,7 @@ async function verify(browser) {
         await page.waitForURL(url+'audio-dsp-lab/index.html');
         assert((await page.title()).startsWith('Audio DSP Lab'));
         await page.goBack();
-        for(const path of ['filo/','temple/','brasa/','firulet-map/']) {
+        for(const path of ['filo/es.html','temple/es.html','brasa/es.html','firulet-map/']) {
             const a = page.locator('.product[href="'+path+'"]');
             for(const keyboard of [false,true]) {
                 const response = page.waitForResponse(r=>r.url()===url+path && r.request().isNavigationRequest());
@@ -168,7 +168,7 @@ async function verify(browser) {
                 else await a.click();
                 await page.waitForURL(url+path);
                 assert.equal((await response).status(),200);
-                assert((await page.title()).toLowerCase().startsWith(path.slice(0,-1).replace('-', ' ')));
+                assert((await page.title()).toLowerCase().startsWith(path.split('/')[0].replace('-', ' ')));
                 await page.goBack();
             }
         }

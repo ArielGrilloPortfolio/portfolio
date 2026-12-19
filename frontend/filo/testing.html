@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How we tested Filo 1.1.0 · Audio DSP Lab</title>
+<meta property="og:title" content="How we tested Filo 1.1.0 · Audio DSP Lab">
+<meta property="og:description" content="Explore 24 measurements of Filo and trace the design decisions behind its oversampling, peak control, CPU use and session migration.">
+<meta property="og:url" content="https://www.arielgrillo.es/filo/testing.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Explore 24 measurements of Filo and trace the design decisions behind its oversampling, peak control, CPU use and session migration.">
 <link rel="canonical" href="https://www.arielgrillo.es/filo/testing.html">
 <link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
@@ -11,11 +17,13 @@
 <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
 <link rel="stylesheet" href="testing.css?v=110a">
 <script defer src="filo-110-data.js?v=110a"></script>
-<script defer src="testing.js?v=110b"></script>
+<script defer src="testing.js?v=110c"></script>
+<link rel="stylesheet" href="/skip.css?v=1">
 </head>
 <body>
+<a class="skip-main" href="#main">Skip to content</a>
 <header><a href="/filo/">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="es" href="pruebas.html">Leer en español ↗</a></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="lead">
 <div><div class="kicker">Engineering notes &nbsp; / &nbsp; Filo 1.1.0</div>
 <h1>How we tested <em>Filo.</em></h1>
@@ -38,7 +46,7 @@
 <nav aria-label="Chapters"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
 <article id="lab"><div><span class="kicker">The test bench</span><h2>Audio DSP Lab</h2>
 <p>We built a local test host so we could change the code, replay the same signal and see exactly what moved. A change to a filter could be tested before it ever reached a session.</p>
-<p><a href="/audio-dsp-lab/index.html?lang=en">Audio DSP Lab · SIMD simulator ↗</a></p><p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
+<p><a href="/audio-dsp-lab/en.html">Audio DSP Lab · SIMD simulator ↗</a></p><p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
 <div><dl>
 <div><dt>01 / Generate repeatable inputs</dt><dd>Sine waves exposed aliasing. Impulses exposed delay. Bursts of seeded random samples stressed the peak detector. The same seed let us reproduce failures after every fix.</dd></div>
 <div><dt>02 / Run the processor and the plugin</dt><dd>We first isolated the C++ signal path. Then our CLAP host loaded the compiled plugin, sent stereo blocks, transport and automation events, saved its settings and reloaded them. This included work that a filter benchmark alone would miss.</dd></div>

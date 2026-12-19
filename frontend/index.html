@@ -4,10 +4,25 @@
         <link rel="icon" href="data:," />
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Portfolio de Ariel Grillo, arquitecto .NET y líder técnico. Explorá proyectos de software, plugins de audio y casos de sistemas distribuidos.">
         <title>Ariel Grillo · Software y audio DSP</title>
+        <link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/">
+        <link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/en.html">
+        <link rel="stylesheet" href="/languages.css?v=1">
+        <script defer src="/languages.js?v=1"></script>
+        <link rel="canonical" href="https://www.arielgrillo.es/">
+        <meta property="og:title" content="Ariel Grillo · Software y audio DSP">
+        <meta property="og:description" content="Portfolio de Ariel Grillo, arquitecto .NET y líder técnico. Explorá proyectos de software, plugins de audio y casos de sistemas distribuidos.">
+        <meta property="og:image" content="https://www.arielgrillo.es/images/filo-portada.jpg">
+        <meta property="og:url" content="https://www.arielgrillo.es/">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="es_ES">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="stylesheet" href="styles.css?v=e03" />
+        <link rel="stylesheet" href="/skip.css?v=1">
     </head>
     <body>
+        <a class="skip-main" href="#main">Saltar al contenido</a>
         <nav class="navbar">
             <div class="nav-container">
                 <a href="#inicio" class="nav-logo">
@@ -23,6 +38,7 @@
                     </svg>
                     Ariel Grillo
                 </a>
+                <a class="language" href="/en.html" hreflang="en" lang="en" aria-label="EN · English">EN</a>
                 <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false" hidden="">
                     Menú
                 </button>
@@ -35,7 +51,7 @@
                 </ul>
             </div>
         </nav>
-        <main>
+        <main id="main" tabindex="-1">
             <section tabindex="-1" id="inicio" class="section hero">
                 <div class="intro">
                     <div class="copy">
@@ -65,7 +81,7 @@
                 <div class="container">
                     <h2 class="section-title">Proyectos</h2>
                     <div class="projects-grid">
-                        <a href="filo/" class="product">
+                        <a href="filo/es.html" class="product">
                             <picture>
                                 <source
                                     type="image/webp"
@@ -79,7 +95,7 @@
                                 <span>Clipper y limitador</span>
                             </div>
                         </a>
-                        <a href="temple/" class="product">
+                        <a href="temple/es.html" class="product">
                             <picture>
                                 <source
                                     type="image/webp"
@@ -96,7 +112,7 @@
                                 <span>Compresor de bus estéreo · Candidato</span>
                             </div>
                         </a>
-                        <a href="brasa/" class="product">
+                        <a href="brasa/es.html" class="product">
                             <picture>
                                 <source
                                     type="image/webp"
@@ -255,9 +271,9 @@
                             </article>
                         </details>
                         <details>
-                            <summary>
+                            <summary id="solutio">
                                 <span>Mar 2024 - Oct 2024</span>
-                                <strong>Software Architect - GRUPO SOLUTIO</strong>
+                                <strong>Arquitecto de software - GRUPO SOLUTIO</strong>
                             </summary>
                             <p class="project-description">
                                 Arquitecto de soluciones para Sportian, La Liga Tech y Globant. Diseño de
@@ -266,13 +282,13 @@
                             <div class="project-tech">
                                 <span class="tech-badge">.NET</span>
                                 <span class="tech-badge">Azure Cloud</span>
-                                <span class="tech-badge">Architecture</span>
+                                <span class="tech-badge">Arquitectura</span>
                             </div>
                         </details>
                         <details>
                             <summary id="adevinta">
                                 <span>Oct 2019 - Mar 2024</span>
-                                <strong>Senior Developer · Adevinta Spain</strong>
+                                <strong>Desarrollador sénior · Adevinta Spain</strong>
                             </summary>
                             <div class="project-tech">
                                 <span class="tech-badge">Java/Kotlin</span>
@@ -314,23 +330,23 @@
                             </article>
                         </details>
                         <details>
-                            <summary>
+                            <summary id="aerolinea">
                                 <span>Jul 2016 - Dic 2018</span>
                                 <strong>Sistema de Ajustes - Aerolínea</strong>
                             </summary>
                             <p class="project-description">
-                                Arquitecto y Technical Lead. Sistema de gestión de ajustes de precios para
+                                Arquitecto y líder técnico. Sistema de gestión de ajustes de precios para
                                 aerolíneas. Web API backend con control centralizado de información.
                             </p>
                             <div class="project-tech">
                                 <span class="tech-badge">Web API</span>
                                 <span class="tech-badge">C#</span>
                                 <span class="tech-badge">SQL Server</span>
-                                <span class="tech-badge">Technical Lead</span>
+                                <span class="tech-badge">Líder técnico</span>
                             </div>
                         </details>
                         <details>
-                            <summary>
+                            <summary id="comunidades">
                                 <span>Jul 2007 - Dic 2013</span>
                                 <strong>Portal de Comunidades Privadas</strong>
                             </summary>
@@ -346,7 +362,7 @@
                             </div>
                         </details>
                         <details>
-                            <summary>
+                            <summary id="gps">
                                 <span>Jul 2007 - Nov 2013</span>
                                 <strong>Sistema de Seguimiento con GPS</strong>
                             </summary>
@@ -398,9 +414,9 @@
                                     <li>Kafka / EDA</li>
                                     <li>AWS</li>
                                     <li>Git / TFS</li>
-                                    <li>Design Patterns</li>
-                                    <li>Technical Leadership</li>
-                                    <li>Architecture Design</li>
+                                    <li>Patrones de diseño</li>
+                                    <li>Liderazgo técnico</li>
+                                    <li>Diseño de arquitectura</li>
                                 </ul>
                             </div>
                         </div>

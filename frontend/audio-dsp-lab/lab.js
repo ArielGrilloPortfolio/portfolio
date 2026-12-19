@@ -1,11 +1,13 @@
-const en = new URLSearchParams(location.search).get('lang') === 'en'
-const find = selector => document.querySelector(selector)
-if (en) {
-  document.documentElement.lang = 'en'
-  document.querySelectorAll('[data-en]').forEach(node => node.textContent = node.dataset.en)
-  find('#report').href = '/filo/testing.html#simd'
+const params = new URLSearchParams(location.search)
+const en = document.documentElement.lang === 'en'
+if (!en && params.get('lang') === 'en') {
+  params.delete('lang')
+  const target = new URL('en.html', location.href)
+  target.search = params
+  target.hash = location.hash
+  location.replace(target)
 }
-
+const find = selector => document.querySelector(selector)
 const input = find('input')
 const run = find('#run')
 const step = find('#step')
@@ -25,9 +27,21 @@ const rows = [[en ? 'Scalar' : 'Escalar',1], ['SSE2',4], ['AVX2',8]].map(([name,
   return {width,cells,wave,count:row.querySelector('small')}
 })
 
-let tick = 0
+if (params.has('offset')) input.value = params.get('offset')
+const savedTick = Number(params.get('tick'))
+let tick = Number.isInteger(savedTick) && savedTick >= 0 && savedTick <= samples.length ? savedTick : 0
+function updateLanguageLinks() {
+  document.querySelectorAll('header nav a').forEach(link => {
+    const url = new URL(link.href)
+    url.search = new URLSearchParams({offset: input.value, tick})
+    url.hash = location.hash
+    link.href = url.href
+  })
+}
+window.addEventListener('hashchange', updateLanguageLinks)
 let timer
 function draw() {
+  updateLanguageLinks()
   const offset = Number(input.value)
   find('output').value = offset > 0 ? '+' + offset : offset
   for (const {width,cells,wave,count} of rows) {

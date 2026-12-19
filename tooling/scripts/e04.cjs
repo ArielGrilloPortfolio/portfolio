@@ -14,7 +14,7 @@ async function products(browser) {
             const url = route.request().url();
             return url === root+'filo/download-count' || !url.startsWith(root) ? route.abort() : route.continue();
         });
-        for (const path of ['filo/', 'brasa/', 'temple/', 'firulet-map/', '/audio-dsp-lab/index.html']) {
+        for (const path of ['filo/es.html', 'brasa/es.html', 'temple/es.html', 'firulet-map/', '/audio-dsp-lab/index.html']) {
             await page.goto(root);
             const link = page.locator('a[href="'+path+'"]');
             if (width === 390) await link.click();

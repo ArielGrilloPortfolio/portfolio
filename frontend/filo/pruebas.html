@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo probamos Filo 1.1.0 · Audio DSP Lab</title>
+<meta property="og:title" content="Cómo probamos Filo 1.1.0 · Audio DSP Lab">
+<meta property="og:description" content="Explorá 24 mediciones de Filo y las decisiones sobre sobremuestreo, picos, consumo de CPU y migración de sesiones.">
+<meta property="og:url" content="https://www.arielgrillo.es/filo/pruebas.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Explorá 24 mediciones de Filo y las decisiones sobre sobremuestreo, picos, consumo de CPU y migración de sesiones.">
 <link rel="canonical" href="https://www.arielgrillo.es/filo/pruebas.html">
 <link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
@@ -11,11 +17,13 @@
 <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
 <link rel="stylesheet" href="testing.css?v=110a">
 <script defer src="filo-110-data.js?v=110a"></script>
-<script defer src="testing.js?v=110b"></script>
+<script defer src="testing.js?v=110c"></script>
+<link rel="stylesheet" href="/skip.css?v=1">
 </head>
 <body>
-<header><a href="/filo/">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="en" href="testing.html">Read in English ↗</a></header>
-<main>
+<a class="skip-main" href="#main">Saltar al contenido</a>
+<header><a href="/filo/es.html">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="en" href="testing.html">Read in English ↗</a></header>
+<main id="main" tabindex="-1">
 <section class="lead">
 <div><div class="kicker">Cuaderno de desarrollo &nbsp; / &nbsp; Filo 1.1.0</div>
 <h1>Cómo probamos <em>Filo.</em></h1>
@@ -111,5 +119,5 @@
 <li>Descartá 16.384 muestras y capturá las 8192 siguientes. Calculá la FFT con ventana rectangular. Para la posición k, el tercer armónico plegado está en <code>abs((3k + 4096) mod 8192 − 4096)</code>.</li>
 <li>Restá el nivel del tono en dBFS al nivel del componente plegado en dBFS. El gráfico muestra el máximo de cada grupo de 16 posiciones. El marcador naranja usa la posición exacta. Pueden quedar otros artefactos.</li></ol>
 <p>Para verificar las capturas descargadas, extraé el ZIP y ejecutá <code>python verify.py</code> (Python 3).</p></details></div></article>
-</main><footer><a href="/filo/">← Volver a Filo</a><a href="/filo/#download">Descargar Filo 1.1.0 ↗</a></footer>
+</main><footer><a href="/filo/es.html">← Volver a Filo</a><a href="/filo/es.html#download">Descargar Filo 1.1.0 ↗</a></footer>
 </body></html>

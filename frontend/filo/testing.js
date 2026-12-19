@@ -5,8 +5,23 @@
   const tone = document.querySelector('#tone');
   const drive = document.querySelector('#drive');
   const modes = document.querySelectorAll('[data-mode]');
-  let mode = 8;
+  const params = new URLSearchParams(location.search);
+  const language = document.querySelector('header a[lang]');
+  for (const select of [tone, drive]) {
+    const value = params.get(select.id);
+    if ([...select.options].some(option => option.value === value)) select.value = value;
+  }
+  const selected = [...modes].find(b => b.dataset.mode === params.get('mode'));
+  let mode = selected ? +selected.dataset.mode : 8;
+  function updateLanguageLink() {
+    const url = new URL(language.href);
+    url.search = new URLSearchParams({tone: tone.value, drive: drive.value, mode});
+    url.hash = location.hash;
+    language.href = url.href;
+  }
+  window.addEventListener('hashchange', updateLanguageLink);
   function paint() {
+    updateLanguageLink();
     const k = +tone.value, peak = +drive.value;
     modes.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.mode === mode)));
     const rows = typeof measurements !== 'undefined' && Array.isArray(measurements) ? measurements : [];
@@ -50,10 +65,10 @@
     svg+=line(px,bottom,px,py,'#ffb34e',3)+'<circle cx="'+px+'" cy="'+py+'" r="4" fill="#ffb34e"/>';
     svg+=label(px,py-10,num(row[5]/1000)+' kHz','#ffb34e',px>width/2?'end':'start');
     plot.innerHTML=svg;
-    const result = mode+'x  Â·  '+num(row[8])+' dBc';
+    const result = mode+'x  ·  '+num(row[8])+' dBc';
     document.querySelector('output').textContent=result;
-    plot.setAttribute('aria-label',(es?'Tercer armÃ³nico plegado a ':'Folded third harmonic at ')+num(row[5])+' Hz, '+result);
-    document.querySelector('#compare').textContent=(es?'Referencia 1x':'1x reference')+' Â· '+num(base[8])+' dBc. '+(mode===1?(es?'ElegÃ­ otro modo para comparar.':'Select another mode to compare.'):(es?'ReducciÃ³n de ':'Reduction of ')+num(base[8]-row[8])+' dB.');
+    plot.setAttribute('aria-label',(es?'Tercer armónico plegado a ':'Folded third harmonic at ')+num(row[5])+' Hz, '+result);
+    document.querySelector('#compare').textContent=(es?'Referencia 1x':'1x reference')+' · '+num(base[8])+' dBc. '+(mode===1?(es?'Elegí otro modo para comparar.':'Select another mode to compare.'):(es?'Reducción de ':'Reduction of ')+num(base[8]-row[8])+' dB.');
   }
   modes.forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;paint()});
   tone.onchange=drive.onchange=paint;

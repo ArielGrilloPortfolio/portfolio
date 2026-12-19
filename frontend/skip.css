@@ -1,0 +1,14 @@
+a.skip-main {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 10000;
+    padding: .75rem 1rem;
+    background: white;
+    color: #111;
+    transform: translateY(-160%);
+}
+a.skip-main:focus {
+    transform: none;
+    outline: 3px solid #ffb36b;
+}
