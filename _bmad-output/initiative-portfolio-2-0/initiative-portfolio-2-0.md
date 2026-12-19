@@ -1,6 +1,6 @@
 ---
 type: initiative
-status: in-progress
+status: done
 title: Portfolio 2.0
 parent: none
 okrs: ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-6", "OKR-7"]
@@ -100,3 +100,7 @@ Conservar el sitio estático. E01 y E02 comparten la portada con E03 y E04. E05 
 - Decision: 2026-12-19 · Ariel aprobó C1, con proyectos primero, sin ilustración y con seis tarjetas visibles y capturas reales.
 - Decision: Ariel aprobó los casos de accesos para fútbol, Juegos Olímpicos y herramientas para profesionales de coches.net y motos.net.
 - Decision: Ariel eligió cubrir todo el sitio en español e inglés, incluido el historial de FIRULET MAP.
+
+## Cierre de implementación
+
+Las siete épicas y 22 historias están terminadas. La [validación final de E05](tickets/epic-idiomas/evidencia/validacion-final.md) cubre el hallazgo 27. La publicación y las verificaciones en la VPS se tramitan por separado.

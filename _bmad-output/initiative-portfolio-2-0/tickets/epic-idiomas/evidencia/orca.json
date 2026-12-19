@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/filo/es.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Filo · Clipper y limitador | Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/brasa/es.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Brasa — Saturación para mezcla | Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/temple/es.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Temple — Compresor de bus estéreo | Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/firulet-map/",
+    "language": "es",
+    "announcement": "Fin de la carga de FIRULET MAP | Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/firulet-map/changelog.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Versiones de FIRULET MAP | Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/audio-dsp-lab/",
+    "language": "es",
+    "announcement": "Fin de la carga de Audio DSP Lab · Ariel Grillo.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/filo/pruebas.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Cómo probamos Filo 1.1.0 · Audio DSP Lab.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/index.html",
+    "language": "es",
+    "announcement": "Fin de la carga de Ariel Grillo · Software y audio DSP.",
+    "skip_target": "contenido principal."
+  },
+  {
+    "path": "/filo/",
+    "language": "en",
+    "announcement": "Finished loading Filo · Clipper + Limiter | Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/brasa/",
+    "language": "en",
+    "announcement": "Finished loading Brasa — Warmth + Bite | Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/temple/",
+    "language": "en",
+    "announcement": "Finished loading Temple — Stereo Bus Compressor | Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/firulet-map/en.html",
+    "language": "en",
+    "announcement": "Finished loading FIRULET MAP · Guitar note mapping | Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/firulet-map/changelog-en.html",
+    "language": "en",
+    "announcement": "Finished loading FIRULET MAP version history | Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/audio-dsp-lab/en.html",
+    "language": "en",
+    "announcement": "Finished loading Audio DSP Lab · SIMD simulator and measurements · Ariel Grillo.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/filo/testing.html",
+    "language": "en",
+    "announcement": "Finished loading How we tested Filo 1.1.0 · Audio DSP Lab.",
+    "skip_target": "main content."
+  },
+  {
+    "path": "/en.html",
+    "language": "en",
+    "announcement": "Finished loading Ariel Grillo · Software and audio DSP.",
+    "skip_target": "main content."
+  }
+]

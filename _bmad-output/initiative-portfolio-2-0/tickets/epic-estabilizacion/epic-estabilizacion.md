@@ -41,6 +41,6 @@ Código de referencia `c091afd`. Los números corresponden a la posición en [lo
 | 7 | 7.4 | Control de espacio antes de copiar y aviso tras 30 días. La retirada de copias es manual para proteger las recuperaciones. |
 | 8, 16, 17, 18 | 7.4 | Renombrado por archivo, tratamiento de HUP y recuperación independiente por destino. Ante error parcial continúa e informa URGENT. No hay transacción atómica entre varios archivos. |
 | 9, 10, 22, 23 | 7.4 | Se comprueban los archivos antes de la activación. La raíz identifica una entrega única. Se exigen tres respuestas consecutivas por HTTPS, se simulan recargas fallidas e ineficaces y se bloquea una segunda entrega mientras la primera espera. |
-| 27 | 5.3 | Pendiente en E05. El árbol de accesibilidad y axe no sustituyen una prueba de escucha con lector de pantalla real. |
+| 27 | 5.3 | Resuelta en el [cierre de E05 con Orca](../epic-idiomas/evidencia/validacion-final.md). |
 
 [Resultados locales](evidencia.json). La verificación en GitHub Actions corresponde al push de la rama. El ensayo local no confirma permisos, certificados, espacio ni estado de la VPS. Consultar el [procedimiento](../../../../docs/portfolio-publication.md) antes de cualquier entrega autorizada.

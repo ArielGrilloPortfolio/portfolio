@@ -8,7 +8,7 @@ invariants: ["INV-1","INV-3"]
 sources: ["_bmad-output/initiative-portfolio-2-0/initiative-portfolio-2-0.md"]
 after: ["epic-identidad"]
 refined: true
-status: in-progress
+status: done
 risk: medium
 ---
 
@@ -80,6 +80,6 @@ Ariel eligió todas las páginas públicas. Cada par tiene dos URL estáticas, e
 
 - **5.1** · Se conservan el fragmento de los casos, los parámetros de Filo y el paso y desplazamiento del simulador. La ruta anterior del laboratorio con ?lang=en conduce a la nueva versión inglesa con JavaScript.
 - **5.2** · Sitemap con 16 páginas. Se verificaron metadatos, imágenes sociales, enlaces recíprocos y los mismos 33 enlaces de descarga por idioma. No se descargaron instaladores.
-- **5.3** · [Auditoría de 16 páginas a cuatro anchos](evidencia/auditoria.json). Chrome verificó el salto al contenido con Tab y Enter, el foco en main y el árbol de accesibilidad. Axe no detectó infracciones. La validación con lector de pantalla real sigue pendiente. Comprobar la pronunciación al cambiar de idioma, los nombres de las regiones, el estado del menú y los anuncios de mediciones y simulador.
+- **5.3** · [Auditoría de 16 páginas a cuatro anchos](evidencia/auditoria.json). Chrome verificó el salto al contenido con Tab y Enter, el foco en main y el árbol de accesibilidad. Axe no detectó infracciones. Se completó la validación con Orca en español e inglés. Ver [informe y límites](evidencia/validacion-final.md).
 
 Para repetir la auditoría, servir frontend/ en 127.0.0.1 con el puerto 8765 y ejecutar `node tooling/scripts/e05.cjs` desde la raíz con Chrome, playwright-core y axe-core. La entrega HTTP de producción queda para E06.
