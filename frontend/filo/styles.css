@@ -132,6 +132,18 @@ main {
   flex-wrap:wrap;
   margin-top:28px
 }
+.action-links {
+  display:flex;
+  flex-basis:100%;
+  flex-wrap:wrap;
+  gap:10px 21px;
+}
+:lang(es).actions {
+  column-gap:12px;
+}
+:lang(es).actions .button {
+  padding-inline:10px;
+}
 .button {
   display:inline-flex;
   justify-content:space-between;
