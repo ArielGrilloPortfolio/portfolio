@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filo · 3D signal map</title>
+<meta name="description" content="Explore the six stages of Filo and adjust the parameters of 24 interactive audio processing models.">
+<meta property="og:title" content="Filo · 3D signal map">
+<meta property="og:description" content="Explore the six stages of Filo and adjust the parameters of 24 interactive audio processing models.">
+<meta property="og:url" content="https://www.arielgrillo.es/filo/map.html">
+<meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-reduction.png">
+<link rel="canonical" href="https://www.arielgrillo.es/filo/map.html">
+<link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/filo/mapa.html">
+<link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/map.html">
+<link rel="stylesheet" href="map.css?v=6611ef4fcb70a91e">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><i class="logo"></i><a href="./"><strong>‹ Filo</strong></a><small>1.1.0 &nbsp; / &nbsp; Audio DSP Lab</small><span class="space"></span><small>Quality</small><nav id="quality" aria-label="Oversampling"></nav><select id="rate" aria-label="Sample rate"><option>44100</option><option selected>48000</option><option>88200</option><option>96000</option><option>192000</option></select> Hz<a class="language" lang="es" href="mapa.html">ES</a></header>
+<main id="main" tabindex="-1"><section><canvas tabindex="0" aria-label="3D map. WASD to move, Q and E to rotate, 1–6 to explore, Escape to return."></canvas>
+<div id="lab" hidden>
+<div class="row"><b id="station"></b><span class="space"></span><button id="restore">Reset</button><button id="closeLab" aria-label="Close details">×</button></div>
+<div id="tabs"></div><svg id="scope" viewBox="0 0 400 112" preserveAspectRatio="none" role="img"></svg>
+<div id="legend"></div><code id="formula"></code><div id="sliders"></div>
+</div><div id="intro"><small class="accent">01 — 06 &nbsp; / &nbsp; 3D map</small><h1>Signal architecture</h1><button id="crumb" hidden>← Six stages</button></div>
+<div class="row tools"><button id="home">Map</button><button class="on" id="pan">Pan</button><button id="turn">Rotate</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="pause">Pause</button><button id="guide">Controls</button><button id="fullscreen" hidden aria-pressed="false" aria-label="Fullscreen">⛶</button></div><div class="hint">Drag to pan · Wheel to zoom</div></section>
+<dialog id="help" aria-labelledby="help-title"><h2 id="help-title">Controls</h2>
+<p>Drag to pan or use WASD. Select Rotate, right-drag or use Q and E to rotate.</p><p>Zoom with the wheel or − and +. Click a stage or press I to open the lab. Use tabs and sliders to explore. Press Escape to return.</p><form method="dialog"><button class="on">Got it</button></form></dialog><aside><div class="row"><small>Explore stages</small><span class="space"></span><small id="step"></small></div><div id="index"></div>
+<h2 id="title">Filo</h2><div id="read"></div><button id="open">Explore components ↗</button><p id="detail"></p><article><small id="sub"></small><p id="more"></p></article>
+<div><small>Source code</small><br><code id="src"></code></div>
+<div class="row"><button id="prev">← Previous</button><button class="space" id="next">Next →</button></div></aside></main>
+<footer><span>Latency <b id="lat"></b></span><span class="space"></span><span class="desktop">W A S D &nbsp; pan &nbsp; · &nbsp; Q E &nbsp; rotate &nbsp; · &nbsp; 1–6 &nbsp; visit</span><span class="space"></span>Visual simulation · No live audio</footer>
+
+<script src="map.js?v=41b83e3de4f0bb83"></script>
+</body></html>
