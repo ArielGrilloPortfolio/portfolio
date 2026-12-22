@@ -501,3 +501,31 @@ figcaption {flex-wrap:wrap}
 .lab-figure i{height:12px;background:linear-gradient(to right,currentColor 75.66%,#ffffff15 75.66%)}
 .lab-figure div+div i{background:linear-gradient(to right,currentColor 12.41%,#ffffff15 12.41%)}
 @media(max-width:850px){.lab-feature{grid-template-columns:1fr;gap:32px}.top{flex-wrap:wrap;gap:12px 20px}.lab-nav{order:1}.lab-figure small{font-size:12px}}
+.map-preview {
+  display:grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items:center;
+  margin-top:42px;
+  overflow:hidden;
+  color:var(--paper);
+  background:#0b161e;
+  border:1px solid #34535a;
+  text-decoration:none;
+}
+.map-preview img {display:block;width:100%;height:auto}
+.map-copy {padding:clamp(24px,3vw,48px)}
+.map-copy .eyebrow {color:#64f8db}
+.map-copy h2 {font-size:clamp(34px,3.8vw,56px);color:var(--paper)}
+.map-copy h2+p {margin:18px 0 24px;color:#c1d0d5;max-width:40ch}
+.map-cta {display:inline-flex;align-items:center;gap:18px;border-bottom:1px solid currentColor;color:#64f8db;font-weight:650}
+.map-cta span {font-size:1.35em}
+.map-preview:is(:hover,:focus-visible) {border-color:#64f8db}
+@media (prefers-reduced-motion:no-preference) {
+  .map-preview img {transition:transform .35s ease}
+  .map-preview:is(:hover,:focus-visible) img {transform:scale(1.035)}
+}
+@media(max-width:850px) {
+  .map-preview {grid-template-columns:1fr}
+  .map-copy {padding:22px}
+  .map-copy h2+p {max-width:none}
+}
