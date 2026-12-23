@@ -1,0 +1,6 @@
+mode,rate_hz,window_frames,latency_frames,interaction_full_dbr_105s,interaction_above_6khz_dbr_105s,folded_h357_worst_dbc_132_tones,clap_vs_lab_peak_error_dbfs_5s
+Classic,48000,,288,-36.25,-58.17,,-138.47
+Hybrid,48000,49,288,-32.5921,-61.1665,,-138.47
+Transparent,48000,49,288,-30.4076,-73.1643,,-138.47
+Hybrid,44100,45,288,-32.4346,-61.1605,-73.76,-138.47
+Transparent,44100,45,288,-30.4183,-73.2041,-87.32,-138.47

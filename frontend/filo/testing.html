@@ -4,8 +4,8 @@
 <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3e7bef5460908526" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How we tested Filo 1.1.0 · Audio DSP Lab</title>
-<meta property="og:title" content="How we tested Filo 1.1.0 · Audio DSP Lab">
+<title>How we tested Filo 1.2.0 · Audio DSP Lab</title>
+<meta property="og:title" content="How we tested Filo 1.2.0 · Audio DSP Lab">
 <meta property="og:description" content="Explore 24 measurements of Filo and trace the design decisions behind its oversampling, peak control, CPU use and session migration.">
 <meta property="og:url" content="https://www.arielgrillo.es/filo/testing.html">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
 <link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/filo/pruebas.html">
 <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
-<link rel="stylesheet" href="testing.css?v=e31f34bd7f9cb443">
+<link rel="stylesheet" href="testing.css?v=535c282c4af40b91">
 <script defer src="filo-110-data.js?v=8b8c51788e021656"></script>
 <script defer src="testing.js?v=f5cd1ff861b40b74"></script>
 <link rel="stylesheet" href="/skip.css?v=b2ab384a54565e63">
@@ -26,11 +26,11 @@
 <header><a href="/filo/">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="es" href="pruebas.html">Leer en español ↗</a></header>
 <main id="main" tabindex="-1">
 <section class="lead">
-<div><div class="kicker">Engineering notes &nbsp; / &nbsp; Filo 1.1.0</div>
+<div><div class="kicker">Engineering notes &nbsp; / &nbsp; Filo 1.2.0</div>
 <h1>How we tested <em>Filo.</em></h1>
 <p>We sent a single 15.98 kHz tone through Filo. A second tone came back at <strong>3.85 kHz</strong>. Where did it come from, and could we turn it down without changing the limiter?</p>
-<p>Try switching from 8x to 1x. The orange line marks the unwanted component. Each setting shows a recording from the released plugin.</p>
-<a href="#data">Get the measurements ↓</a></div>
+<p>Try switching from 8x to 1x. The orange line marks the unwanted component. Each setting shows a recording from Filo 1.1.0.</p>
+<a href="#character">The three modes in 1.2.0 ↓</a> · <a href="#data">Get the measurements ↓</a></div>
 <div class="scope">
 <div class="row"><span class="micro">Output spectrum</span><span class="micro">dBFS / kHz</span></div>
 <div class="controls">
@@ -45,6 +45,22 @@
 <noscript><a href="filo-110-measurements.csv">Download all 24 results</a></noscript>
 </div></section>
 <nav aria-label="Chapters"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Peaks</a><a href="#music">03 Listening</a><a href="#cpu">04 CPU</a><a href="#release">05 Release</a><a href="#data">06 Data</a></nav>
+<article id="character"><div><span class="kicker">FILO 1.2.0 · CHARACTER</span><h2>Where did the crackle come from?</h2><a href="map.html">Explore the 3D map ↗</a></div>
+<div><p>In <em>El último bote</em>, two high-pitched parts sounded clean on their own. Clipping the mix introduced a vinyl-like crackle. We processed both whistle parts and the backing together, then subtracted the sum of those same tracks processed separately. We recognized the texture in that residual.</p>
+<p>Across 105 seconds at 48 kHz, Transparent reduced interaction above 6 kHz by almost 15 dB versus Classic. Total interaction rose by 5.84 dB. The author preferred Transparent on this mix and Classic when looking for texture. That listening preference applies to one song.</p>
+<table class="interaction"><caption>Interaction between tracks · dBr</caption><thead><tr><th>Character</th><th>Total</th><th>&gt; 6 kHz</th></tr></thead><tbody>
+<tr><th>Classic</th><td>−36.25</td><td>−58.17</td></tr>
+<tr><th>Hybrid</th><td>−32.59</td><td>−61.17</td></tr>
+<tr><th>Transparent</th><td>−30.41</td><td>−73.16</td></tr></tbody></table>
+<p>Isolated clipper at 8× with +5.6 dB input, −6.3 dB threshold and 2 dB Knee where active. RMS relative to the combined output of each mode. The residual includes interactions from dynamic processing.</p>
+<h3>From the lab to the CLAP</h3><p>We loaded 1.0.5 and 1.1.0 states in Classic. From 12 to 17 seconds into the mix the installed CLAP matched the lab engine within −138.47 dBFS across all 18 mode and rate combinations. Rates other than 48 kHz used resampled audio. We checked the editor and Knee lock. Sustained multitrack tests with the new modes remain open.</p>
+<a href="filo-120-results.csv" download>Download results · CSV ↓</a>
+<details><summary>Filter, performance and latency experiments</summary><p>We tested the isolated clipper at 8× and 48 kHz with the limiter off. We compared stems processed together with the sum of stems processed separately. Relative to Classic, Transparent reduced interaction above 6 kHz by 14.99 dB and Hybrid by 2.99 dB. Total interaction rose by 5.84 and 3.65 dB respectively.</p><p>Filter responses also differ between models, especially near Nyquist (24 kHz). We cannot attribute the entire difference to lookahead. With a 23.5 kHz tone, reconstructed 4× peaks exceeded the −6.3 dBFS threshold in both prototypes.</p>
+<h3>Second test · FIR49</h3><p>We tested 60 filters. With 49 positions per phase, response deviated by up to 0.093 dB through 20 kHz. Across 84 additional tones, the worst combined folded third, fifth and seventh harmonics fell from −27.67 to −65.67 dBc in Hybrid and from −82.45 to −104.67 dBc in Transparent. On the initial 15 tones Transparent improved by 2.78 dB, below the 10 dB target.</p><p>In six seconds of stress testing at 48 kHz and 8×, peaks reconstructed at 16× after clipping reached −3.12 dBFS in Hybrid and −5.77 in Transparent. After limiting and protection they reached −1.25 and −1.26 dBFS respectively, within the −1 ceiling. The filter uses more CPU. This test does not certify true peak performance.</p>
+<h3>CPU and six sample rates</h3><p>Across seven FIR49 clipper runs, AVX2 reduced median processing time versus SSE2 by 16.3% in Transparent and 14.6% in Hybrid with identical float32 output. In Hybrid at 48 kHz the third harmonic of 8044.92 Hz folds to 23865.23 Hz (−65.67 dBc).</p><p>Protection held the −1 dBFS ceiling in six short tests from 44.1 to 192 kHz. At 44.1 kHz FIR49 lost 7.94 dB at 20 kHz. An experimental FIR65 reduced this loss to 0.07 dB while retaining 288 samples of latency. Music listening tests remain open for FIR65.</p>
+<h3>Automatic selection in the lab</h3><p>The bench selects FIR65 at 44.1 kHz and FIR49 at the other five tested rates. Reduction started 49 samples ahead of the impulse, ranging from 1.11 to 0.26 ms. With input and folded components up to 20 kHz, the worst combined folded third, fifth and seventh harmonics for Hybrid reached −68.90 dBc at 44.1 kHz.</p><p>In two further rounds SSE2 ran faster in 23 of 24 local comparisons. The experimental selector defaults to SSE2. Performance depends on hardware and workload.</p>
+<h3>1.02 ms lookahead</h3><p>The next experiment scaled the window from 45 to 196 samples according to sample rate. Total delay remains 288 samples at 44.1 and 48 kHz and reaches 404 at 192 kHz. At 44.1 kHz we tested two FIR65 curves of equal length. Transparent uses Kaiser and Hybrid uses Remez. Across 132 additional tones the worst combined folded third, fifth and seventh harmonics fell by 13.12 dB in Transparent and 5.60 dB in Hybrid.</p><p>The full 48 kHz mix retained sample-identical clipper output. At 44.1 kHz interaction above 6 kHz changed by less than 0.3 dB. In five seconds converted to 88.2 and 96 kHz, Transparent interaction increased by up to 1.48 dB versus the old window and stayed within 0.03 dB of the 48 kHz reference. Listening and real-time cost remain open.</p>
+</details></div></article>
 <article id="lab"><div><span class="kicker">The test bench</span><h2>Audio DSP Lab</h2>
 <p>We built a local test host so we could change the code, replay the same signal and see exactly what moved. A change to a filter could be tested before it ever reached a session.</p>
 <p><a href="/audio-dsp-lab/en.html">Audio DSP Lab · SIMD simulator ↗</a></p><p><a href="#simd">Jump to SSE2 vs AVX2 ↓</a></p></div>
@@ -112,8 +128,6 @@
 <div><dt>Session recall</dt><dd>The final CLAP loaded 256 states generated by 1.0.5. All ten settings survived, Quality started at 8x, and all 256 states reopened after saving the eleventh control. The new processing can change the sound. Back up the project before saving.</dd></div>
 <div><dt>Audio parity</dt><dd>The release matched RC2 bit for bit over 493,440 stereo frames per processing path, with automatic selection, SSE2 and AVX2. This comparison included automated changes.</dd></div>
 <div><dt>REAPER</dt><dd>Manual checks covered the editor, bypass, delay compensation, automation and reopening sessions. RC2 was tested in REAPER 7.83 on Windows x64 at 96 kHz with a 1024-sample buffer. A separate manual migration check followed the final update. Other host and hardware combinations may behave differently.</dd></div></dl></div></article>
-<article id="character"><div><span class="kicker">Local 1.2.0 experiment</span><h2>Less high-frequency interaction, more overall</h2></div>
-<div><p>We tested the isolated clipper at 8× and 48 kHz with the limiter off. We compared stems processed together with the sum of stems processed separately. Relative to Classic, Transparent reduced interaction above 6 kHz by 14.99 dB and Hybrid by 2.99 dB. Total interaction rose by 5.84 and 3.65 dB respectively.</p><p>Filter responses also differ between models, especially near Nyquist (24 kHz). We cannot attribute the entire difference to lookahead. With a 23.5 kHz tone, reconstructed 4× peaks exceeded the −6.3 dBFS threshold in both prototypes. The download remains at 1.1.0.</p></div></article>
 <article id="data"><div><span class="kicker">06 / Audio DSP Lab</span><h2>Check the numbers.</h2><p>These files cover the interactive spectrum at the top. The other sections summarize development tests from different builds.</p></div>
 <div><p>We measured the Windows x64 CLAP 1.1.0 twice. All 24 captures matched byte for byte. The ZIP contains the raw samples, CSV, instructions and a short Python script that independently recalculates both frequency bins.</p>
 <div class="links"><a download href="filo-110-measurements.csv">Results · CSV ↓</a><a download href="filo-110-evidence.zip">Samples and verifier · ZIP ↓</a></div>
@@ -122,5 +136,5 @@
 <li>Discard 16,384 samples, then capture 8192. Compute the rectangular-window FFT. For input bin k, the folded third is at <code>abs((3k + 4096) mod 8192 − 4096)</code>.</li>
 <li>Subtract the carrier level in dBFS from the folded level in dBFS. The chart keeps the strongest bin per group of 16 for display. The orange marker uses the exact bin. Other artifacts can remain.</li></ol>
 <p>To verify the downloaded captures, extract the ZIP and run <code>python verify.py</code> (Python 3).</p></details></div></article>
-</main><footer><a href="/filo/">← Back to Filo</a><a href="/filo/#download">Download Filo 1.1.0 ↗</a></footer>
+</main><footer><a href="/filo/">← Back to Filo</a><a href="/filo/#download">Download Filo 1.2.0 ↗</a></footer>
 </body></html>

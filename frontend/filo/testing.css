@@ -60,3 +60,8 @@ figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 .links{display:flex;flex-wrap:wrap;gap:16px 25px;margin-top:24px}
 @media(max-width:940px){.lead,article{grid-template-columns:1fr;gap:24px;padding:36px 0}.lead h1{max-width:17ch}.scope{max-width:680px}header span{display:none}nav{justify-content:start}article>div{max-width:700px}}
 @media(max-width:520px){body{font-size:16px}nav{gap:10px 20px}th{font-size:10px}td{font-size:14px}.scope{padding:12px}.scope .row{gap:5px}.micro{font-size:11px}.kicker{letter-spacing:.04em}header,footer{font-size:14px}h1{font-size:42px}select,button{font-size:14px;padding:8px 4px}}
+.interaction{width:100%;margin:1rem 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.interaction caption{text-align:left;color:var(--gold)}
+.interaction :is(td,th){padding:.55rem .3rem;border-bottom:1px solid var(--line);text-align:right}
+.interaction th:first-child{text-align:left}
+#character summary{margin:1.6rem 0 1rem;color:var(--mint);cursor:pointer}

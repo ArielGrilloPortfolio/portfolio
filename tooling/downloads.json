@@ -12,14 +12,22 @@
     "/downloads/brasa/v2.0.0/Brasa-2.0.0-win-x64-installer.zip.sha256"
   ],
   "filo/es.html": [
+    "/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip",
+    "/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip.sha256",
     "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip",
-    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip",
-    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256"
+    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip.sha256"
   ],
   "filo/index.html": [
+    "/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip",
+    "/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip.sha256",
     "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip",
-    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip",
-    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256"
+    "/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip",
+    "/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip.sha256"
   ],
   "firulet-map/changelog-en.html": [
     "/downloads/firulet-map/v0.1.0/FiruletMap-0.1.0-win-x64.zip",

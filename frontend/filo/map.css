@@ -26,3 +26,9 @@ header a.language{border:1px solid #52717c;padding:7px;border-radius:6px}
 header a strong{color:white}
 @media(max-width:760px){header nav{margin-left:auto}header .space{display:none}header{justify-content:center}header .logo{display:none}}
 @media(max-width:480px){header{font-size:12px}header nav{margin:0}header nav button,header select{padding:7px 5px}}
+
+#character{color:#ffbe72;border-color:#946639;font-weight:bold}
+#quality button:disabled{opacity:.42;cursor:default}
+#quality button.on:disabled{opacity:1}
+@media(max-width:1100px){header small{display:none}header{gap:7px}}
+@media(max-width:760px){header #quality{order:3}header{height:auto;flex-wrap:wrap}}

@@ -2,19 +2,19 @@ const en=document.documentElement.lang==="en"
 
 const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),c=cv.getContext('2d'),colors=['#64f8db','#6fcaff','#ffab52','#85b6ff','#cf9cff','#64f8db'],pos=[[-5,-2.5],[0,-2.5],[5,-2.5],[5,2.5],[0,2.5],[-5,2.5]]
 const info=[
-[en?"CLAP input":'Entrada CLAP',en?"The host delivers audio in blocks. Filo reads the original controls at the start of each block, then processes one stereo pair at a time.":'El host entrega bloques de audio. Filo lee los controles originales al inicio del bloque y procesa la señal cuadro por cuadro. Cada cuadro reúne las muestras de izquierda y derecha.',en?"Automation":'Automatización',en?"Quality events carry a sample offset. At that frame, the engine starts a 5 ms crossfade. The queue supports 1,024 distinct offsets per block.":'Los cambios de calidad llevan una posición dentro del bloque. Al llegar a esa muestra, el motor inicia una transición suave de unos 5 ms. La cola admite 1024 posiciones por bloque.','Filo.cpp · Filo::ProcessBlock'],
+[en?"CLAP input":'Entrada CLAP',en?"The host delivers audio in blocks. Filo reads the original controls at the start of each block, then processes one stereo pair at a time.":'El host entrega bloques de audio. Filo lee los controles originales al inicio del bloque y procesa la señal cuadro por cuadro. Cada cuadro reúne las muestras de izquierda y derecha.',en?"Automation":'Automatización',en?"Quality and Character carry sample offsets. New paths warm up before the 5 ms crossfade. The queue supports 1,024 distinct offsets per block.":'Quality y Character incluyen una posición dentro del bloque. Las rutas nuevas llenan el historial antes del fundido de 5 ms. La cola admite 1024 posiciones por bloque.','Filo.cpp · Filo::ProcessBlock'],
 [en?"FIR interpolation":'Interpolación FIR',en?"FIR filters estimate samples between existing ones before clipping. Blue columns show the phases contributing to the output.":'Antes del recorte, los filtros FIR calculan muestras intermedias. Las columnas azules representan las fases que se escuchan. Cambiá la calidad arriba para ver cómo varía el trabajo por muestra.',en?"Inside the CPU":'Dentro de la CPU',en?"SSE2 and AVX2 process multiple values per instruction. Vector width and oversampling factor are independent.":'El motor puede elegir rutinas SSE2 o AVX2 según el procesador. Estas instrucciones vectoriales permiten operar con varios datos a la vez. El ancho del vector y el factor de oversampling son independientes.','stereo.cpp · Stereo::select / fir_avx2.cpp / filo_route.h'],
 [en?"Clipper":'Clipper',en?"Drive boosts the input. Clip Threshold sets the clipping level. Knee controls the transition width. A zero knee gives a hard cut. Trim adjusts the output.":'Drive aumenta el nivel antes del recorte. Clip Threshold fija el umbral y Knee define el ancho de la transición. Con Knee en cero, el corte es duro. Trim ajusta el nivel después de la curva.',en?"Why oversample?":'¿Por qué sobremuestrear?',en?"Clipping creates harmonics. Above half the sample rate they can fold back into the audible band. A higher internal rate leaves room to filter them at an added CPU cost.":'El recorte genera armónicos. Los que superan la mitad de la frecuencia de muestreo pueden reaparecer como tonos ajenos a la señal. Procesar a mayor frecuencia deja más espacio para filtrarlos, a costa de CPU.','stereo.cpp · ClipCurve / Stereo::shape'],
-[en?"Downsampling":'Retorno a base',en?"The return filter attenuates high frequencies before reducing the sample rate, limiting the amount of energy that folds into the audible band.":'El filtro de salida atenúa el contenido por encima de la banda útil antes de reducir la frecuencia de muestreo. Así se evita que parte de esos armónicos se pliegue sobre el audio audible.',en?"Time alignment":'Alineación temporal',en?"The 1× path also takes 128 frames. Quality changes blend aligned paths gradually. The limiter always runs at the project rate.":'La ruta 1× también espera 128 muestras. Al cambiar de calidad, el motor combina las rutas alineadas con pesos graduales. El limitador recibe siempre la frecuencia del proyecto.','stereo.cpp · phases / weights / base'],
+[en?"Downsampling":'Retorno a base',en?"The return filter attenuates high frequencies before reducing the sample rate, limiting the amount of energy that folds into the audible band.":'El filtro de salida atenúa el contenido por encima de la banda útil antes de reducir la frecuencia de muestreo. Así se evita que parte de esos armónicos se pliegue sobre el audio audible.',en?"Time alignment":'Alineación temporal',en?"Classic aligns the 1× path with the other modes. Quality changes blend aligned paths gradually. The limiter always runs at the project rate.":'La ruta 1× se alinea con los demás modos. Al cambiar de calidad, el motor combina las rutas alineadas con pesos graduales. El limitador recibe siempre la frecuencia del proyecto.','stereo.cpp · phases / weights / base'],
 [en?"Limiter":'Limitador',en?"The original limiter uses the larger of the two channel peaks. Above Threshold it reduces both channels equally to preserve the stereo image. Release controls recovery.":'El limitador original toma el pico más alto entre ambos canales. Si supera Threshold, reduce la ganancia de los dos por igual para mantener la imagen estéreo. Release controla la recuperación.',en?"Internal ceiling":'Techo interno',en?"The engine uses a −1 dB reference. A later gain stage applies the selected Ceiling. Even at 8× the limiter runs at the base rate.":'El motor usa una referencia interna de −1 dB. El valor de Ceiling que elegís se aplica mediante una escala posterior. El limitador trabaja a frecuencia base incluso en 8×.','Processor.h · Processor::process / stereo.cpp · controls'],
-[en?"Output protection":'Protección y salida',en?"After limiting, a detector estimates seven points between consecutive samples. A 160-frame delay gives the gain correction time to anticipate peaks.":'Después del limitador, un detector estima siete puntos entre muestras consecutivas. La señal se demora 160 muestras para que la compensación pueda anticipar los picos y suavizar la reducción de ganancia.',en?"Margin and bypass":'Margen y bypass',en?"The nominal margin is 0.30 dB. Intersample peaks can still exceed the ceiling. With both stages off the dry path retains 288 frames of latency.":'El margen nominal es 0,30 dB. Aun así pueden aparecer picos entre muestras por encima del techo. Con ambas etapas apagadas, la ruta seca conserva las 288 muestras de latencia.','stereo.cpp · detect7 / envelope / ceilingQueue / dry']]
-let q=8,i=0,t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+[en?"Output protection":'Protección y salida',en?"After limiting, a detector estimates seven points between consecutive samples. A 160-frame delay gives the gain correction time to anticipate peaks.":'Después del limitador, un detector estima siete puntos entre muestras consecutivas. La señal se demora 160 muestras para que la compensación pueda anticipar los picos y suavizar la reducción de ganancia.',en?"Margin and bypass":'Margen y bypass',en?"The nominal margin is 0.30 dB. Intersample peaks can still exceed the ceiling. With both stages off the dry path retains the reported latency.":'El margen nominal es 0,30 dB. Aun así pueden aparecer picos entre muestras por encima del techo. Con ambas etapas apagadas, la ruta seca conserva la latencia declarada.','stereo.cpp · detect7 / envelope / ceilingQueue / dry']]
+let classicQuality=8,q=8,i=0,t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
 const parts=[
 [
 [en?"Block":'Bloque',en?"The host passes buffers and a frame count to ProcessBlock. A 64-frame stereo block contains 64 samples per channel.":'El host llama a ProcessBlock con los buffers y la cantidad de cuadros. Un bloque de 64 cuadros estéreo contiene 64 muestras por canal.','ProcessBlock'],
 [en?"Parameters":'Parámetros',en?"The ten original controls are read at block start. Ramps smooth changes to values such as Drive and Knee.":'Los diez controles originales se leen al comenzar el bloque. El motor prepara rampas para suavizar cambios de valores como Drive y Knee.','Values / automateStereo'],
 [en?"Events":'Eventos',en?"A Quality event at offset 20 starts the transition at frame 20, counting from zero.":'Quality viaja con un desplazamiento en muestras. Por ejemplo, un evento en la posición 20 empieza a cambiar la calidad al procesar el cuadro 20, contando desde cero.','events / selectQuality'],
-[en?"L/R pair":'Par L y R',en?"A 288-frame circular buffer stores a dry copy. A second history feeds the clipper.":'Cada paso reúne izquierda y derecha en un par. Se guarda una copia seca en un búfer circular de 288 cuadros y otra en el historial que alimenta al clipper.','processFrame / dry / inputs']],
+[en?"L/R pair":'Par L y R',en?"A latency-matched circular buffer stores a dry copy. A second history feeds the clipper.":'Cada paso reúne izquierda y derecha en un par. Se guarda una copia seca en un búfer circular ajustado a la latencia y otra en el historial que alimenta al clipper.','processFrame / dry / inputs']],
 [
 [en?"History":'Historial',en?"Each filter combines 129 stereo pairs with coefficients for the desired time position.":'El motor conserva 129 pares estéreo. Cada filtro combina muestras del historial con coeficientes que dependen de la posición temporal deseada.','inputs / taps'],
 [en?"Phases":'Fases',en?"There are eight positions per interval. All eight histories stay current even when only some phases contribute to the output.":'Hay ocho posiciones posibles por intervalo. El motor mantiene al día los historiales de las ocho, incluso cuando solo algunas contribuyen a la salida.','interpolate8 / dot'],
@@ -57,7 +57,30 @@ i=n;part=0;inside=true;[X,Z]=pos[i];K=1.12;update()
 $('closeLab').onclick=toggle
 $('open').onclick=$('crumb').onclick=toggle
 function back(){if(inside)toggle();else reset()}
+const baseParts=parts.map(row=>row.map(entry=>entry.slice()))
+function configureCharacter(){
+ const mode=$('character').value, fixed=mode!=='Classic', clear=mode==='Transparent'
+ const rate=+$('rate').value, w=Math.round(49*rate/48000), taps=rate===44100?65:49
+ const clip=Math.max(128,w+taps-1), total=clip+160
+ q=fixed?8:classicQuality
+ for(const button of $('quality').children)button.disabled=fixed
+ const fir=taps===49?'FIR49 · Kaiser':clear?'FIR65 · Kaiser':'FIR65 · Remez'
+ const time=(w*1000/rate).toFixed(3).replace('.',en?'.':',')+' ms'
+ const look=en?`A linked peak detector looks ahead ${w} frames (${time}). ${mode} applies ${clear?'100%':'65%'} of its smoothed reduction in dB before clipping.`:`El detector estéreo anticipa ${w} cuadros (${time}). ${mode} aplica el ${clear?'100':'65'} % de la reducción suavizada en dB antes del recorte.`
+ for(const j of [1,2,3])parts[j]=baseParts[j].map(entry=>entry.slice())
+ if(fixed){
+  parts[1][0]=[fir,en?`Each of eight phases uses ${taps} coefficient slots per channel.`:`Cada una de las ocho fases usa ${taps} posiciones de coeficientes por canal.`,'Engine::filter']
+  parts[1][3]=['8×',en?'All eight phases contribute. Classic remembers its own Quality setting.':'Se usan las ocho fases. Classic conserva la calidad que elegiste.','Engine::tick']
+  parts[2][1]=[en?'Lookahead':'Anticipación',look,'State::reduction']
+  if(clear)parts[2][2]=[en?'Safety clamp':'Tope de seguridad',en?'Knee is disabled. After gain reduction, any remaining overshoot is clamped at the threshold.':'Knee queda desactivado. Después de reducir la ganancia, los picos que superan el umbral se recortan en ese límite.','Engine::tick']
+  parts[3][2]=[en?'Crossfade':'Transición',en?'The next path fills its history before a 5 ms crossfade.':'La nueva ruta llena su historial antes del fundido de 5 ms.','CharacterBus::tick']
+ }
+ parts[3][3]=[en?'Alignment':'Alineación',(fixed?`${taps-1} FIR + ${w} + ${clip-w-taps+1}`:`128 + ${clip-128}`)+` = ${clip}`+(en?' frames before limiting.':' cuadros antes del limitador.'),'CharacterBus::tick']
+ return {mode,fixed,clear,clip,total,fir,look,w}
+}
 function update(){
+const cfg=configureCharacter()
+
 showLab()
 let n=inside?part:i
 $('crumb').hidden=!inside
@@ -71,8 +94,15 @@ let r=+$('rate').value,f=n=>(''+n/1000).replace('.',en?'.':',')+' kHz',a=info[i]
 document.body.style.setProperty('--a',colors[i])
 ;['title','detail','sub','more','src'].forEach((id,j)=>$(id).textContent=a[j])
 $('step').textContent='0'+(i+1)+' / 06'
-$('lat').textContent=(en?'288 samples · ':'288 muestras · ')+(288000/r).toFixed(2).replace('.',en?'.':',')+' ms'
-$('read').textContent=[f(r)+' · L + R',q===1?(en?'1× · Direct path':'1× · Ruta directa'):f(r)+' → '+f(r*q),q+'× · '+f(q*r),q===1?(en?'1× · Alignment delay':'1× · Retardo de alineación'):f(r*q)+' → '+f(r),f(r)+(en?' · Stereo linked':' · Estéreo enlazado'),f(r)+(en?' · 128 + 160 samples':' · 128 + 160 muestras')][i]
+$('lat').textContent=cfg.total+(en?' samples · ':' muestras · ')+(cfg.total*1000/r).toFixed(2).replace('.',en?'.':',')+' ms'
+$('read').textContent=[f(r)+' · L + R',q===1?(en?'1× · Direct path':'1× · Ruta directa'):f(r)+' → '+f(r*q),q+'× · '+f(q*r),q===1?(en?'1× · Alignment delay':'1× · Retardo de alineación'):f(r*q)+' → '+f(r),f(r)+(en?' · Stereo linked':' · Estéreo enlazado'),f(r)+' · '+cfg.clip+(en?' + 160 samples':' + 160 muestras')][i]
+if(i===2)$('read').textContent=cfg.mode+' · '+$('read').textContent
+if(cfg.fixed && [1,2,3].includes(i)){
+ $('detail').textContent=i===2?cfg.look:info[i][1].split(' Cambiá')[0]
+ $('sub').textContent=cfg.fir+' · 8×'
+ $('more').textContent=i===2?parts[2][2][1]:parts[3][3][1]
+ $('src').textContent='character_engine.h · Engine::tick'
+}
 if(q===1&&i===1)$('detail').textContent=(en?'At 1× the clipper uses the original samples. Select a higher quality to hear the interpolated path.':'En 1× el clipper recibe las muestras originales sin interpolación. Elegí 2×, 4× u 8× para activar las fases del filtro FIR y aumentar la frecuencia interna.')
 if(q===1&&i===3)$('detail').textContent=(en?'At 1× the base FIR aligns the path without reducing the rate.':'En 1× no hace falta reducir la frecuencia. La rama base pasa por su FIR de alineación y se sincroniza con las rutas filtradas para mantener constante la latencia.')
 $('prev').disabled=!i;$('next').textContent=i===5?(en?'Back to map ↺':'Volver al mapa ↺'):(en?'Next →':'Siguiente →')
@@ -82,13 +112,17 @@ let [name,desc,ref]=parts[i][part]
 $('title').textContent=name;$('detail').textContent=desc;$('src').textContent=(i===0&&part<3?'Filo.cpp':i===4?'Processor.h':'stereo.cpp')+' · '+ref
 $('step').textContent='0'+(part+1)+' / 04';$('prev').disabled=!part;$('next').textContent=part===3?(en?'Back ↺':'Volver ↺'):(en?'Next →':'Siguiente →')
 $('sub').textContent=(en?'Current settings':'En esta configuración')
-$('more').textContent=[(en?'Block rate ':'El bloque se recorre a ')+f(r)+(en?'. Quality transition in frames: ':'. La transición de calidad dura unos ')+Math.round(r*.005)+(en?' frames.':' cuadros.'),q===1?(en?'The base path is audible. Interpolated histories remain current.':'Se escucha la ruta base. Las fases interpoladas mantienen sus historiales.'):(en?'Active phases at ':'Fases que contribuyen en ')+q+'×: '+Array.from({length:q},(_,k)=>k*8/q).join(', ')+'.',(en?'Clipping rate ':'El recorte audible trabaja a ')+f(r*q)+'.',(en?'Signal returns to ':'La señal vuelve a ')+f(r)+(en?' with ':' con ')+(128000/r).toFixed(2)+(en?' ms total delay.':' ms de retardo acumulado.'),(en?'Limiter rate ':'El limitador recibe ')+f(r)+(en?', even at ':', independientemente del modo ')+q+'×.',(en?'Added protection delay ':'La protección añade ')+(160000/r).toFixed(2)+(en?' ms. Detector grid ':' ms. El detector estima puntos a ')+f(r*8)+'.'][i]
+$('more').textContent=[(en?'Block rate ':'El bloque se recorre a ')+f(r)+(en?'. Quality transition in frames: ':'. La transición de calidad dura unos ')+Math.round(r*.005)+(en?' frames.':' cuadros.'),q===1?(en?'The base path is audible. Interpolated histories remain current.':'Se escucha la ruta base. Las fases interpoladas mantienen sus historiales.'):(en?'Active phases at ':'Fases que contribuyen en ')+q+'×: '+Array.from({length:q},(_,k)=>k*8/q).join(', ')+'.',(en?'Clipping rate ':'El recorte audible trabaja a ')+f(r*q)+'.',(en?'Signal returns to ':'La señal vuelve a ')+f(r)+(en?' with ':' con ')+(cfg.clip*1000/r).toFixed(2)+(en?' ms total delay.':' ms de retardo acumulado.'),(en?'Limiter rate ':'El limitador recibe ')+f(r)+(en?', even at ':', independientemente del modo ')+q+'×.',(en?'Added protection delay ':'La protección añade ')+(160000/r).toFixed(2)+(en?' ms. Detector grid ':' ms. El detector estima puntos a ')+f(r*8)+'.'][i]
+}
+if(inside && cfg.fixed && [1,2,3].includes(i)){
+ $('src').textContent=(i===3&&part>=2?'character_bus.h':'character_engine.h')+' · '+parts[i][part][2]
+ $('more').textContent=cfg.fir+' · '+cfg.mode+' · 8× · '+cfg.w+(en?' frames ahead':' cuadros de anticipación')
 }
 for(let b of document.querySelectorAll('nav button,#index button')){let on=b.parentNode.id==='index'?+b.value===n:+b.value===q;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
 }
 for(let id of ['index','quality'])for(let n of id==='index'?info.keys():[1,2,4,8]){
-let b=document.createElement('button');b.value=n;b.textContent=id==='index'?'0'+(n+1):n+'×';b.title=id==='index'?info[n][0]:(en?'Quality ':'Calidad ')+n+'×';b.onclick=()=>{if(id==='index')visit(n);else{q=n;update()}};$(id).append(b)}
-$('rate').onchange=update
+let b=document.createElement('button');b.value=n;b.textContent=id==='index'?'0'+(n+1):n+'×';b.title=id==='index'?info[n][0]:(en?'Quality ':'Calidad ')+n+'×';b.onclick=()=>{if(id==='index')visit(n);else{classicQuality=n;update()}};$(id).append(b)}
+$('rate').onchange=$('character').onchange=update
 $('pause').onclick=()=>{paused=!paused;update()}
 
 
@@ -165,6 +199,7 @@ occupied.push([g,h,w]);hits.unshift([g,h,n,w/2+2,14])
 c.beginPath();c.roundRect(g-w/2,h-12,w,24,5);c.fillStyle=n===active?col:'#0a141ef5';c.fill();c.strokeStyle=col+'aa';c.stroke();c.fillStyle=n===active?'#07151a':col;c.textAlign='center';c.fillText(label,g,h+4)
 }
 if(inside){
+const mode=$('character').value, fixed=mode!=='Classic', clear=mode==='Transparent'
 const panel=$('lab'),[u,v]=proj(...pos[i],1.9),w=panel.offsetWidth,h=panel.offsetHeight
 const left=Math.min(W-w-6,Math.max(6,u-w/2)),top=Math.max(6,Math.min(H-h-70,v-h-40))
 panel.style.left=left+'px';panel.style.top=top+'px'
@@ -217,14 +252,32 @@ function wave(n,b=3,phase=0){return Math.sin(n*Math.PI*b/64+phase)}
 function pulse(n){return Math.exp(-(((n-12)/4)**2))}
 const saved=demos.map(d=>[d[0][3],d[1][3]])
 function showLab(){
+const mode=$('character').value, fixed=mode!=='Classic', clear=mode==='Transparent'
 const panel=$('lab');panel.hidden=!inside;cv.parentElement.classList.toggle('expanded',inside)
 if(!inside)return
-let id=i*4+part,d=demos[id],values=saved[id]
+let id=i*4+part,d=demos[id],key=id
+if(fixed && id===9){
+ key='linked'+mode
+ const k=clear?1:.65
+ d=[['Peak',1,18,9,'dB'],['Trim',-12,0,0,'dB'],en?'Unity · Gain envelope':'Unidad · Envolvente de ganancia',
+ (en?'Isolated peak':'Pico aislado')+' · g = 10^((Trim − '+k+' × R)/20)',
+ (n,a,b,fs)=>{const w=Math.round(49*fs/48000),R=a*Math.max(0,1-Math.abs(n-64)*fs/(48000*w));return [1,gain(b-k*R)]}]
+}
+if(clear && id===10){
+ key='clamp'
+ d=[threshold,level,en?'Input · Safety clamp':'Entrada · Tope de seguridad','y = sign(x) × min(|x|, 10^(T/20))',
+ (n,a,b)=>{const x=(n/64-1)*gain(b);return [x,bend(x,a,0)]}]
+}
+if(fixed && id===7){
+ key='phase8'
+ d=[['Phase',0,7,3],tone,en?'Input · Phase':'Entrada · Fase','x(t) → x(t + p/8)',(n,a,b)=>[wave(n,b),wave(n+a/8,b)]]
+}
+let values=saved[key]??=[d[0][3],d[1][3]]
 $('station').textContent='0'+(i+1)+' / '+info[i][0]
 $('tabs').replaceChildren(...parts[i].map(([name],j)=>{
 let b=document.createElement('button');b.textContent=name;b.onclick=()=>visit(j);b.className=j===part?'on':'';b.setAttribute('aria-pressed',j===part);return b}))
 $('formula').textContent=d[3]
-$('restore').onclick=()=>{saved[id]=[d[0][3],d[1][3]];showLab()}
+$('restore').onclick=()=>{saved[key]=[d[0][3],d[1][3]];showLab()}
 $('sliders').replaceChildren(...[0,1].map(j=>{
 const [name,min,max,,unit='',step=1]=d[j],label=document.createElement('label'),slider=document.createElement('input'),out=document.createElement('output')
 slider.type='range';Object.assign(slider,{min,max,step,value:values[j]});slider.setAttribute('aria-label',name)
@@ -233,7 +286,7 @@ function sync(){values[j]=Number(slider.value);out.textContent=values[j]+' '+uni
 slider.oninput=()=>{sync();plot()};sync();return label}))
 function plot(){
 const points=Array.from({length:129},(_,n)=>d[4](n,...values,+$('rate').value)),max=Math.max(1,...points.flat().map(Math.abs))
-const axis=({2:(en?'0 → 256 frames':'0 → 256 cuadros'),10:'x: −1 → +1',14:'0 → 10 ms',15:(en?'0 → 256 frames':'0 → 256 cuadros'),18:'0 → 1 s',20:(en?'0 → 16 frames':'0 → 16 cuadros'),22:(en?'0 → 384 frames':'0 → 384 cuadros')})[id]||(en?'0 → 128 samples':'0 → 128 muestras')
+const axis=fixed&&id===9?'−1.33 → +1.33 ms':({2:(en?'0 → 256 frames':'0 → 256 cuadros'),10:'x: −1 → +1',14:'0 → 10 ms',15:(en?'0 → 256 frames':'0 → 256 cuadros'),18:'0 → 1 s',20:(en?'0 → 16 frames':'0 → 16 cuadros'),22:(en?'0 → 384 frames':'0 → 384 cuadros')})[id]||(en?'0 → 128 samples':'0 → 128 muestras')
 const [a,b]=d[2].split(' · '),scope=$('scope')
 $('legend').innerHTML='<span style="color:#a1b4c6">┄ '+a+'</span> &nbsp; <span class="accent">━ '+b+(en?'</span><div style="color:#92a9ba;font-size:10px;margin-top:4px">Illustrative model · ':'</span><div style="color:#92a9ba;font-size:10px;margin-top:4px">Modelo didáctico · ')+axis+'</div>'
 scope.setAttribute('aria-label',d[2])

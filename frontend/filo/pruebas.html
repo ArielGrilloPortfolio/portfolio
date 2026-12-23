@@ -4,8 +4,8 @@
 <meta charset="utf-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3e7bef5460908526" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo probamos Filo 1.1.0 · Audio DSP Lab</title>
-<meta property="og:title" content="Cómo probamos Filo 1.1.0 · Audio DSP Lab">
+<title>Cómo probamos Filo 1.2.0 · Audio DSP Lab</title>
+<meta property="og:title" content="Cómo probamos Filo 1.2.0 · Audio DSP Lab">
 <meta property="og:description" content="Explorá 24 mediciones de Filo y las decisiones sobre sobremuestreo, picos, consumo de CPU y migración de sesiones.">
 <meta property="og:url" content="https://www.arielgrillo.es/filo/pruebas.html">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://www.arielgrillo.es/filo/testing.html">
 <link rel="alternate" hreflang="es" href="https://www.arielgrillo.es/filo/pruebas.html">
 <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
-<link rel="stylesheet" href="testing.css?v=e31f34bd7f9cb443">
+<link rel="stylesheet" href="testing.css?v=535c282c4af40b91">
 <script defer src="filo-110-data.js?v=8b8c51788e021656"></script>
 <script defer src="testing.js?v=f5cd1ff861b40b74"></script>
 <link rel="stylesheet" href="/skip.css?v=b2ab384a54565e63">
@@ -26,11 +26,11 @@
 <header><a href="/filo/es.html">← FILO</a><span class="micro">Ariel Grillo / Audio DSP Lab</span><a lang="en" href="testing.html">Read in English ↗</a></header>
 <main id="main" tabindex="-1">
 <section class="lead">
-<div><div class="kicker">Cuaderno de desarrollo &nbsp; / &nbsp; Filo 1.1.0</div>
+<div><div class="kicker">Cuaderno de desarrollo &nbsp; / &nbsp; Filo 1.2.0</div>
 <h1>Cómo probamos <em>Filo.</em></h1>
 <p>Le enviamos a Filo un solo tono de 15,98 kHz. A la salida apareció otro de <strong>3,85 kHz</strong>. ¿De dónde salió y cómo podíamos bajarlo sin cambiar el limitador?</p>
-<p>Probá pasar de 8x a 1x. La línea naranja marca el componente no deseado. Cada ajuste muestra una captura de la versión publicada.</p>
-<a href="#data">Descargar las mediciones ↓</a></div>
+<p>Probá pasar de 8x a 1x. La línea naranja marca el componente no deseado. Cada ajuste muestra una captura de Filo 1.1.0.</p>
+<a href="#character">Los tres modos de 1.2.0 ↓</a> · <a href="#data">Descargar las mediciones ↓</a></div>
 <div class="scope">
 <div class="row"><span class="micro">Espectro de salida</span><span class="micro">dBFS / kHz</span></div>
 <div class="controls">
@@ -45,6 +45,20 @@
 <noscript><a href="filo-110-measurements.csv">Descargá los 24 resultados</a></noscript>
 </div></section>
 <nav aria-label="Capítulos"><a href="#lab">Audio DSP Lab</a><a href="#alias">01 Aliasing</a><a href="#peaks">02 Picos</a><a href="#music">03 Escucha</a><a href="#cpu">04 CPU</a><a href="#release">05 Versión final</a><a href="#data">06 Datos</a></nav>
+<article id="character"><div><span class="kicker">FILO 1.2.0 · CHARACTER</span><h2>¿De dónde venía la arenilla?</h2><a href="mapa.html">Explorar el mapa 3D ↗</a></div>
+<div><p>En <em>El último bote</em> dos instrumentos agudos sonaban limpios por separado. Al recortar la mezcla apareció una textura parecida al ruido de un vinilo. Procesamos juntos los dos silbidos y el acompañamiento. Después restamos la suma de esas mismas pistas procesadas por separado. Al escuchar el residuo reconocimos esa textura.</p><p>En los 105 segundos a 48 kHz, Transparent redujo la interacción por encima de 6 kHz en casi 15 dB frente a Classic. La interacción total aumentó 5,84 dB. La escucha favoreció Transparent para esta mezcla y Classic cuando se buscaba textura. Es una preferencia del autor en una canción.</p>
+<table class="interaction"><caption>Interacción entre pistas · dBr</caption><thead><tr><th>Character</th><th>Total</th><th>&gt; 6 kHz</th></tr></thead><tbody>
+<tr><th>Classic</th><td>−36,25</td><td>−58,17</td></tr>
+<tr><th>Hybrid</th><td>−32,59</td><td>−61,17</td></tr>
+<tr><th>Transparent</th><td>−30,41</td><td>−73,16</td></tr></tbody></table>
+<p>Clipper aislado a 8× con +5,6 dB de entrada, umbral de −6,3 dB y Knee de 2 dB donde corresponde. Valores RMS relativos a la salida conjunta de cada modo. El residuo incluye las interacciones del procesamiento dinámico.</p><h3>Del laboratorio al CLAP</h3><p>Cargamos estados de 1.0.5 y 1.1.0 en Classic. Comparamos el CLAP instalado con el motor de laboratorio entre los segundos 12 y 17 de la mezcla. El error máximo fue −138,47 dBFS en las 18 combinaciones de modo y frecuencia. Las tasas distintas de 48 kHz usan conversiones del original. Se verificaron el editor y el bloqueo de Knee. Siguen pendientes sesiones multipista sostenidas con los modos nuevos.</p>
+<a href="filo-120-results.csv" download>Descargar resultados · CSV ↓</a>
+<details><summary>Evolución de los filtros, el rendimiento y la latencia</summary><p>Probamos el clipper aislado a 8× y 48 kHz con el limitador apagado. Comparamos las pistas procesadas juntas con la suma de las pistas procesadas por separado. Frente a Classic, Transparent redujo la interacción por encima de 6 kHz en 14,99 dB y Hybrid en 2,99 dB. La interacción total aumentó 5,84 y 3,65 dB, respectivamente.</p><p>Los filtros también cambian entre modelos, en especial cerca de Nyquist (24 kHz). No podemos atribuir toda la diferencia a la anticipación. Con un tono de 23,5 kHz, los picos reconstruidos a 4× superaron el umbral de −6,3 dBFS en ambos prototipos.</p>
+<h3>Segunda prueba · FIR49</h3><p>Probamos 60 filtros. Con 49 posiciones por fase, la respuesta se desvía hasta 0,093 dB hasta 20 kHz. En 84 tonos adicionales, el peor residuo de los armónicos 3, 5 y 7 plegados bajó de −27,67 a −65,67 dBc en Hybrid y de −82,45 a −104,67 dBc en Transparent. En los 15 tonos iniciales, Transparent mejoró 2,78 dB, por debajo del objetivo de 10 dB.</p><p>En seis segundos de estrés a 48 kHz y 8×, los picos reconstruidos a 16× tras el clipper alcanzaron −3,12 dBFS en Hybrid y −5,77 en Transparent. Tras el limitador y la protección quedaron en −1,25 y −1,26 dBFS respectivamente, dentro del techo de −1. El filtro requiere más CPU. Esta prueba no certifica el pico verdadero.</p>
+<h3>CPU y seis tasas de muestreo</h3><p>En siete pasadas del clipper FIR49, AVX2 redujo el tiempo mediano frente a SSE2 un 16,3 % en Transparent y un 14,6 % en Hybrid con idéntica salida float32. En Hybrid a 48 kHz, el tercer armónico de 8044,92 Hz se pliega a 23865,23 Hz (−65,67 dBc).</p><p>La protección respetó −1 dBFS entre 44,1 y 192 kHz en seis pruebas cortas. A 44,1 kHz FIR49 perdió 7,94 dB en 20 kHz. Un FIR65 experimental redujo la pérdida a 0,07 dB conservando 288 muestras de latencia. Queda evaluar su sonido con música.</p>
+<h3>Selección automática en laboratorio</h3><p>El banco selecciona FIR65 a 44,1 kHz y FIR49 en las otras cinco tasas ensayadas. La reducción comenzó 49 muestras antes del impulso, de 1,11 a 0,26 ms según la tasa. Con tono y residuo hasta 20 kHz, Hybrid registró −68,90 dBc a 44,1 kHz en el peor caso de los armónicos plegados 3, 5 y 7.</p><p>En dos nuevas rondas, SSE2 fue más rápido en 23 de 24 comparaciones locales. El selector experimental usa SSE2 por defecto. El rendimiento depende del equipo y de la carga.</p>
+<h3>Anticipación de 1,02 ms</h3><p>En la siguiente prueba ajustamos la ventana de 45 a 196 muestras según la tasa. El retardo total sigue en 288 muestras a 44,1 y 48 kHz y llega a 404 a 192 kHz. A 44,1 kHz probamos dos curvas FIR65 de igual longitud. Transparent usa Kaiser e Hybrid usa Remez. En 132 tonos adicionales, el peor residuo combinado de los armónicos plegados 3, 5 y 7 bajó 13,12 dB en Transparent y 5,60 dB en Hybrid.</p><p>La mezcla completa a 48 kHz conservó la misma salida del clipper muestra por muestra. A 44,1 kHz la interacción sobre 6 kHz cambió menos de 0,3 dB. En cinco segundos convertidos a 88,2 y 96 kHz, Transparent aumentó hasta 1,48 dB frente a la ventana anterior y quedó a menos de 0,03 dB de la referencia a 48 kHz. Falta validar la escucha y el coste en tiempo real.</p>
+</details></div></article>
 <article id="lab"><div><span class="kicker">El banco de pruebas</span><h2>Audio DSP Lab</h2>
 <p>Desarrollamos un host local para cambiar el código, repetir la misma señal y ver exactamente qué cambió. Así pudimos evaluar cada ajuste de los filtros antes de incorporarlo a una sesión.</p>
 <p><a href="/audio-dsp-lab/index.html">Audio DSP Lab · Simulador SIMD ↗</a></p><p><a href="#simd">Ir a SSE2 vs. AVX2 ↓</a></p></div>
@@ -112,8 +126,6 @@
 <div><dt>Recuperación de ajustes</dt><dd>El CLAP definitivo cargó 256 estados generados con 1.0.5. Conservó los diez ajustes, inició Quality en 8x y recuperó los 256 estados tras guardar el undécimo control. El nuevo procesamiento puede cambiar el sonido. Hacé una copia del proyecto antes de guardar.</dd></div>
 <div><dt>Equivalencia de audio</dt><dd>La versión final coincidió bit a bit con RC2 en 493.440 muestras estéreo por ruta, con selección automática, SSE2 y AVX2. La comparación incluyó automatización.</dd></div>
 <div><dt>REAPER</dt><dd>Las pruebas manuales incluyeron interfaz, bypass, compensación de latencia, automatización y reapertura de sesiones. RC2 se probó en REAPER 7.83 para Windows x64 a 96 kHz con un buffer de 1024 muestras. Después de actualizar a la versión final se comprobó la migración manualmente. Otros hosts y equipos pueden dar resultados diferentes.</dd></div></dl></div></article>
-<article id="character"><div><span class="kicker">Experimento local 1.2.0</span><h2>Menos interacción en agudos, más en total</h2></div>
-<div><p>Probamos el clipper aislado a 8× y 48 kHz con el limitador apagado. Comparamos las pistas procesadas juntas con la suma de las pistas procesadas por separado. Frente a Classic, Transparent redujo la interacción por encima de 6 kHz en 14,99 dB y Hybrid en 2,99 dB. La interacción total aumentó 5,84 y 3,65 dB, respectivamente.</p><p>Los filtros también cambian entre modelos, en especial cerca de Nyquist (24 kHz). No podemos atribuir toda la diferencia a la anticipación. Con un tono de 23,5 kHz, los picos reconstruidos a 4× superaron el umbral de −6,3 dBFS en ambos prototipos. La descarga sigue en 1.1.0.</p></div></article>
 <article id="data"><div><span class="kicker">06 / Audio DSP Lab</span><h2>Revisá los números.</h2><p>Estos archivos corresponden al espectro interactivo del inicio. Las otras secciones resumen pruebas de desarrollo de distintas versiones.</p></div>
 <div><p>Medimos dos veces el CLAP 1.1.0 de Windows x64. Las 24 capturas coincidieron byte por byte. El ZIP incluye las muestras, el CSV, instrucciones y un script de Python que recalcula por separado ambos componentes.</p>
 <div class="links"><a download href="filo-110-measurements.csv">Resultados · CSV ↓</a><a download href="filo-110-evidence.zip">Muestras y verificador · ZIP ↓</a></div>
@@ -122,5 +134,5 @@
 <li>Descartá 16.384 muestras y capturá las 8192 siguientes. Calculá la FFT con ventana rectangular. Para la posición k, el tercer armónico plegado está en <code>abs((3k + 4096) mod 8192 − 4096)</code>.</li>
 <li>Restá el nivel del tono en dBFS al nivel del componente plegado en dBFS. El gráfico muestra el máximo de cada grupo de 16 posiciones. El marcador naranja usa la posición exacta. Pueden quedar otros artefactos.</li></ol>
 <p>Para verificar las capturas descargadas, extraé el ZIP y ejecutá <code>python verify.py</code> (Python 3).</p></details></div></article>
-</main><footer><a href="/filo/es.html">← Volver a Filo</a><a href="/filo/es.html#download">Descargar Filo 1.1.0 ↗</a></footer>
+</main><footer><a href="/filo/es.html">← Volver a Filo</a><a href="/filo/es.html#download">Descargar Filo 1.2.0 ↗</a></footer>
 </body></html>

@@ -1,4 +1,4 @@
-# Filo 1.1.0
+# Filo 1.2.0
 
 Filo is a Windows x64 CLAP effect for mono and stereo tracks. The clipper trims individual peaks first. The stereo-linked limiter then applies a shared gain envelope to both channels. Each stage has an independent Active switch. Both bypassed stages pass the dry signal with latency compensation handled by the host.
 
@@ -10,9 +10,17 @@ Filo is a Windows x64 CLAP effect for mono and stereo tracks. The clipper trims 
 | Limiter | Threshold −24 to 0 dB, Ceiling −18 to 0 dB, Release 1–100 dB/s |
 | Constant gain | Couples Threshold and Ceiling edits in the editor, preserving their difference within their ranges. Host automation sets each parameter independently. |
 
-The clipper has a symmetric hard or quadratic soft knee. Use Quality in the header to cycle between 1x, 8x (default), 2x and 4x. Higher oversampling can reduce aliasing at increased CPU cost. Every mode reports 288 samples of latency (6 ms at 48 kHz), including when both stages are off. Intersample peaks may exceed the ceiling.
+Click Character next to CLIPPER to cycle between Classic, Hybrid and Transparent. Classic keeps the original curve. Hybrid combines linked lookahead with the adjustable knee. Transparent applies full linked lookahead and a hard safety clamp, so Knee only affects Classic and Hybrid. Hybrid and Transparent always run at 8x. The locked Knee dial shows Disabled with the reason (Transparent or Clipper off). Its value is retained. Switching back to Classic recalls your Quality setting.
+
+In Classic use Quality in the header to cycle between 1x, 8x (default), 2x and 4x. Higher oversampling can reduce aliasing at increased CPU cost. All modes report the same latency at a given rate, even in bypass. At 44.1/48/88.2/96/176.4/192 kHz the respective delays are 288/288/298/306/388/404 samples. Intersample peaks may exceed the ceiling.
 
 ## Changelog
+
+### 1.2.0
+
+- Added Character as parameter 11. Projects saved with 1.0.5 and 1.1.0 open in Classic. Keep a project backup before saving in 1.2.0.
+- Hybrid and Transparent use approximately 1.02 ms of lookahead at the six tested rates. New paths warm up before a 5 ms crossfade. Expect higher CPU load during transitions.
+- At 44.1 kHz each new mode has its own FIR65 response. Higher tested rates use FIR49.
 
 ### 1.1.0
 

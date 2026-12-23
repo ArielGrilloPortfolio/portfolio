@@ -15,12 +15,13 @@
   <meta name="description" content="Filo pairs a soft-knee clipper with a stereo-linked sample-peak limiter. Compare both stages and measure integrated output loudness in your Windows CLAP host.">
   <meta property="og:title" content="Filo · Clipper + Limiter">
   <meta property="og:description" content="Two independent stages for shaping transients and setting the output ceiling.">
-  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-reduction.png">
-  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-110-spectrum.png">
+  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-120-classic.png">
+  <meta property="og:image" content="https://www.arielgrillo.es/filo/assets/filo-120-transparent.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.arielgrillo.es/filo/">
-  <link rel="stylesheet" href="styles.css?v=ed1290bda9b85fbe">
+  <link rel="stylesheet" href="styles.css?v=cead459ff7b24c73">
   <script defer src="download-count.js?v=ecf9696b9a41ee45"></script>
+  <script defer src="character.js?v=fd9cd8f85d548803"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,9 +38,9 @@
         <span>FILO</span>
       </div>
       <h1 id="title">Clipper<br><em>+ Limiter</em></h1>
-      <p class="intro">Trim the attack of a kick or snare, then set a ceiling for the drum bus. Switch each stage on or off and watch how much of each hit it catches.</p>
+      <p class="intro">Choose how much texture to keep in Filo 1.2.0. Try Classic for character, Hybrid for a lighter touch or Transparent to keep sustained notes clean.</p>
       <div class="actions">
-        <a class="button primary" href="/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip" download>Download for Windows<span id="download-count" hidden></span></a>
+        <a class="button primary" href="/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip" download>Download 1.2.0 for Windows<span id="download-count" hidden></span></a>
         <a class="button lab-link" href="testing.html">Explore the tests ↗</a>
         <div class="action-links">
           <a class="text-link" href="#controls">Explore the controls</a>
@@ -47,34 +48,35 @@
         </div>
       </div>
       <p><a class="text-link" href="/audio-dsp-lab/en.html">Audio DSP Lab · Inside the tests ↗</a></p>
-      <p class="release">v1.1.0 <span>·</span> Windows x64 <span>·</span> CLAP</p>
+      <p class="release">Current download · 1.2.0 <span>·</span> Windows x64 <span>·</span> CLAP</p>
     </div>
     <figure class="product">
-      <a class="picture" href="assets/filo-110-reduction.png" aria-label="Open the Filo editor screenshot at full size"><img src="assets/filo-110-reduction.png" width="1120" height="710" alt="Filo 1.1.0 showing clipper and limiter reduction over time with Oversampling set to 8x." fetchpriority="high"></a>
-      <figcaption><span>FILO 1.1.0 · REDUCTION</span> Synthetic test signal · 8x oversampling</figcaption>
+      <div class="modes" role="group" aria-label="Character"><button type="button" aria-pressed="true" data-description="Classic · Adjust Knee to soften the original clipping curve. Older projects reopen in this mode.">Classic</button><button type="button" aria-pressed="false" data-description="Hybrid · Applies 65% of the predicted gain reduction in dB. Knee remains adjustable.">Hybrid</button><button type="button" aria-pressed="false" data-description="Transparent · Applies the full predicted reduction. The lock shows why Knee is disabled.">Transparent</button></div>
+      <a class="picture" href="assets/filo-120-classic.png" aria-label="Open the Filo editor screenshot at full size"><img src="assets/filo-120-classic.png" width="1120" height="710" alt="Filo 1.2.0 showing clipper and limiter reduction over time with Oversampling set to 8x." fetchpriority="high"></a>
+      <figcaption aria-live="polite">Classic · Adjust Knee to soften the original clipping curve. Older projects reopen in this mode.</figcaption>
     </figure>
   </section>
-  <div class="spec-strip" aria-label="Plugin essentials"><span>MONO + STEREO</span><span>8x OVERSAMPLING BY DEFAULT</span><span>288 SAMPLES OF LATENCY</span></div>
+  <div class="spec-strip"><span>CLASSIC · HYBRID · TRANSPARENT</span><span>CLAP · WINDOWS x64</span><span>6 ms @ 48 kHz</span></div>
 
   <a class="map-preview" href="map.html">
-    <img src="assets/filo-3d-en.webp" width="1470" height="1015" loading="lazy" decoding="async" alt="3D view of six connected stages from CLAP input to output protection.">
+    <img src="assets/filo-120-map-en.webp" width="1470" height="1015" loading="lazy" decoding="async" alt="3D view of six connected stages from CLAP input to output protection.">
     <div class="map-copy">
       <p class="eyebrow">INTERACTIVE MAP &nbsp; / &nbsp; 3D</p>
       <h2>Inside Filo</h2>
-      <p>Follow the signal through six stages. Open the clipper, adjust Knee and watch the bend in the clipping curve soften.</p>
+      <p>Open the clipper. Switch Character to see how gain reduction anticipates a peak or how Knee shapes Classic.</p>
       <span class="map-cta">Explore the map <span aria-hidden="true">↗</span></span>
     </div>
   </a>
 
   <section class="lab-feature" aria-labelledby="test-heading">
     <div>
-      <p class="eyebrow">AUDIO DSP LAB &nbsp; / &nbsp; FILO 1.1.0</p>
+      <p class="eyebrow">AUDIO DSP LAB &nbsp; / &nbsp; FILO 1.2.0</p>
       <h2 id="test-heading">How we tested Filo</h2>
-      <p>One tone went in. A second appeared at 3.85 kHz. Explore Audio DSP Lab, compare four oversampling modes and see how SSE2 and AVX2 performed under load.</p>
-      <div class="lab-actions"><a href="testing.html">Read the test report ↗</a><a href="/filo/testing.html#character">Local 1.2.0 experiment · Transparent / Hybrid ↗</a><a href="testing.html#simd">SSE2 vs. AVX2 ↗</a><a href="pruebas.html" lang="es">Leer en español ↗</a></div>
+      <p>Two whistle-like parts sounded clean on their own. Processing them with the rest of the mix brought out a vinyl-like crackle. We isolated the interaction and compared three ways of handling peaks.</p>
+      <div class="lab-actions"><a href="testing.html#character">Read the test report ↗</a><a href="testing.html#simd">SSE2 vs. AVX2 ↗</a><a href="pruebas.html" lang="es">Leer en español ↗</a></div>
     </div>
     <a class="lab-figure" href="testing.html">
-      <span>FOLDED THIRD &nbsp; / &nbsp; 3.85 kHz</span>
+      <p class="eyebrow">FOLDED HARMONIC · 1.1.0 TEST</p>
       <div><b>1x</b><i></i><strong>−24.34 dBc</strong></div>
       <div><b>8x</b><i></i><strong>−87.59 dBc</strong></div>
       <small>15.98 kHz sine · 0 dBFS peak · 44.1 kHz</small>
@@ -95,18 +97,18 @@
     <div>
       <p class="eyebrow">OVERSAMPLING</p>
       <h2 id="quality-title">Choose your Quality setting.</h2>
-      <p>Click Quality in the editor header to cycle through 1x, 8x, 2x and 4x. Higher rates can reduce aliasing on sharp transients but use more CPU. Try a lower rate if your session struggles to play smoothly.</p>
-      <p>Every setting reports 288 samples of latency (6 ms at 48 kHz), even with both stages off. Your host handles delay compensation. Intersample peaks can still exceed Ceiling.</p>
+      <p>In Classic, Quality cycles through 1×, 8×, 2× and 4×. Hybrid and Transparent run at 8× with about 1.02 ms of lookahead. Classic remembers your setting.</p>
+      <p>Filo reports 288 samples of latency at 44.1 and 48 kHz and 404 at 192 kHz. Changing modes preserves latency at a given rate. Intersample peaks may exceed Ceiling.</p>
     </div>
   </section>
 
   <section class="section analysis" aria-labelledby="analyzer-title">
     <div class="section-heading"><p class="eyebrow">STAGE SPECTRUM</p><h2 id="analyzer-title">Which frequencies changed?</h2></div>
     <figure>
-      <a class="picture" href="assets/filo-110-spectrum.png" aria-label="Open the complete stage spectrum screenshot">
-        <img src="assets/filo-110-spectrum.png" alt="Filo 1.1.0 showing the stage spectrum and level changes by frequency with Oversampling set to 8x." width="1120" height="710" loading="lazy">
+      <a class="picture" href="assets/filo-120-transparent.png" aria-label="Open the complete stage spectrum screenshot">
+        <img src="assets/filo-120-transparent.png" alt="Filo 1.2.0 showing the stage spectrum and level changes by frequency with Oversampling set to 8x." width="1120" height="710" loading="lazy">
       </a>
-      <figcaption><span>FILO 1.1.0 · SPECTRUM</span> Synthetic test signal · 8x oversampling <a href="assets/filo-110-spectrum.png">View full size</a></figcaption>
+      <figcaption><span>FILO 1.2.0 · SPECTRUM</span> Synthetic test signal · 8x oversampling <a href="assets/filo-120-transparent.png">View full size</a></figcaption>
     </figure>
     <div class="workflow analysis-notes">
       <div><h3>Read the two plots.</h3><p>The upper lines compare the signal before and after the selected stage. The lower line shows the level change at each frequency, including stage gain. Switch to Limiter to compare post-clip with final output.</p></div>
@@ -118,21 +120,22 @@
   </section>
 
   <section class="section workflow history" id="history" aria-labelledby="history-title">
-    <div><p class="eyebrow">RELEASE NOTES</p><h2 id="history-title">What changed in 1.1.0?</h2></div>
+    <div><p class="eyebrow">RELEASE NOTES</p><h2 id="history-title">What changed in 1.2.0?</h2></div>
     <ul>
-      <li><strong>1.1.0 · Oversampling and lookahead</strong><span>Filo now adapts its processing to your CPU and uses lookahead to anticipate peaks. Quality automation can change at a specific sample within an audio block. The ten original controls still update once per block.</span></li>
-      <li><strong>1.0.5 · Previous release</strong><span>Both stages ran at the host sample rate. When you reopen a 1.0.5 session, Filo restores all ten settings and starts Quality at 8x. Check the sound, CPU load and timing before saving a new copy.</span></li>
+      <li><strong>1.2.0 · Character</strong><span>Three modes, rate-adjusted lookahead and dedicated filters for 44.1 kHz. Sessions from 1.0.5 and 1.1.0 open in Classic.</span></li>
+      <li><strong>1.1.0 · Oversampling and lookahead</strong><span>Filo now adapts its processing to your CPU and uses lookahead to anticipate peaks. Quality automation can change at a specific sample within an audio block. The ten original controls still update once per block. <a download href="/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip">ZIP 1.1.0</a> · <a download href="/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256">SHA-256 1.1.0</a></span></li>
+      <li><strong>1.0.5 · Previous release</strong><span>Both stages ran at the host sample rate. When you reopen a 1.0.5 session, Filo restores all ten settings and starts Quality at 8x. Check the sound, CPU load and timing before saving a new copy. <a download href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip">ZIP 1.0.5</a> · <a download href="/downloads/filo/v1.0.5/Filo-1.0.5-win-x64-installer.zip.sha256">SHA-256 1.0.5</a></span></li>
     </ul>
   </section>
 
   <section class="download section" id="download" aria-labelledby="download-title">
-    <div><p class="eyebrow">FILO 1.1.0</p><h2 id="download-title">Bring Filo<br>into your session.</h2>
+    <div><p class="eyebrow">FILO 1.2.0</p><h2 id="download-title">Bring Filo<br>into your session.</h2>
       <p>Close your audio host, extract the ZIP and run the installer. In REAPER, open the FX browser and search for Filo.</p>
-      <a class="button primary" href="/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip" download>Download installer ZIP</a>
-      <div class="download-links"><a href="/downloads/filo/v1.1.0/Filo-1.1.0-win-x64-installer.zip.sha256" download>SHA256 checksum</a><a href="guides/INSTALLATION.md">Installation guide</a><a href="guides/README.md">Controls and signal path</a></div>
+      <a class="button primary" href="/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip" download>Download installer ZIP</a>
+      <div class="download-links"><a href="/downloads/filo/v1.2.0/Filo-1.2.0-win-x64-installer.zip.sha256" download>SHA256 checksum</a><a href="guides/INSTALLATION.md">1.2.0 installation guide</a><a href="guides/README.md">Controls and signal path</a></div>
     </div>
     <aside><h3>Before you install</h3>
-      <p class="status"><strong>Upgrading?</strong> Back up your projects and Filo.clap first. Version 1.1.0 replaces the original plugin and saves settings in a new format. Keep both backups for rollback. RC2 remains separate.</p>
+      <p class="status"><strong>Upgrading?</strong> Back up your project and Filo.clap before updating. Filo 1.2.0 loads 1.0.5 and 1.1.0 settings in Classic. Use the original copies to roll back. Projects using RC2 still require that separate plugin.</p>
       <ul><li>Windows x64 with a 64-bit CLAP host. REAPER is the reference host.</li><li>An OpenGL 2 driver for the editor.</li><li>The unsigned installer runs for the current user. Choose a CLAP folder that your host scans.</li></ul></aside>
   </section>
 </main>
